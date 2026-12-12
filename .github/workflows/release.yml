@@ -1,0 +1,132 @@
+name: Release (manual - tar.gz + ipk)
+
+# MANUAL ONLY: Actions -> "Release (manual - tar.gz + ipk)" -> Run workflow.
+# Nothing is published on push. Typical order:
+#   1) commit the code (version in __init__.py, CONTROL/control, installer.sh)
+#   2) optional: run "Update Translations"
+#   3) run this workflow  -> tag vX.Y.Z + GitHub Release with .tar.gz and .ipk
+#   4) optional: run "Publish ipk to upload repo"
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: "Mark as pre-release (test build)"
+        type: boolean
+        default: false
+      replace:
+        description: "Tag already exists: delete and publish it again"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  PLUGIN_DIR: usr/lib/enigma2/python/Plugins/Extensions/Foreca1
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read and check versions
+        id: v
+        run: |
+          set -euo pipefail
+          INIT="$PLUGIN_DIR/__init__.py"
+          VER=$(sed -n 's/^__version__[[:space:]]*=[[:space:]]*["'"'"']\([^"'"'"']*\)["'"'"'].*/\1/p' "$INIT" | head -1)
+          [ -n "$VER" ] || { echo "::error::no __version__ in $INIT"; exit 1; }
+          CVER=$(awk -F': ' '/^Version:/{print $2; exit}' CONTROL/control | tr -d '\r ')
+          IVER=$(sed -n "s/^version='\([^']*\)'.*/\1/p" installer.sh | head -1)
+          echo "__init__.py=$VER  CONTROL/control=$CVER  installer.sh=$IVER"
+          if [ "$VER" != "$CVER" ] || [ "$VER" != "$IVER" ]; then
+            echo "::error::Versions differ: __init__.py=$VER CONTROL/control=$CVER installer.sh=$IVER"
+            exit 1
+          fi
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Check the tag
+        run: |
+          TAG="${{ steps.v.outputs.tag }}"
+          if git ls-remote --tags origin "refs/tags/$TAG" | grep -q .; then
+            if [ "${{ inputs.replace }}" = "true" ]; then
+              echo "Replacing existing release $TAG"
+              gh release delete "$TAG" --yes --cleanup-tag || git push origin ":refs/tags/$TAG" || true
+            else
+              echo "::error::Tag $TAG already exists. Raise the version or run again with 'replace'."
+              exit 1
+            fi
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the code compiles
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+        run: python3 -m compileall -q "$PLUGIN_DIR"
+
+      - name: Build .tar.gz and .ipk
+        id: build
+        run: |
+          set -euo pipefail
+          VER="${{ steps.v.outputs.ver }}"
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
+          W=$(mktemp -d)
+          # Payload: usr/ (+ etc/ default settings, protected by pre/postinst)
+          mkdir -p "$W/data"
+          cp -r usr "$W/data/"
+          [ -d etc ] && cp -r etc "$W/data/" || true
+          find "$W/data" -name '__pycache__' -prune -exec rm -rf {} +
+          find "$W/data" -name '*.pyc' -delete
+
+          TGZ="$OUT/ForecaOne-$VER.tar.gz"
+          tar --numeric-owner --owner=0 --group=0 -czf "$TGZ" -C "$W/data" .
+
+          PKG=$(awk -F': ' '/^Package:/{print $2; exit}' CONTROL/control | tr -d '\r')
+          ARCH=$(awk -F': ' '/^Architecture:/{print $2; exit}' CONTROL/control | tr -d '\r')
+          mkdir -p "$W/ipk"
+          echo "2.0" > "$W/ipk/debian-binary"
+          cp -r CONTROL "$W/ipk/CONTROL"
+          sed -i 's/\r$//' "$W"/ipk/CONTROL/*
+          chmod 644 "$W/ipk/CONTROL/control"
+          for s in preinst postinst prerm postrm; do
+            [ -f "$W/ipk/CONTROL/$s" ] && chmod 755 "$W/ipk/CONTROL/$s" || true
+          done
+          tar --numeric-owner --owner=0 --group=0 -czf "$W/ipk/control.tar.gz" -C "$W/ipk/CONTROL" .
+          tar --numeric-owner --owner=0 --group=0 -czf "$W/ipk/data.tar.gz" -C "$W/data" .
+          IPK="$OUT/${PKG}_${VER}_${ARCH}.ipk"
+          ( cd "$W/ipk" && ar rc "$IPK" debian-binary control.tar.gz data.tar.gz )
+          echo "tgz=$TGZ" >> "$GITHUB_OUTPUT"
+          echo "ipk=$IPK" >> "$GITHUB_OUTPUT"
+          ls -la "$OUT"
+
+      - name: Release notes from installer.sh changelog
+        run: |
+          python3 - <<'PY'
+          import re
+          s = open("installer.sh", encoding="utf-8").read()
+          m = re.search(r"^changelog='(.*?)'\s*$", s, re.M | re.S)
+          notes = m.group(1).replace("\\n", "\n") if m else ""
+          open("RELEASE_NOTES.md", "w", encoding="utf-8").write(notes + "\n")
+          print(notes)
+          PY
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          name: ForecaOne ${{ steps.v.outputs.ver }}
+          body_path: RELEASE_NOTES.md
+          generate_release_notes: true
+          prerelease: ${{ inputs.prerelease }}
+          files: |
+            ${{ steps.build.outputs.tgz }}
+            ${{ steps.build.outputs.ipk }}

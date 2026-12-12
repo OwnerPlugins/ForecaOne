@@ -1,4 +1,5 @@
 <screen name="TranslationSetup" position="center,center" size="900,550" title="Translation Settings" flags="wfNoBorder" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
     <!-- BACKGROUND PLATE - Full screen -->
     <widget name="background_plate" position="0,0" size="900,550" backgroundColor="#ff9632" zPosition="0" cornerRadius="40" />
     

@@ -1,8 +1,7 @@
 #!/bin/bash
 
-version='1.3.5'
-changelog='Favorites persistence fix and API-optional improvements:\n- Fixed a long-standing bug that caused Home/Favorite1/Favorite2 to be saved as location IDs only, without the city name\n- Favorites are now displayed instantly at startup without calling the Foreca API for name resolution\n- Removed a redundant second write in the favorites save path that overwrote the correct value\n- API credentials are now truly optional at first launch, as documented\n- Added API Settings entry to the main menu for adding or updating credentials at any time\n-
-- Bounded LRU cache for map tiles (Foreca, RainViewer, OSM) to prevent unbounded growth\n- Update installer is now downloaded and syntax-checked with bash -n before execution\n- New Temperature Overlay: small always-on-top widget showing the current temperature during TV viewing (toggle from Menu)\n- Reduced accelerated-surface exhaustion on RainViewer radar animation'
+version='1.4.0'
+changelog='v1.4.0 - new home, hybrid skins and performance:\n- New home in foreca.com style: 10-day strip, hourly columns, compact wind block\n- One FHD skin per screen, scaled automatically to HD/WQHD/UHD (skins/hd and skins/wqhd removed)\n- Much faster: response cache, parallel map downloads (RainViewer, Foreca maps), no GUI freezes\n- Temperature overlay with icon and city, movable (1-9 / arrows), auto refresh every 30 min\n- Fixed moon phase name, translations with placeholders, clipped fonts, transparency holes\n- Light themed backgrounds, redesigned weekly forecast and favorites details\n- Default config files restored automatically when missing (color list, city list)'
 TMPPATH=/tmp/ForecaOne-install
 FILEPATH=/tmp/ForecaOne-main.tar.gz
 

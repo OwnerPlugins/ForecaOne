@@ -1,4 +1,5 @@
 <screen name="ForecaStations" position="center,center" size="1200,800" title="Foreca 1 Station Observations" flags="wfNoBorder" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
     <!-- List -->
     <widget name="list" position="45,100" size="1095,250" font="Liberation;32" zPosition="3" itemHeight="40" transparent="0" scrollbarMode="showOnDemand" />
     <!-- Description -->

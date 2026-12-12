@@ -21,6 +21,7 @@ from Components.Label import Label
 from Components.Sources.StaticText import StaticText
 
 from .map_legend import MapLegendOverlay
+from . import tile_engine
 from .google_translate import trans
 from . import (
     _,
@@ -114,6 +115,8 @@ class ForecaSVGMapViewer(Screen, HelpableScreen):
         self.current_time_index = layer.get('times', {}).get('current', 0)
 
         self._downloading = False
+        self._pending_refresh = False
+        self._closed = False
 
         self["background"] = Pixmap()
         self["background"].hide()
@@ -154,7 +157,11 @@ class ForecaSVGMapViewer(Screen, HelpableScreen):
         self.clear_cache()
         self.onLayoutFinish.append(self._apply_theme)
         self.onLayoutFinish.append(self.on_first_layout_cb)
+        self.onClose.append(self._mark_closed)
         self.onClose.append(self.clear_cache)
+
+    def _mark_closed(self):
+        self._closed = True
 
     def _apply_theme(self):
         apply_global_theme(self)
@@ -253,10 +260,14 @@ class ForecaSVGMapViewer(Screen, HelpableScreen):
         return x, y
 
     def load_current_tile(self):
+        if self._closed:
+            return
         if self._downloading:
-            print("[ForecaSVGMapViewer] Already downloading, skipping")
+            # Remember the last request; it runs when this download ends
+            self._pending_refresh = True
             return
         self._downloading = True
+        self._pending_refresh = False
 
         if not self.timestamps:
             now = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -287,22 +298,28 @@ class ForecaSVGMapViewer(Screen, HelpableScreen):
                 self.center_lat, self.center_lon, self.zoom_level)
             offset_cols = self.grid_cols // 2
             offset_rows = self.grid_rows // 2
-            tile_files = []
-            for dx in range(-offset_cols, offset_cols + 1):
-                for dy in range(-offset_rows, offset_rows + 1):
-                    tx = cx + dx
-                    ty = cy + dy
-                    path = self.api.get_tile(
-                        self.layer_id,
-                        timestamp,
-                        self.zoom_level,
-                        tx, ty,
-                        self.unit_system
-                    )
-                    if path and exists(path):
-                        col = dx + offset_cols
-                        row = dy + offset_rows
-                        tile_files.append((col, row, path))
+            zoom = self.zoom_level
+            cells = [(dx, dy) for dx in range(-offset_cols, offset_cols + 1)
+                     for dy in range(-offset_rows, offset_rows + 1)]
+            # One token request, then the tiles in parallel
+            try:
+                self.api.get_token()
+            except Exception as e:
+                print(f"[ForecaSVGMapViewer] token error: {e}")
+
+            def fetch(cell):
+                dx, dy = cell
+                path = self.api.get_tile(
+                    self.layer_id, timestamp, zoom,
+                    cx + dx, cy + dy, self.unit_system)
+                if path and exists(path):
+                    return (dx + offset_cols, dy + offset_rows, path)
+                return None
+
+            tile_files = [t for t in tile_engine.run_parallel(
+                fetch, cells, 6, should_stop=lambda: self._closed) if t]
+            if self._closed:
+                return
             if DEBUG:
                 print(f"[DEBUG] Downloaded SVG tiles: {len(tile_files)}")
             if tile_files:
@@ -323,6 +340,8 @@ class ForecaSVGMapViewer(Screen, HelpableScreen):
 
     def _reset_download_flag(self):
         self._downloading = False
+        if self._pending_refresh and not self._closed:
+            self.load_current_tile()
 
     def get_foreca_tile(self, x, y, z, timestamp):
         return self.api.get_tile(

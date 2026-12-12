@@ -1,6 +1,13 @@
 name: Update Translations
+
+# MANUAL ONLY: run it when you decide to update the translations
+# (before the release).
 on:
   workflow_dispatch:
+
+concurrency:
+  group: translations
+  cancel-in-progress: false
 
 jobs:
   update-translations:

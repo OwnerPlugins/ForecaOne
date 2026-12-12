@@ -629,7 +629,8 @@ if __name__ == "__main__":
         print("Enhanced custom version")
 
     if test_translation():
-        print("✓ All tests passed!")
+        if DEBUG:
+            print("✓ All tests passed!")
     else:
         print("✗ Some tests failed")
 else:

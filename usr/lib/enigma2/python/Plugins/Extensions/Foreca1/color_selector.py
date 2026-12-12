@@ -11,13 +11,43 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from enigma import gRGB
 from skin import parseColor
-from os.path import exists
+from os import makedirs
+from os.path import dirname, exists, getsize, join
+from shutil import copyfile
 
 from . import (
     _,
     load_skin_for_class,
     DATA_FILE
 )
+
+
+# Copy shipped inside the plugin: used when /etc/enigma2/foreca has no
+# (or an empty) color database, e.g. after installing only the plugin folder
+BUNDLED_DATA_FILE = join(dirname(__file__), "data", "color_database.txt")
+
+
+def _color_database_path():
+    """Path of a usable color database; restores the /etc copy if needed."""
+    def usable(path):
+        try:
+            return exists(path) and getsize(path) > 0
+        except OSError:
+            return False
+
+    if usable(DATA_FILE):
+        return DATA_FILE
+    if usable(BUNDLED_DATA_FILE):
+        try:
+            makedirs(dirname(DATA_FILE), exist_ok=True)
+            copyfile(BUNDLED_DATA_FILE, DATA_FILE)
+            print("[ColorSelector] color database restored in", DATA_FILE)
+            return DATA_FILE
+        except Exception as e:
+            print("[ColorSelector] cannot restore color database:", e)
+        return BUNDLED_DATA_FILE
+    print("[ColorSelector] color database not found:", DATA_FILE)
+    return None
 
 
 class ColorSelector(Screen, HelpableScreen):
@@ -70,9 +100,11 @@ class ColorSelector(Screen, HelpableScreen):
         self["selection_overlay"].instance.setBackgroundColor(
             parseColor(self.alpha))
 
-        if exists(DATA_FILE):
+        data_file = _color_database_path()
+        if data_file:
             try:
-                with open(DATA_FILE, "r", encoding="utf-8") as f:
+                with open(data_file, "r", encoding="utf-8",
+                          errors="replace") as f:
                     lines = f.readlines()
                 for line in lines:
                     line = line.strip()

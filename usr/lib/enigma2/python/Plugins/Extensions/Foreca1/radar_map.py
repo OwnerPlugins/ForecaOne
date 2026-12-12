@@ -137,7 +137,10 @@ class RadarMapView(Screen, HelpableScreen):
         # Build URL with current zoom level)
         with self._download_lock:
             if self._current_download and self._current_download.is_alive():
+                # Zoom pressed while loading: reload when this one ends
+                self._pending_zoom = True
                 return
+            self._pending_zoom = False
             output_file = join(
                 RADAR_MAPS_DIR,
                 f'radar_map_{self.zoom_level}.png')
@@ -160,6 +163,16 @@ class RadarMapView(Screen, HelpableScreen):
                     f"[RadarMap] Download failed for zoom {self.zoom_level}: status {response.status_code}")
         except Exception as e:
             print(f"[RadarMap] Download error: {e}")
+        finally:
+            reactor.callFromThread(self._download_done)
+
+    def _download_done(self):
+        if getattr(self, "_pending_zoom", False):
+            # wait until the thread object is really finished
+            if self._current_download and self._current_download.is_alive():
+                reactor.callLater(0.1, self._download_done)
+                return
+            self._update_map()
 
     def _set_map_pixmap(self, filepath):
         if exists(filepath):

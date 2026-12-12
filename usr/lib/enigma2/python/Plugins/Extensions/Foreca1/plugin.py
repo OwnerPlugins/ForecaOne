@@ -3,6 +3,7 @@
 #
 
 import glob
+import time
 import datetime
 import subprocess
 import tempfile
@@ -113,6 +114,18 @@ from .overlay import write_temperature as write_overlay_temperature
 
 # ---------- Utility functions ----------
 TARGET_LANG = _get_system_language()
+
+# Number of days in the home day strip (keys 0-9 / LEFT-RIGHT select 0..9)
+DAY_STRIP_COUNT = 10
+# Inner decorations of the home (tiles, compass disc, divider).
+# Enigma2 does not blend widgets over each other: a widget color REPLACES
+# the pixels below it, alpha included. So these get the same alpha as the
+# panels (transparency setting) and only a lighter RGB tint, otherwise a
+# semi-transparent decoration would "punch" through to the TV picture.
+HOME_TILE_WIDGETS = ("tile_uvi_bg", "tile_aqi_bg", "tile_solar_bg",
+                     "compass_bg")
+HOME_TILE_RGB = (0x22, 0x30, 0x3e)
+HOME_DIVIDER_RGB = (0x55, 0x66, 0x77)
 
 
 def read_api_config():
@@ -494,6 +507,28 @@ class Foreca_Preview(Screen, HelpableScreen):
         self["transp_bg_sun"] = Label("")
         self["transp_bg_coords"] = Label("")
         self["transp_bg_header"] = Label("")
+        self["transp_bg_days"] = Label("")
+        self["transp_bg_keys"] = Label("")
+        for name in HOME_TILE_WIDGETS:
+            self[name] = Label("")
+        self["divider_line"] = Label("")
+
+        # ========== DAY STRIP (10 days, like foreca.com) ==========
+        self.day_strip = []
+        for i in range(DAY_STRIP_COUNT):
+            self["day%d_bg" % i] = Label("")
+            self["day%d_name" % i] = Label("")
+            self["day%d_icon" % i] = Pixmap()
+            self["day%d_temp" % i] = Label("")
+
+        # ========== HOURLY LIST COLUMN HEADERS ==========
+        self["hdr_hour"] = Label(_("Hour"))
+        self["hdr_sky"] = Label(_("Sky"))
+        self["hdr_temp"] = Label(_("Temp."))
+        self["hdr_feels"] = Label(_("Feels"))
+        self["hdr_wind"] = Label(_("Wind"))
+        self["hdr_precip"] = Label(_("Precip."))
+        self["hdr_hum"] = Label(_("Hum."))
 
         self["key_green"] = StaticText(_("Favorite 1"))
         self["key_yellow"] = StaticText(_("Favorite 2"))
@@ -651,9 +686,13 @@ class Foreca_Preview(Screen, HelpableScreen):
         )
         if DEBUG:
             print("[DEBUG] Action map created")
+        self.onClose.append(self._mark_screen_closed)
         self.onLayoutFinish.append(self.StartPageFirst)
         self.onLayoutFinish.append(self._update_moon)
         self.onShow.append(self._update_button)
+
+    def _mark_screen_closed(self):
+        self._screen_closed = True
 
     def StartPageFirst(self):
         """Initialize page with fallback icons and load favorite 0."""
@@ -712,6 +751,14 @@ class Foreca_Preview(Screen, HelpableScreen):
         output_file = join(TEMP_DIR, '385.png')
         full_url = f"{base_url}{self.lon}/{self.lat}/317/385.png?names"
 
+        # Same place, map downloaded less than 10 minutes ago: nothing to do
+        # (LEFT/RIGHT on the home reloads the data but not the place)
+        key = (self.lon, self.lat)
+        if (getattr(self, "_radar_teaser_key", None) == key and
+                exists(output_file) and
+                time.time() - getattr(self, "_radar_teaser_time", 0) < 600):
+            return
+
         try:
             response = requests.get(full_url, headers=HEADERS, timeout=15)
             if response.status_code != 200:
@@ -729,6 +776,8 @@ class Foreca_Preview(Screen, HelpableScreen):
                 return
             with open(output_file, 'wb') as f:
                 f.write(response.content)
+            self._radar_teaser_key = key
+            self._radar_teaser_time = time.time()
             if DEBUG:
                 print(
                     f"[Foreca1] Radar map cached: "
@@ -783,21 +832,76 @@ class Foreca_Preview(Screen, HelpableScreen):
                     self.unit_manager,
                     hour_data)
         elif action == "day":
-            self.session.open(
-                WeatherDetailView,
-                self.weather_api,
-                self,
-                self.unit_manager)
+            self._open_with_prefetch(
+                self._prefetch_today_tomorrow,
+                lambda: self.session.open(
+                    WeatherDetailView,
+                    self.weather_api,
+                    self,
+                    self.unit_manager))
         elif action == "favorites":
-            self.session.open(
-                FavoritesDetailView,
-                self.weather_api,
-                self,
-                self.unit_manager)
+            self._open_with_prefetch(
+                self._prefetch_favorites,
+                lambda: self.session.open(
+                    FavoritesDetailView,
+                    self.weather_api,
+                    self,
+                    self.unit_manager))
         elif action == "moon_details":
             self.show_moon_details()
         else:
             return
+
+    # ---------- open a screen once its data are in the cache ----------
+    def _current_location_id(self):
+        path = [self.path_loc0, self.path_loc1, self.path_loc2][self.myloc]
+        return path.split('/')[0] if path else None
+
+    def _open_with_prefetch(self, prefetch, opener):
+        """Run `prefetch` (network, fills the API cache) in a thread, then
+        call `opener` on the GUI thread: the screen opens without freezing
+        the box and finds its data ready."""
+        if getattr(self, "_prefetching", False):
+            return
+        self._prefetching = True
+        self["title_loading"].text = _("Please wait ...")
+
+        def worker():
+            try:
+                prefetch()
+            except Exception as e:
+                print("[Foreca1] prefetch error:", e)
+            from twisted.internet import reactor
+            reactor.callFromThread(done)
+
+        def done():
+            self._prefetching = False
+            if getattr(self, "_screen_closed", False):
+                return
+            self["title_loading"].text = ""
+            opener()
+
+        Thread(target=worker).start()
+
+    def _prefetch_today_tomorrow(self):
+        loc = self._current_location_id()
+        if loc:
+            self.weather_api.get_daily_forecast(loc, days=2)
+            for day in (0, 1):
+                self.weather_api.get_hourly_forecast(loc, day=day)
+
+    def _prefetch_favorites(self):
+        for path in (self.path_loc0, self.path_loc1, self.path_loc2):
+            loc = path.split('/')[0] if path else None
+            if loc:
+                self.weather_api.get_location_by_id(loc)
+                self.weather_api.get_current_weather(loc)
+                self.weather_api.get_daily_forecast(loc, days=1)
+
+    def _prefetch_daily(self):
+        loc = self._current_location_id()
+        if loc:
+            self.weather_api.get_daily_forecast(loc, days=7)
 
     def keyNumberGlobal(self, number):
         self.tag = number
@@ -899,12 +1003,14 @@ class Foreca_Preview(Screen, HelpableScreen):
                            self.path_loc2][self.myloc].split('/')[0]
             location_name = self.town
             if location_id:
-                self.session.openWithCallback(
-                    self.after_main_menu,
-                    DailyForecast,
-                    self.weather_api,
-                    location_id,
-                    location_name)
+                self._open_with_prefetch(
+                    self._prefetch_daily,
+                    lambda: self.session.openWithCallback(
+                        self.after_main_menu,
+                        DailyForecast,
+                        self.weather_api,
+                        location_id,
+                        location_name))
             else:
                 self.session.open(
                     MessageBox,
@@ -1059,20 +1165,23 @@ class Foreca_Preview(Screen, HelpableScreen):
                     else:
                         location_id = path  # path is already the ID
 
-                    print(f"[DEBUG] Fav {i}: location_id={location_id}")
+                    if DEBUG:
+                        print(f"[DEBUG] Fav {i}: location_id={location_id}")
 
                     # Use the API to get the name
                     place = self.weather_api.get_location_by_id(location_id)
-                    print(
-                        "[DEBUG] Raw city name from get_location_by_id:",
-                        repr(
-                            self.town))
+                    if DEBUG:
+                        print(
+                            "[DEBUG] Raw city name from get_location_by_id:",
+                            repr(
+                                self.town))
                     if place and place.name:
                         name = place.name
                         if len(name) > 11:
                             name = name[:11] + "."
                         button_names.append(name)
-                        print(f"[DEBUG] Fav {i} OK (API): {name}")
+                        if DEBUG:
+                            print(f"[DEBUG] Fav {i} OK (API): {name}")
                     else:
                         # Fallback: if API fails, use the name from the path if
                         # available
@@ -1085,10 +1194,12 @@ class Foreca_Preview(Screen, HelpableScreen):
                         if len(name_part) > 11:
                             name_part = name_part[:11] + "."
                         button_names.append(name_part)
-                        print(f"[DEBUG] Fav {i} fallback: {name_part}")
+                        if DEBUG:
+                            print(f"[DEBUG] Fav {i} fallback: {name_part}")
                 else:
                     button_names.append(f"Fav{i}")
-                    print(f"[DEBUG] Fav {i} empty path: Fav{i}")
+                    if DEBUG:
+                        print(f"[DEBUG] Fav {i} empty path: Fav{i}")
             except Exception as e:
                 print(f"[DEBUG] Error Fav {i}: {e}")
                 button_names.append(f"Fav{i}")
@@ -1098,6 +1209,8 @@ class Foreca_Preview(Screen, HelpableScreen):
 
     def _apply_fav_button_names(self, button_names):
         """Set the favorite button labels. Runs on the UI thread."""
+        if getattr(self, "_screen_closed", False):
+            return
         # Assign: 0=home(blue), 1=fav1(green), 2=fav2(yellow)
         self["key_blue"].setText(_(button_names[0]))
         self["key_green"].setText(_(button_names[1]))
@@ -1129,6 +1242,13 @@ class Foreca_Preview(Screen, HelpableScreen):
             self.windspeed_anim_running = False
 
         self.myloc = fav_index
+
+        # Visible feedback while the worker fetches (cleared by
+        # _update_titles when the data arrive)
+        try:
+            self["title_loading"].text = _("Please wait ...")
+        except Exception:
+            pass
 
         # Sequence guard: if a newer _load_favorite call comes in before this
         # one finishes (e.g. rapid arrow-key presses), the older worker's
@@ -1246,16 +1366,25 @@ class Foreca_Preview(Screen, HelpableScreen):
                 _write_favorite_debug("# DEBUG: Current weather data is None")
             self.cur_temp = self.fl_temp = self.pic = self.wind = self.wind_speed = self.wind_gust = self.rain_mm = self.hum = self.pressure = self.dewpoint = self.uvi = 'N/A'
 
-        # Daily forecast (free first, then auth as fallback)
-        days_needed = max(self.tag + 1, 1)
+        # Daily forecast (free first, then auth as fallback).
+        # Same single request whatever the number of days: always take the
+        # full range, it also feeds the day strip.
+        days_needed = max(self.tag + 1, DAY_STRIP_COUNT)
         daily_all = self.weather_api.get_daily_forecast(
             location_id, days=days_needed)
         if not daily_all and self.weather_api_auth:
             daily_all = self.weather_api_auth.get_daily_forecast(
                 location_id, days=days_needed)
 
-        print(f"[DEBUG] daily_all from free? {daily_all is not None}")
-        if daily_all:
+        # Data for the day strip (applied on the UI thread)
+        strip = []
+        for d in (daily_all or [])[:DAY_STRIP_COUNT]:
+            strip.append((getattr(d, "date", None),
+                          getattr(d, "condition", None),
+                          getattr(d, "max_temp", None),
+                          getattr(d, "min_temp", None)))
+
+        if DEBUG and daily_all and len(daily_all) > self.tag:
             print(
                 f"[DEBUG] sunrise={daily_all[self.tag].sunrise}, sunset={daily_all[self.tag].sunset}")
 
@@ -1309,6 +1438,14 @@ class Foreca_Preview(Screen, HelpableScreen):
                     day_selected.snowp) if day_selected.snowp is not None else 'N/A'
                 self.updated = str(
                     day_selected.updated) if day_selected.updated else 'N/A'
+                # Values that exist only for "now" must not show today's
+                # numbers on another day
+                self.wind_gust = str(day_selected.maxwind) \
+                    if day_selected.maxwind is not None else 'N/A'
+                self.pressure = str(day_selected.pres) \
+                    if day_selected.pres is not None else 'N/A'
+                self.dewpoint = 'N/A'
+                self.aqi = 'N/A'
         else:
             # Fallback: reset all daily fields (including new ones)
             self.sunrise = self.sunset = self.daylen = 'N/A'
@@ -1409,18 +1546,23 @@ class Foreca_Preview(Screen, HelpableScreen):
             return
 
         from twisted.internet import reactor
-        reactor.callFromThread(self._apply_favorite_data, target_date, seq)
+        reactor.callFromThread(
+            self._apply_favorite_data, target_date, seq, strip)
 
-    def _apply_favorite_data(self, target_date, seq):
+    def _apply_favorite_data(self, target_date, seq, day_strip=None):
         """Populate widgets once _load_favorite_worker finishes. Runs on the UI thread."""
+        if getattr(self, "_screen_closed", False):
+            return
         if seq != getattr(self, '_load_favorite_seq', seq):
             return
 
         # Update UI
+        self.day_strip = day_strip or []
         self._update_moon(target_date=target_date)
         self.my_cur_weather()
         self.my_forecast_weather()
         self._update_titles()
+        self._update_day_strip()
         if DEBUG:
             print("[DEBUG] Call _update_fav_button_names()")
         self._update_fav_button_names()
@@ -1601,7 +1743,11 @@ class Foreca_Preview(Screen, HelpableScreen):
 
         # --- Calcoli dei testi (invariato) ---
         # CITY
-        self["city_name"].setText(self.town if self.town != 'N/A' else "N/A")
+        if self.town and self.town != 'N/A':
+            # Only the first component: region/country are in title_main
+            self["city_name"].setText(self.town.split(',')[0].strip())
+        else:
+            self["city_name"].setText("N/A")
         # TEMPERATURE
         if self.cur_temp != 'N/A':
             temp_val, temp_unit = self.unit_manager.convert_temperature(
@@ -1611,8 +1757,16 @@ class Foreca_Preview(Screen, HelpableScreen):
             cur_temp_text = "N/A"
         self["temperature_current"].setText(cur_temp_text)
         # Push the current temperature to the always-on-top overlay
+        # (only for today: on other days cur_temp is the forecast maximum)
         try:
-            write_overlay_temperature(cur_temp_text)
+            if self.tag == 0:
+                city = (self.town.split(',')[0].strip()
+                        if self.town and self.town != 'N/A' else "")
+                write_overlay_temperature(
+                    cur_temp_text,
+                    city=city,
+                    symbol=self.pic if is_valid(self.pic) else None,
+                    location_id=self._current_location_id())
         except Exception as e:
             if DEBUG:
                 print(f"[Foreca1] overlay write failed: {e}")
@@ -1623,6 +1777,12 @@ class Foreca_Preview(Screen, HelpableScreen):
             feels_text = _("Feels like {}{}").format(int(fl_val), fl_unit)
         else:
             feels_text = _("Feels like {}").format("N/A")
+        # Another day: the "feels like" of a forecast day is meaningless,
+        # show the day's minimum / maximum instead
+        if self.tag > 0 and self.tag < len(getattr(self, "day_strip", [])):
+            _d, _c, tmax, tmin = self.day_strip[self.tag]
+            feels_text = _("Min {} / Max {}").format(
+                self._short_temp(tmin), self._short_temp(tmax))
         self["temperature_feelslike"].setText(feels_text)
         # DEWPOINT
         if self.dewpoint != 'N/A':
@@ -2045,7 +2205,12 @@ class Foreca_Preview(Screen, HelpableScreen):
                 trans_desc[i],         # 7
                 feels_like_str,        # 8
                 precip_str,            # 9
-                hum_str                # 10
+                hum_str,               # 10
+                # Raw values for the column layout (indexes 0-10 kept
+                # unchanged for custom skins in skins_user/)
+                fl_str,                # 11 feels like
+                f"{precip}%",          # 12 precipitation probability
+                f"{hum}%"              # 13 humidity
             ))
 
         self["menu"].setList(self.list)
@@ -2057,17 +2222,36 @@ class Foreca_Preview(Screen, HelpableScreen):
             write_forecast_weather_debug("=" * 70 + "\n")
 
     def update_me(self):
-        """Checks for updates and asks for confirmation to install them."""
+        """Checks for updates and asks for confirmation to install them.
+        The download runs in a thread: the GUI no longer freezes."""
+        self["title_loading"].text = _("Please wait ...")
+        Thread(target=self._update_me_worker).start()
+
+    def _update_me_worker(self):
+        data, error = None, None
         try:
             resp = requests.get(INSTALLER_URL, timeout=10)
-            if resp.status_code != 200:
-                self.session.open(
-                    MessageBox,
-                    _("Could not fetch update information."),
-                    MessageBox.TYPE_ERROR)
-                return
+            if resp.status_code == 200:
+                data = resp.text
+            else:
+                error = "HTTP %s" % resp.status_code
+        except Exception as e:
+            error = str(e)
+        from twisted.internet import reactor
+        reactor.callFromThread(self._update_me_done, data, error)
 
-            data = resp.text
+    def _update_me_done(self, data, error):
+        if getattr(self, "_screen_closed", False):
+            return
+        self["title_loading"].text = ""
+        if data is None:
+            print("[Foreca1] Update check error:", error)
+            self.session.open(
+                MessageBox,
+                _("Could not fetch update information."),
+                MessageBox.TYPE_ERROR)
+            return
+        try:
             remote_version = None
             remote_changelog = ""
             for line in data.splitlines():
@@ -2287,14 +2471,28 @@ class Foreca_Preview(Screen, HelpableScreen):
             short_country = self.country.split(',')[-1].strip()
         else:
             short_country = self.country
-        if short_country and short_country != 'N/A':
-            title_text = f"{short_town}, {trans(short_country)} - {date_str}"
+        if self._widget_ready("day0_name"):
+            # New layout: the city is already in the header (city_name),
+            # here: country + selected day, like the foreca.com day tabs.
+            parts = []
+            if short_country and short_country != 'N/A':
+                parts.append(trans(short_country))
+            parts.append(f"{day_str} {date_str}".strip())
+            title_text = "  ·  ".join(parts)
         else:
-            title_text = f"{short_town} - {date_str}"
-        if day_str:
-            title_text += f" - {day_str}"
+            if short_country and short_country != 'N/A':
+                title_text = f"{short_town}, {trans(short_country)} - {date_str}"
+            else:
+                title_text = f"{short_town} - {date_str}"
+            if day_str:
+                title_text += f" - {day_str}"
         self["title_main"].text = title_text
-        self["title_section_weather"].text = _("Current weather and forecast")
+        if self.tag > 0 and day_str:
+            self["title_section_weather"].text = _(
+                "Forecast for {}").format(f"{day_str} {date_str}".strip())
+        else:
+            self["title_section_weather"].text = _(
+                "Current weather and forecast")
         self["title_version"].text = f"Foreca One\n| v.{VERSION} |"
         self["maintener"].text = "by @lululla\n| 2026 |"
         self["title_loading"].text = ""
@@ -2336,10 +2534,15 @@ class Foreca_Preview(Screen, HelpableScreen):
                     self[name].instance.setBackgroundColor(self.color)
                     self[name].instance.invalidate()
                 else:
-                    print(
-                        f"[DEBUG] {name} instance is None (widget non creato dalla skin?)")
+                    if DEBUG:
+                        print(
+                            f"[DEBUG] {name} instance is None (widget non creato dalla skin?)")
             else:
-                print(f"[DEBUG] {name} NOT in self (manca nella skin?)")
+                if DEBUG:
+                    print(f"[DEBUG] {name} NOT in self (manca nella skin?)")
+
+        self._highlight_selected_day()
+        self._paint_home_decorations()
 
         transparent_color = parseColor(self.alpha)
         for name in [
@@ -2347,14 +2550,108 @@ class Foreca_Preview(Screen, HelpableScreen):
             "transp_bg_forecast",
             "transp_bg_sun",
             "transp_bg_coords",
-                "transp_bg_header"]:
+            "transp_bg_header",
+            "transp_bg_days",
+                "transp_bg_keys"]:
             if name in self:
                 if self[name].instance:
                     self[name].instance.setBackgroundColor(transparent_color)
                     self[name].instance.invalidate()
                 else:
-                    print(f"[DEBUG] {name} instance is None")
+                    if DEBUG:
+                        print(f"[DEBUG] {name} instance is None")
         self.instance.invalidate()
+
+    def _widget_ready(self, name):
+        """True if the widget exists in this screen AND in the loaded skin
+        (custom skins in skins_user/ may not define the new widgets)."""
+        return name in self and self[name].instance is not None
+
+    def _highlight_selected_day(self):
+        """Selected day cell in the theme color, the others transparent."""
+        selected = self.color if hasattr(self, "color") else gRGB(30, 80, 230)
+        # Unselected = exactly the panel color (same alpha), never a
+        # transparent color: it would show the TV through the panel.
+        clear = self._panel_tint((0, 0, 0))
+        for i in range(DAY_STRIP_COUNT):
+            name = "day%d_bg" % i
+            if not self._widget_ready(name):
+                continue
+            has_day = i < len(self.day_strip)
+            color = selected if (i == self.tag and has_day) else clear
+            self[name].instance.setBackgroundColor(color)
+            self[name].instance.invalidate()
+
+    def _panel_tint(self, rgb):
+        """Color with the panels' alpha (transparency setting) and the given
+        RGB, e.g. '#90' + '22303e' -> '#9022303e'."""
+        alpha = getattr(self, "alpha", "#40000000") or "#40000000"
+        a = alpha[1:3] if len(alpha) == 9 else "00"
+        return parseColor("#%s%02x%02x%02x" % ((a,) + tuple(rgb)))
+
+    def _paint_home_decorations(self):
+        """Tiles, compass disc and divider follow the transparency setting."""
+        for name in HOME_TILE_WIDGETS:
+            if self._widget_ready(name):
+                self[name].instance.setBackgroundColor(
+                    self._panel_tint(HOME_TILE_RGB))
+                self[name].instance.invalidate()
+        if self._widget_ready("divider_line"):
+            self["divider_line"].instance.setBackgroundColor(
+                self._panel_tint(HOME_DIVIDER_RGB))
+            self["divider_line"].instance.invalidate()
+
+    def _update_day_strip(self):
+        """Fill the 10-day strip: short day name, icon, max/min."""
+        day_names = [_("Mon"), _("Tue"), _("Wed"), _("Thu"),
+                     _("Fri"), _("Sat"), _("Sun")]
+        for i in range(DAY_STRIP_COUNT):
+            name_w = "day%d_name" % i
+            icon_w = "day%d_icon" % i
+            temp_w = "day%d_temp" % i
+            if not self._widget_ready(name_w):
+                continue
+            if i >= len(self.day_strip):
+                self[name_w].setText("")
+                if self._widget_ready(temp_w):
+                    self[temp_w].setText("")
+                if self._widget_ready(icon_w):
+                    self[icon_w].hide()
+                continue
+
+            date, cond, tmax, tmin = self.day_strip[i]
+            if i == 0:
+                label = _("Today")
+            elif date is not None:
+                label = "%s %d" % (day_names[date.weekday()], date.day)
+            else:
+                label = ""
+            self[name_w].setText(label)
+
+            if self._widget_ready(temp_w):
+                self[temp_w].setText("%s / %s" % (
+                    self._short_temp(tmax), self._short_temp(tmin)))
+
+            if self._widget_ready(icon_w):
+                icon_path = get_icon_path(
+                    "%s.png" % cond) if is_valid(cond) else None
+                if icon_path and exists(icon_path):
+                    self[icon_w].instance.setPixmapFromFile(icon_path)
+                    self[icon_w].show()
+                else:
+                    self[icon_w].hide()
+
+        self._highlight_selected_day()
+
+    def _short_temp(self, value):
+        """Temperature as '13°' in the user's unit, or '-'."""
+        try:
+            val = float(value)
+            if self.unit_manager:
+                val, _unit = self.unit_manager.convert_temperature(val)
+            return "%d°" % int(round(val))
+        except (TypeError, ValueError):
+            return "-"
 
     def _update_station_label(self):
         """Update the nearest station name (if available) using auth API or scraping."""
@@ -2413,11 +2710,14 @@ class Foreca_Preview(Screen, HelpableScreen):
         from twisted.internet import reactor
 
         def update_ui():
+            if getattr(self, "_screen_closed", False):
+                return
             # Safely update the widget only if it exists
             if "station_name" in self:
                 self["station_name"].setText(station_text)
             if source:
-                print(f"[Foreca1] Station source: {source}")
+                if DEBUG:
+                    print(f"[Foreca1] Station source: {source}")
 
         reactor.callFromThread(update_ui)
 
@@ -2551,6 +2851,8 @@ class Foreca_Preview(Screen, HelpableScreen):
         from twisted.internet import reactor
 
         def update_ui():
+            if getattr(self, "_screen_closed", False):
+                return
             # Update moonrise and moonset only
             if "moonrise_value" in self and api_data.get(
                     "rise", "N/A") != "N/A":
@@ -2681,11 +2983,13 @@ class Foreca_Preview(Screen, HelpableScreen):
                 _("No location selected"),
                 MessageBox.TYPE_INFO)
             return
-        self.session.open(
-            DailyForecast,
-            self.weather_api,
-            location_id,
-            location_name)
+        self._open_with_prefetch(
+            self._prefetch_daily,
+            lambda: self.session.open(
+                DailyForecast,
+                self.weather_api,
+                location_id,
+                location_name))
 
     def open_meteogram(self):
         # debug: start opening meteogram
@@ -2793,6 +3097,36 @@ class Foreca_Preview(Screen, HelpableScreen):
             self._update_fav_button_names()
 
     def toggle_overlay(self):
+        """Temperature overlay menu: on/off and position."""
+        state = _("disable") if is_overlay_enabled() else _("enable")
+        self.session.openWithCallback(
+            self._overlay_menu_cb,
+            ChoiceBox,
+            title=_("Temperature Overlay"),
+            list=[
+                (_("Overlay: %s") % state, "toggle"),
+                (_("Move the overlay (1-9 / arrows)"), "position"),
+            ])
+
+    def _overlay_menu_cb(self, choice):
+        if not choice:
+            self.Menu()
+            return
+        if choice[1] == "toggle":
+            self._toggle_overlay_state()
+        elif choice[1] == "position":
+            from .overlay import OverlayPositioner
+            # Hide the plugin: the TV picture shows where the channel
+            # logos are while the overlay is moved
+            self.hide()
+            self.session.openWithCallback(
+                self._overlay_position_done, OverlayPositioner)
+
+    def _overlay_position_done(self, *args):
+        self.show()
+        self.Menu()
+
+    def _toggle_overlay_state(self):
         """Toggle the always-on-top temperature overlay."""
         new_state = not is_overlay_enabled()
         set_overlay_enabled(new_state)
@@ -3033,6 +3367,12 @@ def open_setup(session, **kwargs):
 
 
 def main(session, **kwargs):
+    try:
+        from . import ensure_default_files
+        ensure_default_files()
+    except Exception as e:
+        print("[Foreca1] default files check failed:", e)
+
     if not checkInternet():
         session.open(
             MessageBox,
@@ -3044,11 +3384,14 @@ def main(session, **kwargs):
         from enigma import addFont
 
         font_path = join(PLUGIN_PATH, "fonts", "LiberationSans-Regular.ttf")
-        print("[FONT] Checking path:", font_path)
-        print("[FONT] Exists?", exists(font_path))
+        if DEBUG:
+            print("[FONT] Checking path:", font_path)
+        if DEBUG:
+            print("[FONT] Exists?", exists(font_path))
         if exists(font_path):
             addFont(font_path, 'Liberation', 100, 0)
-            print("[FONT] ✓ Font 'Liberation' added!")
+            if DEBUG:
+                print("[FONT] ✓ Font 'Liberation' added!")
         else:
             print("[FONT] ✗ File not found!")
     except Exception as e:

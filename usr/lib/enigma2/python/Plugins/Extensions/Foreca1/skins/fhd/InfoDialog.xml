@@ -1,4 +1,5 @@
 <screen name="InfoDialog" position="center,center" flags="wfNoBorder" backgroundColor="#ff000000" size="1280,534">
+    <!-- foreca:hybrid -->
     <!-- Description -->
     <widget name="version_label" position="320,35" size="930,55" font="Liberation; 38" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="left" />
     <widget name="author_label" position="320,90" size="930,90" font="Liberation; 38" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="left" />

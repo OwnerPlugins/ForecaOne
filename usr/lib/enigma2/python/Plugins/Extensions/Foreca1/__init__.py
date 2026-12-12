@@ -144,7 +144,7 @@ if not hasattr(config.plugins.foreca, 'target_language'):
     config.plugins.foreca.target_language = ConfigSelection(
         choices=LANGUAGE_CHOICES, default='auto')
 
-__version__ = "1.3.5"
+__version__ = "1.4.0"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
@@ -168,7 +168,7 @@ WETTERKONTOR_CACHE = join(CACHE_BASE, "wetterkontor/")
 
 INSTALLER_URL = "https://raw.githubusercontent.com/Belfagor2005/ForecaOne/main/installer.sh"
 
-DEBUG = True
+DEBUG = False
 CACHE_EXPIRE = 3600
 
 
@@ -240,7 +240,8 @@ def _get_google_translate():
         from .google_translate import trans
         return trans
     except ImportError:
-        print("[Foreca1] Google Translate module not available, falling back to gettext")
+        if DEBUG:
+            print("[Foreca1] Google Translate module not available, falling back to gettext")
         return None
 
 
@@ -362,6 +363,17 @@ def refresh_translation_config():
     _CACHED_TARGET_LANG = None
 
 
+_PH_RE = re.compile(
+    r'\{[^{}]*\}|%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]|%[diouxXeEfFgGcrs]')
+
+
+def _same_placeholders(original, translated):
+    """True if a translation keeps exactly the placeholders of the msgid.
+    Guards .format()/% against broken catalog entries."""
+    return sorted(_PH_RE.findall(original)) == sorted(
+        _PH_RE.findall(translated))
+
+
 def _(txt):
     """
     Translation function with placeholder protection.
@@ -420,8 +432,17 @@ def _(txt):
                     SCOPE_PLUGINS, PluginLanguagePath))
             gettext.textdomain(PluginLanguageDomain)
 
-            translated_text = gettext.dgettext(
-                PluginLanguageDomain, protected_text)
+            # Look up the ORIGINAL msgid: catalogs contain "{:.1f}", "{hours}"
+            # etc. Placeholder protection is only needed for Google.
+            looked_up = gettext.dgettext(PluginLanguageDomain, txt)
+            if (looked_up and looked_up != txt and
+                    _same_placeholders(txt, looked_up)):
+                translated_text = None
+                gettext_result = looked_up
+            else:
+                gettext_result = None
+                translated_text = gettext.dgettext(
+                    PluginLanguageDomain, protected_text)
 
             if old_lang:
                 environ['LANGUAGE'] = old_lang
@@ -429,7 +450,10 @@ def _(txt):
                 if 'LANGUAGE' in environ:
                     del environ['LANGUAGE']
         except Exception as e:
+            gettext_result = None
             print("[Foreca1] gettext error: %s" % str(e))
+        if gettext_result:
+            return gettext_result
 
     # ---- RESTORE PLACEHOLDERS ----
     if translated_text and translated_text != protected_text:
@@ -469,75 +493,133 @@ def get_resolution_type():
         return 'hd'
 
 
+# ------------------------------------------------------------
+# HYBRID SKINS
+# skins/fhd/<Class>.xml is the single master for every resolution:
+# on HD/WQHD/UHD it is scaled at load time (positions, sizes, fonts,
+# radii and the TemplatedMultiContent list templates).
+# A personal skin in skins_user/<hd|fhd|wqhd>/<Class>.xml wins and is
+# used as it is. The <!-- foreca:hybrid --> comment in the masters is
+# informative only.
+# ------------------------------------------------------------
+HYBRID_MARKER = "foreca:hybrid"
+HYBRID_BASE_WIDTH = 1920.0
+
+_RE_XY_ATTR = re.compile(
+    r'\b(position|size|textOffset|scrollbarOffset)="([^"]*)"')
+_RE_FONT_ATTR = re.compile(r'\bfont="([^";]+);\s*(\d+)"')
+_RE_INT_ATTR = re.compile(
+    r'\b(cornerRadius|borderWidth|itemHeight|scrollbarWidth|'
+    r'scrollbarSliderBorderWidth|scrollbarBorderWidth)="(\d+)"')
+_RE_TPL_XY = re.compile(r'\b(pos|size)(\s*=\s*)\(\s*(\d+)\s*,\s*(\d+)\s*\)')
+_RE_TPL_FONT = re.compile(r'gFont\(\s*"([^"]+)"\s*,\s*(\d+)\s*\)')
+_RE_TPL_ITEMH = re.compile(r'("itemHeight"\s*:\s*)(\d+)')
+_RE_TPL_PIXMAP = re.compile(
+    r'(MultiContentEntryPixmapAlphaBlend\((?:(?!flags)[^()]|\([^()]*\))*?)\)')
+
+
+def get_skin_scale():
+    """Scale factor of the current desktop relative to the FHD master."""
+    try:
+        return get_screen_resolution().width() / HYBRID_BASE_WIDTH
+    except Exception:
+        return 1.0
+
+
+def skin_scale(value, factor=None):
+    """Scale one FHD pixel value to the current resolution (for code)."""
+    f = get_skin_scale() if factor is None else factor
+    return int(round(value * f))
+
+
+def scale_skin_xml(content, factor):
+    """Scale an FHD skin string by `factor`. Non-numeric tokens such as
+    'center' or 'e-10' are left untouched."""
+    if abs(factor - 1.0) < 0.001:
+        return content
+
+    def sc(v):
+        return str(int(round(int(v) * factor)))
+
+    def sc_token(s):
+        # plain number or a product such as "44*15" (used for list heights)
+        if s.isdigit():
+            return sc(s)
+        if re.fullmatch(r'\d+(\*\d+)+', s):
+            prod = 1
+            for part in s.split('*'):
+                prod *= int(part)
+            return sc(str(prod))
+        return s
+
+    def xy_attr(m):
+        parts = []
+        for p in m.group(2).split(','):
+            parts.append(sc_token(p.strip()))
+        return '%s="%s"' % (m.group(1), ','.join(parts))
+
+    def int_attr(m):
+        v = int(m.group(2))
+        new = int(round(v * factor))
+        if v > 0 and new < 1:
+            new = 1
+        return '%s="%d"' % (m.group(1), new)
+
+    content = _RE_XY_ATTR.sub(xy_attr, content)
+    content = _RE_FONT_ATTR.sub(
+        lambda m: 'font="%s;%s"' % (m.group(1), sc(m.group(2))), content)
+    content = _RE_INT_ATTR.sub(int_attr, content)
+    # List templates
+    content = _RE_TPL_XY.sub(
+        lambda m: '%s%s(%s, %s)' % (m.group(1), m.group(2),
+                                    sc(m.group(3)), sc(m.group(4))), content)
+    content = _RE_TPL_FONT.sub(
+        lambda m: 'gFont("%s", %s)' % (m.group(1), sc(m.group(2))), content)
+    content = _RE_TPL_ITEMH.sub(
+        lambda m: m.group(1) + sc(m.group(2)), content)
+    # Icons in lists have a fixed pixel size: let them scale to the slot
+    content = _RE_TPL_PIXMAP.sub(
+        lambda m: m.group(1).rstrip().rstrip(',') +
+        ', flags = BT_SCALE | BT_KEEP_ASPECT_RATIO)', content)
+    return content
+
+
+def _read_skin_file(path):
+    try:
+        with codecs.open(path, 'r', 'utf-8') as f:
+            return f.read()
+    except Exception as e:
+        print("[SKIN DEBUG] Error reading %s: %s" % (path, e))
+        return None
+
+
 def load_skin_by_class(class_name):
-    """Load skin using class name and current resolution.
-    First tries custom skins (skins_user/), then built-in skins (skins/).
+    """Skin for a screen class.
+
+    1) skins_user/<res>/<Class>.xml   personal override (hd/fhd/wqhd),
+                                       used as it is, never scaled
+    2) skins/fhd/<Class>.xml          the single master, scaled to the
+                                       current resolution (HD, FHD, WQHD, UHD)
     """
-    if DEBUG:
-        print("\n" + "=" * 60)
-        print("[SKIN DEBUG] Looking for skin: '%s'" % class_name)
-        print("[SKIN DEBUG] Built-in skins path = %s" % SKINS_PATH)
-        print("[SKIN DEBUG] Custom skins path = %s" % CUSTOM_SKINS_PATH)
-
     resolution = get_resolution_type()
-    if DEBUG:
-        print("[SKIN DEBUG] resolution = %s" % resolution)
+    custom_file = join(CUSTOM_SKINS_PATH, resolution, "%s.xml" % class_name)
+    if exists(custom_file):
+        if DEBUG:
+            print("[SKIN DEBUG] %s: custom skin %s" % (class_name, custom_file))
+        content = _read_skin_file(custom_file)
+        if content:
+            return content
 
-    # 1) Try custom skins first
-    custom_skin_file = None
-    if exists(CUSTOM_SKINS_PATH):
-        custom_skin_file = join(
-            CUSTOM_SKINS_PATH,
-            resolution,
-            "%s.xml" %
-            class_name)
+    master_file = join(SKINS_PATH, "fhd", "%s.xml" % class_name)
+    master = _read_skin_file(master_file) if exists(master_file) else None
+    if master:
+        factor = get_skin_scale()
         if DEBUG:
-            print("[SKIN DEBUG] Trying custom: %s" % custom_skin_file)
-            print("[SKIN DEBUG] Exists? %s" % exists(custom_skin_file))
-    else:
-        if DEBUG:
-            print("[SKIN DEBUG] Custom skins directory does not exist")
+            print("[SKIN DEBUG] %s: master skin, scale %.3f" %
+                  (class_name, factor))
+        return scale_skin_xml(master, factor)
 
-    # 2) Built-in skins
-    builtin_skin_file = join(SKINS_PATH, resolution, "%s.xml" % class_name)
-    fallback_skin_file = join(SKINS_PATH, "hd", "%s.xml" % class_name)
-
-    # Determine which file to load
-    skin_file = None
-    if custom_skin_file and exists(custom_skin_file):
-        skin_file = custom_skin_file
-        if DEBUG:
-            print("[SKIN DEBUG] Using custom skin")
-    elif exists(builtin_skin_file):
-        skin_file = builtin_skin_file
-        if DEBUG:
-            print("[SKIN DEBUG] Using built-in skin for current resolution")
-    elif exists(fallback_skin_file):
-        skin_file = fallback_skin_file
-        if DEBUG:
-            print("[SKIN DEBUG] Using HD fallback skin")
-    else:
-        if DEBUG:
-            print("[SKIN DEBUG] No skin found at all")
-
-    if skin_file and exists(skin_file):
-        if DEBUG:
-            print("[SKIN DEBUG] ✓ FOUND! Loading file: %s" % skin_file)
-        try:
-            with codecs.open(skin_file, 'r', 'utf-8') as f:
-                content = f.read()
-                if DEBUG:
-                    print("[SKIN DEBUG] ✓ Loaded %d bytes" % len(content))
-                    print("[SKIN DEBUG] First 100 chars: %s" %
-                          content[:100].replace(chr(10), ' '))
-                    print("=" * 60 + "\n")
-                return content
-        except Exception as e:
-            print("[SKIN DEBUG] ✗ Error reading file: %s" % e)
-    else:
-        print("[SKIN DEBUG] ✗ SKIN FILE MISSING: %s" % skin_file)
-    if DEBUG:
-        print("=" * 60 + "\n")
+    print("[SKIN DEBUG] skin missing for %s: %s" % (class_name, master_file))
     return None
 
 
@@ -624,6 +706,34 @@ def enforce_cache_limit(cache_dir, max_files=500):
                 f"{len(files) - max_files} files from {cache_dir}")
     except Exception as e:
         print(f"[Foreca1] cache limit error on {cache_dir}: {e}")
+
+
+# Default configuration files shipped inside the plugin (data/). They are
+# copied to SYSTEM_DIR only when missing or empty: user settings are never
+# overwritten. Protects against installs that did not create /etc files.
+DEFAULT_DATA_DIR = join(PLUGIN_PATH, "data")
+DEFAULT_SYSTEM_FILES = ("color_database.txt", "new_city.cfg",
+                        "unit_config.cfg", "set_alpha.conf", "set_color.conf")
+
+
+def ensure_default_files():
+    try:
+        if not exists(SYSTEM_DIR):
+            makedirs(SYSTEM_DIR)
+    except OSError as e:
+        print("[Foreca1] cannot create %s: %s" % (SYSTEM_DIR, e))
+        return
+    from shutil import copyfile
+    from os.path import getsize
+    for name in DEFAULT_SYSTEM_FILES:
+        src, dst = join(DEFAULT_DATA_DIR, name), join(SYSTEM_DIR, name)
+        try:
+            if exists(src) and (not exists(dst) or getsize(dst) == 0):
+                copyfile(src, dst)
+                if DEBUG:
+                    print("[Foreca1] restored default %s" % dst)
+        except Exception as e:
+            print("[Foreca1] cannot restore %s: %s" % (dst, e))
 
 
 def cleanup_temp_files(keep_token=True):

@@ -5,8 +5,10 @@
 
 import re
 import time
+import copy
 import datetime
 import logging
+import threading
 from os.path import exists
 from json import load, dump
 from typing import List, Optional
@@ -213,6 +215,85 @@ def _symbol_to_description(symbol_code):
     return descriptions.get(symbol_code, 'na')
 
 
+# ---------- Short-lived response cache (shared by all screens) ----------
+# The same JSON is requested many times in a few seconds: every LEFT/RIGHT
+# on the home re-reads location, current weather and the 10-day forecast,
+# the favorite buttons resolve 3 locations, the detail screens repeat it.
+# Seconds to keep a response, by URL fragment (first match wins).
+_CACHE_TTL = (
+    ("/locations/search/", 600),     # search results
+    ("/locations/", 24 * 3600),      # location by id / coords (static)
+    ("/data/recent/", 300),          # current weather
+    ("/data/favorites/", 600),       # daily forecast
+)
+_CACHE_MAX = 200
+_cache = {}
+_cache_lock = threading.Lock()
+
+
+def _cache_ttl(url):
+    for fragment, ttl in _CACHE_TTL:
+        if fragment in url:
+            return ttl
+    return 0
+
+
+def _cache_get(key):
+    with _cache_lock:
+        item = _cache.get(key)
+        if item and item[0] > time.time():
+            return copy.deepcopy(item[1])
+        if item:
+            del _cache[key]
+    return None
+
+
+def _cache_put(key, value, ttl):
+    if ttl <= 0 or value is None:
+        return
+    with _cache_lock:
+        if len(_cache) >= _CACHE_MAX:
+            now = time.time()
+            for k in [k for k, v in _cache.items() if v[0] <= now]:
+                del _cache[k]
+            if len(_cache) >= _CACHE_MAX:
+                _cache.pop(next(iter(_cache)))
+        _cache[key] = (time.time() + ttl, copy.deepcopy(value))
+
+
+class _CachedResponse(object):
+    """Minimal stand-in for a requests.Response served from the cache."""
+    status_code = 200
+
+    def __init__(self, data):
+        self._data = data
+
+    def json(self):
+        return copy.deepcopy(self._data)
+
+
+def _auth_get(url, headers=None, params=None, timeout=15, ttl=300):
+    """requests.get for the authenticated API with the same short cache
+    as the free API. The token (headers) is not part of the key."""
+    key = ("auth", url, tuple(sorted((params or {}).items())))
+    hit = _cache_get(key)
+    if hit is not None:
+        return _CachedResponse(hit)
+    resp = requests.get(url, headers=headers, params=params, timeout=timeout)
+    if resp.status_code == 200:
+        try:
+            _cache_put(key, resp.json(), ttl)
+        except ValueError:
+            pass
+    return resp
+
+
+def clear_response_cache():
+    """Drop all cached responses (e.g. for a forced refresh)."""
+    with _cache_lock:
+        _cache.clear()
+
+
 class ForecaFreeAPI:
     """
     Client for the public Foreca One API (no authentication required).
@@ -235,10 +316,18 @@ class ForecaFreeAPI:
         return self._scraper
 
     def _fetch_json(self, url, params=None):
+        ttl = _cache_ttl(url)
+        key = (url, tuple(sorted((params or {}).items())))
+        if ttl:
+            cached = _cache_get(key)
+            if cached is not None:
+                return cached
         try:
             resp = self._session.get(url, params=params, timeout=10)
             if resp.status_code == 200:
-                return resp.json()
+                data = resp.json()
+                _cache_put(key, data, ttl)
+                return data
             else:
                 logging.getLogger(__name__).error(
                     f"HTTP {resp.status_code} for {url}")
@@ -248,10 +337,16 @@ class ForecaFreeAPI:
             return None
 
     def _fetch_html(self, url):
-        """Fetch HTML content from a URL (used by scraping methods)."""
+        """Fetch HTML content from a URL (used by scraping methods).
+        Cached 5 minutes: the station list is scraped at every home reload."""
+        key = ("html", url)
+        cached = _cache_get(key)
+        if cached is not None:
+            return cached
         try:
             resp = self._session.get(url, timeout=10)
             if resp.status_code == 200:
+                _cache_put(key, resp.text, 300)
                 return resp.text
         except Exception as e:
             logging.getLogger(__name__).error(f"Error fetching {url}: {e}")
@@ -741,11 +836,12 @@ class ForecaWeatherAPI:
         }
 
         try:
-            resp = requests.get(
+            resp = _auth_get(
                 url,
                 headers=headers,
                 params=params,
-                timeout=15)
+                timeout=15,
+                ttl=600)
             if resp.status_code != 200:
                 return []
 
@@ -816,11 +912,12 @@ class ForecaWeatherAPI:
         }
 
         try:
-            resp = requests.get(
+            resp = _auth_get(
                 url,
                 headers=headers,
                 params=params,
-                timeout=15)
+                timeout=15,
+                ttl=600)
             if resp.status_code != 200:
                 print(
                     f"[ForecaWeatherAPI] Hourly forecast error: {resp.status_code}")
@@ -830,13 +927,16 @@ class ForecaWeatherAPI:
             # --- DEBUG: stampa i campi del primo elemento ---
             forecast_list = data.get('forecast', [])
             if forecast_list:
-                print(
-                    "[DEBUG] First forecast item keys:", list(
-                        forecast_list[0].keys()))
+                if DEBUG:
+                    print(
+                        "[DEBUG] First forecast item keys:", list(
+                            forecast_list[0].keys()))
                 if 'solarRadiation' in forecast_list[0]:
-                    print("[DEBUG] solarRadiation IS present")
+                    if DEBUG:
+                        print("[DEBUG] solarRadiation IS present")
                 else:
-                    print("[DEBUG] solarRadiation NOT present")
+                    if DEBUG:
+                        print("[DEBUG] solarRadiation NOT present")
             # -------------------------------------------------
             target_date = (
                 datetime.date.today() +
@@ -868,7 +968,8 @@ class ForecaWeatherAPI:
                     solar_radiation=item.get('solarRadiation')
                 )
                 result.append(hf)
-                print(f"[ForecaWeatherAPI] result forecast: {result}")
+                if DEBUG:
+                    print(f"[ForecaWeatherAPI] result forecast: {result}")
 
             return result
 
@@ -979,8 +1080,8 @@ class ForecaWeatherAPI:
                 print(f"[Foreca1WeatherAPI] Requesting: {url}")
                 print(f"[Foreca1WeatherAPI] Params: {params}")
 
-            response = requests.get(
-                url, headers=headers, params=params, timeout=15)
+            response = _auth_get(
+                url, headers=headers, params=params, timeout=15, ttl=300)
             if DEBUG:
                 print(
                     f"[Foreca1WeatherAPI] HTTP Status: {response.status_code}")

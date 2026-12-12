@@ -1,4 +1,5 @@
 <screen name="MapLegendOverlayImage" position="5,0" size="417,1080" title="Color Legend" flags="wfNoBorder" zPosition="12" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
     <eLabel position="63,45" size="290,1000" backgroundColor="#ffffff" zPosition="3" />
     <widget name="legend_image" position="63,45" size="290,1000" zPosition="9" scale="1" alphatest="blend" render="Pixmap" />
     <ePixmap position="135,1046" size="135,30" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/forecalogo.png" zPosition="9" scale="1" />

@@ -1,7 +1,8 @@
 <screen name="UnitSettingsSimple" position="center,center" size="1100,700" title="Foreca 1 Unit Settings" flags="wfNoBorder" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
     <!-- Description -->
     <widget name="title" position="45,45" size="1020,50" font="Liberation; 42" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" halign="center" zPosition="4" />
-    <widget name="info" position="45,95" size="1020,40" font="Liberation; 38" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
+    <widget name="info" position="45,95" size="1020,40" font="Liberation;33" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
     <ePixmap position="887,611" size="135,35" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/forecalogo.png" zPosition="10" scale="1" />
 
     <widget name="option_metric" position="150,230" size="700,70" font="Liberation;38" halign="left" zPosition="3"/>

@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Enigma2-Plugin-orange.svg" alt="Enigma2 Plugin">
   </a>
   <a href="https://github.com/Belfagor2005/ForecaOne">
-    <img src="https://img.shields.io/badge/Version-1.3.5-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.4.0-blue.svg" alt="Version">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
     <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License">
@@ -176,10 +176,11 @@
 - All three viewers feature a **dedicated color legend overlay**, togglable via the INFO button.
 
 ### 🎨 Temperature Overlay
-- Small always-on-top widget showing the current temperature
+- Small always-on-top widget: **weather icon, current temperature and city**
 - Perfect while watching TV: no need to open the plugin to check the weather
+- **Movable**: keypad presets 1-9 and fine movement with the arrows (away from channel logos)
+- Refreshes the weather **by itself every 30 minutes** (in background, no GUI freeze)
 - Toggle ON/OFF from the plugin menu (persistent across reboots)
-- Updates automatically once per minute
 - Uses the same units configured for the plugin (°C / °F)
 
 ### ⚙️ Advanced Unit Management
@@ -266,19 +267,20 @@ An example file `api_config.txt.example` is created automatically if the main fi
 
 ### Main Screen
 Upon startup, the main screen displays:
-- City, date and day name
-- Current weather (icon, temperature, description)
+- City and local time in the header, country and selected day on the right
+- **10-day strip** (day, icon, max/min) as on foreca.com: the selected day is highlighted in the theme color
+- Current weather (icon, temperature, description); on another day: forecast for that day, with min/max
 - Extended details (feels like, dew point, wind, gusts, rain, humidity, pressure, UV, AQI, probability, update time)
 - Sun information (sunrise, sunset, day length)
 - **Moon phase** (icon, name, illumination, distance, rise/set times)
 - Nearest observation station (if available)
-- Hourly list for the selected day (scrollable with UP/DOWN)
+- Hourly list for the selected day with column headers: hour, sky, temperature, feels like, wind, precipitation probability, humidity (scrollable with UP/DOWN)
 
 **Function keys:**
 - **0-9** – jump directly to the corresponding day (0 = today, 1 = tomorrow, … 9 = today+9)
 - **←/→** – previous/next day
-- **OK** – open today/tomorrow detail screen (with periods and radar map)
-- **RED** – open color selector
+- **OK** – detail views: selected hour, today/tomorrow (with periods and radar map), favorites, moon
+- **RED** – open the meteogram
 - **GREEN** – load favorite 1 (`fav1.cfg`)
 - **YELLOW** – load favorite 2 (`fav2.cfg`)
 - **BLUE** – load home city (`home.cfg`)
@@ -415,34 +417,27 @@ Navigate categories with YELLOW (next) and BLUE (prev). Inside a category, selec
 
 ### Temperature Overlay
 
-The temperature overlay is a small always-on-top widget that shows the current temperature in the top-right corner of the screen while you watch TV. It is handy if you want to keep an eye on the weather without opening the plugin.
+The temperature overlay is a small always-on-top widget that shows the **weather icon, the current temperature and the city** while you watch TV.
 
-**How to enable / disable:**
-1. Open the plugin (MENU key from the main weather screen is not needed — just open the plugin as usual).
-2. Press **MENU** on the remote control.
-3. Select **Temperature Overlay** from the list.
-4. A confirmation message appears ("Temperature overlay enabled" / "disabled").
-5. Return to TV. The overlay appears (or disappears) within a few seconds.
+**Menu → Temperature Overlay** offers two entries:
+- **Overlay: enable / disable** – persistent, survives Enigma2 restarts.
+- **Move the overlay** – the plugin hides so you can see the TV picture (and the channel logos), then:
+  - **1-9** quick positions like a phone keypad (1 = top left, 3 = top right, 5 = centre, 7 = bottom left, 9 = bottom right)
+  - **arrows** fine movement
+  - **OK** save, **EXIT** cancel
+
+The position is stored as a fraction of the screen, so it stays correct if you change resolution. Default: bottom right.
 
 **Behavior:**
-- When enabled, the widget stays visible on top of any channel, including when you change channels, open the EPG, or navigate other plugins.
-- It updates automatically **once per minute** using the last known temperature for the currently active city.
-- It follows the plugin's unit configuration: it shows **°C** in metric mode and **°F** in imperial mode.
-- The state is persistent: it survives Enigma2 restarts. If you turned it on, it will come back on after reboot.
-
-**Position and appearance:**
-- The widget is fixed in the top-right corner with a small margin.
-- Semi-transparent dark background with a yellow temperature value, sized to remain readable but not intrusive.
-- The exact appearance is defined in `overlay.py` (embedded skin), so advanced users can tweak it if desired.
-
-**Notes:**
-- The overlay is created at Enigma2 session start via `WHERE_SESSIONSTART`. It does not block the remote control, does not steal focus, and does not interfere with the InfoBar.
-- If you change the active city in the plugin, the overlay updates at the next automatic refresh (within 60 seconds).
-- If the plugin has never been opened since boot, the overlay shows `--` until the first temperature is available.
+- Stays visible on top of any channel, EPG or other plugin; it does not steal the remote control.
+- Shows the city you last opened in the plugin (today's values only: looking at another day does not change it).
+- Refreshes the current weather **by itself every 30 minutes**, and right after boot. The download runs in background. Nothing is downloaded while the overlay is disabled.
+- Follows the plugin's units (°C / °F) and scales with the screen resolution.
 
 **Files used:**
-- `/etc/enigma2/foreca/overlay_enabled.cfg` – stores `1` (enabled) or `0` (disabled)
-- `/etc/enigma2/foreca/overlay_temp.txt` – stores the last temperature string shown
+- `/etc/enigma2/foreca/overlay_enabled.cfg` – `1` (enabled) or `0` (disabled)
+- `/etc/enigma2/foreca/overlay_temp.txt` – last data shown (temperature, city, icon, location)
+- `/etc/enigma2/foreca/overlay_pos.cfg` – saved position
 
 ### Translation Settings
 Choose the translation engine:
@@ -470,20 +465,22 @@ Shows version, authors and credits.
 
 ## Custom Skins
 
-Place your custom XML files in:
+The plugin ships **one skin per screen**, in `skins/fhd/`, designed at 1920×1080. It is scaled automatically at load time to the current resolution (HD 1280×720, WQHD 2560×1440, UHD…): positions, sizes, fonts, corner radii and list templates.
+
+To use your own skin, place the XML file in:
 
 ```
 /usr/lib/enigma2/python/Plugins/Extensions/Foreca1/skins_user/<resolution>/
 ```
 
-where `<resolution>` is one of `hd`, `fhd`, or `wqhd`. The file name must match the screen class name, for example:
+where `<resolution>` is `hd`, `fhd` or `wqhd` (the current one). The file name must match the screen class name, for example:
 
 ```
 skins_user/fhd/MoonCalendar.xml
 skins_user/fhd/MoonDetailsScreen.xml
 ```
 
-If a matching file exists, the plugin loads it instead of the built-in skin. Your changes survive plugin updates.
+A personal skin is used **as it is** (not scaled). Your files survive plugin updates.
 
 ## Authenticated API Configuration (Optional)
 
@@ -558,6 +555,19 @@ An example file `api_config.txt.example` is created automatically in `/etc/enigm
 - The lunar calendar computes phases for 12 months. On older boxes this can take 2-3 seconds. The computation runs in a background thread so the UI remains responsive.
 
 ## Changelog
+
+### v1.4.0
+- **New home** in foreca.com style: 10-day strip, hourly list with column headers, compact wind block, city in the header
+- On another day the home shows the forecast for that day (min/max, forecast gusts and pressure) instead of today's values
+- **One skin per screen** (`skins/fhd`), scaled automatically to HD / WQHD / UHD; `skins/hd` and `skins/wqhd` removed
+- **Much faster**: short response cache (locations, current weather, forecasts, stations, moon rise/set), detail screens open with data ready, no GUI freezes
+- **Maps**: parallel tile downloads (max 2 connections to OpenStreetMap), base map tiles kept between sessions, map composed at the exact size (no stretching), keys pressed while loading are queued — RainViewer, Foreca maps, SVG wind maps
+- **Temperature overlay** with icon and city, movable (1-9 / arrows), auto refresh every 30 minutes
+- Weekly forecast and favorites details redesigned in the home style
+- Light themed backgrounds (moon sky, night clouds): ~40 KB instead of 0.8 MB photos
+- Fixed: moon phase name, translations with `{:.1f}`/named placeholders never applied, broken placeholders in some catalogs (crash protection), clipped fonts in 17 screens, transparency "holes" showing the TV picture, slideshow updating the GUI from a thread, update check freezing the GUI, missing logo / separator / progress bar images
+- Default config files (color list, offline city list, units, color, transparency) restored automatically when missing
+- Informational log messages only with `DEBUG`
 
 ### v1.3.5
 - Fixed favorites (Home / Fav1 / Fav2) saved without the city name

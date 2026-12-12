@@ -1,7 +1,8 @@
 <screen name="ForecaMapsMenu" position="center,center" backgroundColor="#ff000000" size="1920,1080" title="Foreca 1 Select Region" flags="wfNoBorder">
+    <!-- foreca:hybrid -->
     <!-- Description -->
     <widget name="title" position="45,45" size="1820,50" font="Liberation; 42" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" halign="center" zPosition="4" />
-    <widget name="info" position="45,95" size="1820,40" font="Liberation; 38" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
+    <widget name="info" position="45,95" size="1820,40" font="Liberation;33" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
     <ePixmap position="1632,983" size="135,35" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/forecalogo.png" zPosition="10" scale="1" />
 
     <!-- List -->

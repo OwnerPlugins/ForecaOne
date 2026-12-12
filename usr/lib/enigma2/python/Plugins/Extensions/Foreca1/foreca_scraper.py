@@ -4,6 +4,8 @@
 # foreca_scraper.py - Scraping functions for hourly forecast (regex based)
 
 import datetime
+import threading
+import time
 from json import loads, JSONDecodeError
 from typing import List
 
@@ -13,10 +15,26 @@ from . import HEADERS, DEBUG
 from .foreca_weather_api import Place, HourForecast
 
 
+# Hourly pages are cached for a few minutes: going back and forth between
+# days on the home (LEFT/RIGHT) then needs no new download.
+_HTML_TTL = 300
+_html_cache = {}
+_html_lock = threading.Lock()
+
+
 def _fetch_html(url):
+    now = time.time()
+    with _html_lock:
+        item = _html_cache.get(url)
+        if item and item[0] > now:
+            return item[1]
     try:
         resp = requests.get(url, headers=HEADERS, timeout=10)
         if resp.status_code == 200:
+            with _html_lock:
+                if len(_html_cache) > 30:
+                    _html_cache.clear()
+                _html_cache[url] = (now + _HTML_TTL, resp.text)
             return resp.text
     except Exception as e:
         print(f"[ForecaScraper] Error fetching {url}: {e}")

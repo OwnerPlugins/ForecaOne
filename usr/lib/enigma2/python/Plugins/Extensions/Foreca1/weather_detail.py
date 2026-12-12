@@ -267,10 +267,28 @@ class WeatherDetailView(Screen, HelpableScreen):
         self._update_background_colors()
         self._update_wind_icons()
 
+    def _radar_file(self, zoom):
+        return join(WEATHER_DETAIL_VIEW_DIR, 'radar_{}_{}_{}.png'.format(
+            zoom, self.lon, self.lat))
+
     def _load_radar_map(self):
         """Starts downloading the radar map with the current zoom level."""
         if self._downloading:
+            # Zoom pressed while loading: run again with the new zoom
+            self._radar_pending = True
             return
+        self._radar_pending = False
+        # Same place and zoom seen less than 10 minutes ago: show it now
+        cached = self._radar_file(self.zoom_level)
+        try:
+            from os.path import getmtime
+            from time import time as _now
+            if exists(cached) and _now() - getmtime(cached) < 600:
+                self._update_map_pixmap(cached)
+                self._reset_zoom_label()
+                return
+        except OSError:
+            pass
         from threading import Thread
         self._downloading = True
         self['zoom_label'].setText(
@@ -284,10 +302,7 @@ class WeatherDetailView(Screen, HelpableScreen):
                 self.zoom_level, self.lon, self.lat)
             response = requests.get(url, headers=HEADERS, timeout=10)
             if response.status_code == 200 and len(response.content) > 0:
-                output_file = join(
-                    WEATHER_DETAIL_VIEW_DIR,
-                    'radar_{}.png'.format(self.zoom_level)
-                )
+                output_file = self._radar_file(self.zoom_level)
                 with open(output_file, 'wb') as f:
                     f.write(response.content)
 
@@ -300,8 +315,13 @@ class WeatherDetailView(Screen, HelpableScreen):
         except Exception as e:
             print("[WeatherDetail] Download error: {}".format(e))
         finally:
-            self._downloading = False
-            reactor.callFromThread(self._reset_zoom_label)
+            reactor.callFromThread(self._radar_download_done)
+
+    def _radar_download_done(self):
+        self._downloading = False
+        self._reset_zoom_label()
+        if getattr(self, "_radar_pending", False):
+            self._load_radar_map()
 
     def zoom_in(self):
         if self.zoom_level < self.max_zoom:

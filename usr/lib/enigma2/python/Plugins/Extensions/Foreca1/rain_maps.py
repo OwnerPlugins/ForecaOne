@@ -4,7 +4,6 @@
 # wetter_maps.py - RainViewer radar viewer with geographic background
 # (free, no API key)
 
-import hashlib
 import requests
 from datetime import datetime
 from threading import Thread
@@ -23,6 +22,7 @@ from Components.Label import Label
 from Components.Sources.StaticText import StaticText
 
 from .map_legend import MapLegendOverlay  # MapLegend
+from . import tile_engine
 from .google_translate import trans
 from . import (
     _,
@@ -41,6 +41,13 @@ if not exists(RAIN_MAPS_DIR):
     makedirs(RAIN_MAPS_DIR)
 
 TILE_SIZE = 256
+# Parallel downloads (tile_engine limits OpenStreetMap to 2 connections)
+DOWNLOAD_WORKERS = 6
+# Base-map tiles never change: they are kept between sessions (file names
+# start with "osm_"), radar tiles ("radar_") are deleted on open/close.
+OSM_PREFIX = "osm"
+RADAR_PREFIX = "radar"
+CACHE_MAX_FILES = 1500
 API_URL = "https://api.rainviewer.com/public/weather-maps.json"
 OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 
@@ -131,6 +138,8 @@ class RainViewerMaps(Screen, HelpableScreen):
         self.zoom_level = 4
 
         self._downloading = False
+        self._pending_refresh = False
+        self._closed = False
         self["map"] = Pixmap()
         self["title"] = Label(_("RainViewer Radar"))
         self["time_label"] = Label("")
@@ -176,7 +185,11 @@ class RainViewerMaps(Screen, HelpableScreen):
         self.onLayoutFinish.append(self.get_widget_size)
         self.onLayoutFinish.append(self._apply_theme)
         self.onLayoutFinish.append(self.load_frame_list)
+        self.onClose.append(self._on_close)
         self.onClose.append(self.clear_cache)
+
+    def _on_close(self):
+        self._closed = True
 
     def _apply_theme(self):
         apply_global_theme(self)
@@ -219,9 +232,14 @@ class RainViewerMaps(Screen, HelpableScreen):
                     f"[RainViewer] Widget size: {self.widget_width}x{self.widget_height}")
 
     def clear_cache(self):
+        """Delete radar tiles and composed images. Base-map tiles (osm_*)
+        are kept: they do not change and re-downloading them every time
+        was the main cause of the slow loading."""
         try:
             if exists(RAIN_MAPS_DIR):
                 for f in listdir(RAIN_MAPS_DIR):
+                    if f.startswith(OSM_PREFIX + "_"):
+                        continue
                     if f.endswith('.png') or f.endswith('.jpg'):
                         remove(join(RAIN_MAPS_DIR, f))
                 if DEBUG:
@@ -237,28 +255,10 @@ class RainViewerMaps(Screen, HelpableScreen):
         return x, y
 
     def download_tile(self, url, prefix=''):
-        key = (prefix + url).encode()
-        cache_file = join(RAIN_MAPS_DIR, hashlib.md5(key).hexdigest() + '.png')
-        if exists(cache_file):
-            return cache_file
-        try:
-            if 'openstreetmap.org' in url or 'openrailwaymap.org' in url:
-                headers = OSM_HEADERS  # Use specific headers for OSM/ORM
-            else:
-                headers = HEADERS  # Use generic headers for other services
-            r = requests.get(url, headers=headers, timeout=5)
-            if r.status_code == 200:
-                with open(cache_file, 'wb') as f:
-                    f.write(r.content)
-                enforce_cache_limit(RAIN_MAPS_DIR, max_files=1500)
-                return cache_file
-            else:
-                if DEBUG:
-                    print(
-                        f"[RainViewer] Tile download error {r.status_code}: {url}")
-        except Exception as e:
-            print(f"[RainViewer] download exception: {e}")
-        return None
+        headers = OSM_HEADERS if tile_engine.is_osm_url(url) else HEADERS
+        return tile_engine.download_tile(
+            url, RAIN_MAPS_DIR, prefix or "tile", headers,
+            log_tag="[RainViewer]")
 
     def build_tile_url(self, frame_path, x, y, z):
         # Fixed parameters: size=256, color=2 (green-red), options=1_1 (blur +
@@ -295,8 +295,9 @@ class RainViewerMaps(Screen, HelpableScreen):
             self.frames = [frame['path'] for frame in data['radar']['past']]
             self.frames.reverse()  # oldest to newest
             self.current_frame = len(self.frames) - 1  # last frame
-            print(
-                f"[RainViewer] {len(self.frames)} frames available, host: {self.host}")
+            if DEBUG:
+                print(
+                    f"[RainViewer] {len(self.frames)} frames available, host: {self.host}")
             reactor.callFromThread(self.update_frame_display)
         except Exception as e:
             print(f"[RainViewer] Error: {e}")
@@ -305,13 +306,15 @@ class RainViewerMaps(Screen, HelpableScreen):
                     _("Error loading data")))
 
     def update_frame_display(self):
+        if not self.frames or self._closed:
+            return
         if self._downloading:
-            print("[RainViewer] Already downloading, skipping")
+            # Remember the last request (zoom/pan/frame pressed while
+            # loading): it is executed as soon as the current one ends.
+            self._pending_refresh = True
             return
         self._downloading = True
-
-        if not self.frames:
-            return
+        self._pending_refresh = False
         frame_path = self.frames[self.current_frame]
         timestamp = frame_path.split('/')[-1]
         try:
@@ -321,97 +324,80 @@ class RainViewerMaps(Screen, HelpableScreen):
             time_str = timestamp
         self["time_label"].setText(_("Frame: {}").format(time_str))
         self["info"].setText(_("Loading tiles..."))
-        print(f"[RainViewer] Loading frame: {frame_path}")
+        if DEBUG:
+            print(f"[RainViewer] Loading frame: {frame_path}")
         self.download_tiles(frame_path)
 
     def download_tiles(self, frame_path):
         """Download and compose tiles for the selected frame"""
         Thread(target=self._download_thread, args=(frame_path,)).start()
 
+    def _view_geometry(self):
+        """Tiles covering exactly the map widget, centred on the location."""
+        g = tile_engine.view_geometry(
+            self.center_lat, self.center_lon, self.zoom_level,
+            self.widget_width or 1819, self.widget_height or 853)
+        return g["zoom"], g["tiles"], g["cols"], g["rows"], g["crop"]
+
     def _download_thread(self, frame_path):
-        print("[RainViewer] _download_thread started")
-
-        def reset():
-            reactor.callFromThread(self._reset_download_flag)
-
         try:
-            cx, cy = self.latlon_to_tile(
-                self.center_lat, self.center_lon, self.zoom_level)
-            offset_cols = self.grid_cols // 2
-            offset_rows = self.grid_rows // 2
+            z, tiles, cols, rows, crop = self._view_geometry()
+            jobs = []
+            for col, row, x, y in tiles:
+                jobs.append(("osm", col, row,
+                             OSM_URL.format(z=z, x=x, y=y), OSM_PREFIX))
+                jobs.append(("radar", col, row,
+                             self.build_tile_url(frame_path, x, y, z),
+                             RADAR_PREFIX))
 
-            osm_tiles = []
-            radar_tiles = []
-            for dx in range(-offset_cols, offset_cols + 1):
-                for dy in range(-offset_rows, offset_rows + 1):
-                    x = cx + dx
-                    y = cy + dy
+            def fetch(job):
+                kind, col, row, url, prefix = job
+                return kind, col, row, self.download_tile(url, prefix=prefix)
 
-                    # Tile OSM
-                    osm_url = OSM_URL.format(z=self.zoom_level, x=x, y=y)
-                    osm_path = self.download_tile(osm_url, prefix='osm')
-                    if osm_path:
-                        osm_tiles.append(
-                            (dx + offset_cols, dy + offset_rows, osm_path))
-                    else:
-                        print(f"[RainViewer] OSM tile missing: ({x},{y})")
-
-                    # Tile Radar
-                    radar_url = self.build_tile_url(
-                        frame_path, x, y, self.zoom_level)
-                    radar_path = self.download_tile(radar_url, prefix='radar')
-                    if radar_path:
-                        radar_tiles.append(
-                            (dx + offset_cols, dy + offset_rows, radar_path))
-                    else:
-                        print(f"[RainViewer] Radar tile missing: ({x},{y})")
-            if osm_tiles and radar_tiles:
-                print(
-                    f"[RainViewer] {len(osm_tiles)} OSM tiles, {len(radar_tiles)} Radar tiles")
-                merged = self.merge_tiles(osm_tiles, radar_tiles)
+            results = tile_engine.run_parallel(
+                fetch, jobs, DOWNLOAD_WORKERS,
+                should_stop=lambda: self._closed)
+            if self._closed:
+                return
+            osm_tiles, radar_tiles = [], []
+            for res in results:
+                if res and res[3]:
+                    (osm_tiles if res[0] == "osm" else radar_tiles).append(
+                        (res[1], res[2], res[3]))
+            enforce_cache_limit(RAIN_MAPS_DIR, max_files=CACHE_MAX_FILES)
+            if DEBUG:
+                print("[RainViewer] %d OSM, %d radar tiles (%dx%d)" %
+                      (len(osm_tiles), len(radar_tiles), cols, rows))
+            if osm_tiles or radar_tiles:
+                merged = self.merge_tiles(
+                    osm_tiles, radar_tiles, cols, rows, crop)
                 if merged:
-                    print("[RainViewer] download_thread running")
                     reactor.callFromThread(self.show_map, merged)
                 else:
                     reactor.callFromThread(
-                        lambda: self["info"].setText(
-                            _("Merge failed")))
+                        lambda: self["info"].setText(_("Merge failed")))
             else:
                 reactor.callFromThread(
-                    lambda: self["info"].setText(
-                        _("No tiles downloaded")))
+                    lambda: self["info"].setText(_("No tiles downloaded")))
         except Exception as e:
             print(f"[RainViewer] Exception in _download_thread: {e}")
             reactor.callFromThread(
-                lambda: self["info"].setText(
-                    _("Download error")))
+                lambda: self["info"].setText(_("Download error")))
         finally:
-            reset()
+            reactor.callFromThread(self._reset_download_flag)
 
     def _reset_download_flag(self):
         self._downloading = False
+        if self._pending_refresh and not self._closed:
+            self.update_frame_display()
 
-    def merge_tiles(self, osm_tiles, radar_tiles):
+    def merge_tiles(self, osm_tiles, radar_tiles, cols=None, rows=None,
+                    crop=None):
         try:
-            # Create background with OSM tiles
-            bg = Image.new('RGBA', (self.map_w, self.map_h), (0, 0, 0, 255))
-            for col, row, path in osm_tiles:
-                tile = Image.open(path).convert('RGBA')
-                x = col * TILE_SIZE
-                y = row * TILE_SIZE
-                bg.paste(tile, (x, y), tile)
-
-            # Overlay radar tiles
-            for col, row, path in radar_tiles:
-                tile = Image.open(path).convert('RGBA')
-                x = col * TILE_SIZE
-                y = row * TILE_SIZE
-                bg.paste(tile, (x, y), tile)
-
-            bg_rgb = bg.convert('RGB')
-            out_path = join(RAIN_MAPS_DIR, 'merged.jpg')
-            bg_rgb.save(out_path, 'JPEG', quality=90)
-            return out_path
+            return tile_engine.compose(
+                [osm_tiles, radar_tiles],
+                cols or self.grid_cols, rows or self.grid_rows, crop,
+                join(RAIN_MAPS_DIR, 'merged.jpg'))
         except Exception as e:
             print(f"[RainViewer] merge error: {e}")
             return None
@@ -430,9 +416,10 @@ class RainViewerMaps(Screen, HelpableScreen):
             except Exception:
                 pass
 
-            from PIL import Image
             img = Image.open(path)
-            if hasattr(self, 'widget_width') and self.widget_width > 0:
+            if img.size == (self.widget_width, self.widget_height):
+                self["map"].instance.setPixmapFromFile(path)
+            elif hasattr(self, 'widget_width') and self.widget_width > 0:
                 img = img.resize(
                     (self.widget_width,
                      self.widget_height),

@@ -1,138 +1,179 @@
-<screen name="Foreca_Preview" position="center,center" size="1920,1080" title="Foreca 1 Weather Preview" flags="wfNoBorder" backgroundColor="#ff000000">
-    <!-- Titles -->
-    <widget source="title_version" render="Label" position="1561,995" size="145,60" font="Liberation; 24" foregroundColor="#0053a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" cornerRadius="32" />
-    <widget source="maintener" render="Label" position="1710,995" size="150,60" font="Liberation; 24" foregroundColor="#0053a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" cornerRadius="32" />
-    <widget source="title_section_weather" render="Label" position="233,1148" size="770,46" font="Liberation; 38" foregroundColor="#0053a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
-    <widget source="title_main" render="Label" position="818,26" size="1080,56" font="Liberation; 32" foregroundColor="#0053a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
-    <widget source="title_loading" render="Label" position="876,534" size="985,56" font="Liberation;34" foregroundColor="#00000000" backgroundColor="#000000" transparent="1" valign="center" zPosition="20" halign="center" />
-    <widget name="current_time" position="568,150" size="220,52" zPosition="10" font="Liberation; 48" foregroundColor="#49bbff" backgroundColor="#000000" transparent="1" valign="center" halign="center" />
-    <!-- Button icons -->
-    <widget source="key_red" render="Label" position="20,995" size="200,30" font="Regular; 28" backgroundColor="#ff0000" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_green" render="Label" position="20,1025" size="200,30" font="Regular; 28" backgroundColor="#00ff00" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_yellow" render="Label" position="220,995" size="200,30" font="Regular; 28" backgroundColor="#ffff00" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_blue" render="Label" position="220,1025" size="200,30" font="Regular; 28" backgroundColor="#0080ff" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_menu" render="Label" position="620,995" size="185,30" font="Regular; 28" backgroundColor="#92f1fc" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_info" render="Label" position="420,1025" size="200,30" font="Regular; 28" backgroundColor="#92f1fc" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_help" render="Label" position="620,1025" size="185,30" font="Regular; 28" backgroundColor="#92f1fc" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <widget source="key_ok" render="Label" position="420,995" size="200,30" font="Regular; 28" backgroundColor="#92f1fc" foregroundColor="#60d0d0d" halign="center" valign="center" zPosition="3" />
-    <!-- BACKGROUND PLATES -->
-    <widget name="background_plate" size="1920,1080" zPosition="0" position="0,0" backgroundColor="#ff9632" cornerRadius="50" />
-    <!-- Right side - Forecast section -->
-    <widget name="selection_overlay" zPosition="2" size="1080,855" position="820,130" backgroundColor="#000000" cornerRadius="32" />
-    <widget name="transp_bg_forecast" size="1080,840" zPosition="2" position="820,119" backgroundColor="#000000" cornerRadius="32" />
-    <widget name="color_bg_forecast" size="790,892" zPosition="1" position="204,1125" backgroundColor="#ff9632" cornerRadius="32" />
-    <!-- Left side - Today section -->
-    <widget name="transp_bg_today" size="770,866" zPosition="2" position="28,119" backgroundColor="#000000" cornerRadius="32" />
-    <widget name="color_bg_today" size="1892,72" zPosition="1" position="27,1104" backgroundColor="#ff9632" cornerRadius="32" />
-    <!-- Sun section -->
-    <widget name="transp_bg_sun" size="1080,60" zPosition="2" position="820,995" backgroundColor="#000000" cornerRadius="32" />
-    <widget name="color_bg_sun" size="1100,90" zPosition="1" position="810,10" backgroundColor="#ff9632" cornerRadius="32" />
-    <!-- Coordinates section -->
-    <widget name="color_bg_coords" size="790,90" zPosition="1" position="10,10" backgroundColor="#ff9632" cornerRadius="32" />
-    <widget name="transp_bg_coords" size="1080,70" zPosition="2" position="820,20" backgroundColor="#000000" cornerRadius="32" />
-    <!-- Header -->
-    <widget name="transp_bg_header" size="770,70" zPosition="2" position="28,20" backgroundColor="#000000" cornerRadius="32" />
-    <!-- Logo -->
-    <ePixmap position="849,1005" size="150,40" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/forecalogo.png" zPosition="10" scale="1" />
-    <widget source="menu" render="Listbox" position="840,145" size="1050,775" scrollbarMode="showOnDemand" zPosition="10" transparent="1" backgroundColor="#000000">
+<screen name="Foreca_Preview" position="center,center" size="1920,1080" title="Foreca One" flags="wfNoBorder" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
+    <!-- FHD master: scaled at runtime for HD / WQHD / UHD (see load_skin_by_class) -->
+    <!-- THEME: background_plate, color_bg_* and selection_overlay take the theme color; transp_bg_* take the transparency setting -->
+    <widget name="background_plate" position="0,0" size="1920,1080" zPosition="0" backgroundColor="#001e50e6" cornerRadius="40" />
+    <widget name="color_bg_today" position="0,0" size="2,2" zPosition="0" backgroundColor="#001e50e6" cornerRadius="0" />
+    <widget name="color_bg_forecast" position="0,0" size="2,2" zPosition="0" backgroundColor="#001e50e6" cornerRadius="0" />
+    <widget name="color_bg_sun" position="0,0" size="2,2" zPosition="0" backgroundColor="#001e50e6" cornerRadius="0" />
+    <widget name="color_bg_coords" position="0,0" size="2,2" zPosition="0" backgroundColor="#001e50e6" cornerRadius="0" />
+    <widget name="transp_bg_header" position="30,18" size="760,72" zPosition="2" backgroundColor="#a0000000" cornerRadius="24" />
+    <widget name="transp_bg_coords" position="810,18" size="1080,72" zPosition="2" backgroundColor="#a0000000" cornerRadius="24" />
+    <widget name="transp_bg_today" position="30,110" size="760,870" zPosition="2" backgroundColor="#a0000000" cornerRadius="28" />
+    <widget name="transp_bg_days" position="810,110" size="1080,150" zPosition="2" backgroundColor="#a0000000" cornerRadius="28" />
+    <widget name="transp_bg_forecast" position="810,276" size="1080,704" zPosition="2" backgroundColor="#a0000000" cornerRadius="28" />
+    <widget name="transp_bg_keys" position="30,995" size="760,65" zPosition="2" backgroundColor="#a0000000" cornerRadius="22" />
+    <widget name="transp_bg_sun" position="810,995" size="1080,65" zPosition="2" backgroundColor="#a0000000" cornerRadius="22" />
+    <widget name="selection_overlay" position="830,322" size="1040,2" zPosition="4" backgroundColor="#001e50e6" />
+    <!-- HEADER -->
+    <widget name="city_name" position="56,18" size="520,72" font="Liberation;36" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="current_time" position="580,18" size="190,72" font="Liberation;36" foregroundColor="#0049bbff" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget source="title_main" render="Label" position="830,18" size="1040,72" font="Liberation;32" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <!-- NOW CARD -->
+    <widget source="title_section_weather" render="Label" position="60,120" size="700,36" font="Liberation;24" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="temperature_current" position="60,160" size="290,130" font="Liberation;104" foregroundColor="#0049bbff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_weather" position="350,160" size="140,140" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="compass_bg" position="606,170" size="120,120" zPosition="8" backgroundColor="#4022303e" cornerRadius="60" />
+    <widget name="North" position="652,168" size="28,28" font="Liberation;22" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="South" position="652,264" size="28,28" font="Liberation;22" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="West" position="604,216" size="28,28" font="Liberation;22" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="East" position="700,216" size="28,28" font="Liberation;22" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="icon_wind" position="641,205" size="50,50" scale="1" alphatest="blend" transparent="1" zPosition="11" />
+    <widget name="weather_description" position="60,300" size="560,46" font="Liberation;34" foregroundColor="#007cfc7c" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_wind_direction" position="636,296" size="60,60" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <!-- details grid: 2 columns -->
+    <widget name="icon_temp_perc" position="60,365" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="temperature_feelslike" position="110,365" size="290,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_dew_point" position="410,365" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="dewpoint_value" position="460,365" size="300,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_humidity" position="60,415" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="humidity_value" position="110,415" size="290,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_pressure" position="410,415" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="barometer_desc" position="460,415" size="140,40" font="Liberation;26" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="pressure_value" position="600,415" size="160,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_wind_speed" position="60,465" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="wind_speed_value" position="110,465" size="290,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_wind_burst" position="410,465" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="wind_gust_value" position="460,465" size="300,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_rain" position="60,515" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="rain_value" position="110,515" size="290,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_rainp" position="410,515" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="rainp_value" position="460,515" size="300,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_snowp" position="60,565" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="snowp_value" position="110,565" size="290,40" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_observation" position="410,565" size="40,40" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="station_name" position="460,565" size="300,40" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <!-- tiles: UV / AQI / solar radiation -->
+    <widget name="tile_uvi_bg" position="60,622" size="220,76" zPosition="3" backgroundColor="#4022303e" cornerRadius="16" />
+    <widget name="icon_uvi" position="72,635" size="50,50" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="uvi_desc" position="130,626" size="142,34" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="uvi_value" position="130,658" size="142,34" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="tile_aqi_bg" position="300,622" size="220,76" zPosition="3" backgroundColor="#4022303e" cornerRadius="16" />
+    <widget name="icon_aqi" position="312,635" size="50,50" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="aqi_desc" position="370,626" size="142,34" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="aqi_value" position="370,658" size="142,34" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="tile_solar_bg" position="540,622" size="220,76" zPosition="3" backgroundColor="#4022303e" cornerRadius="16" />
+    <widget name="icon_solar" position="552,635" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/rdsun.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="solar_desc" position="610,626" size="142,34" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="solar_value" position="610,658" size="142,34" font="Liberation;26" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="divider_line" position="60,712" size="700,2" zPosition="4" backgroundColor="#40556677" />
+    <!-- sun and moon -->
+    <widget name="day_length" position="285,722" size="250,34" font="Liberation;26" foregroundColor="#00ff9632" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="icon_sun" position="320,758" size="180,148" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="icon_moon" position="374,798" size="72,72" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/moon/moon0000.png" scale="1" alphatest="blend" transparent="1" zPosition="11" />
+    <widget name="icon_sunrise" position="60,728" size="44,44" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/sunrise.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="sunrise_value" position="112,722" size="170,32" font="Liberation;27" foregroundColor="#00ff9632" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="sunrise_label" position="112,754" size="170,28" font="Liberation;22" foregroundColor="#00ff9632" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_sunset" position="716,728" size="44,44" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/sunset.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="sunset_value" position="536,722" size="172,32" font="Liberation;27" foregroundColor="#00ff9632" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget name="sunset_label" position="536,754" size="172,28" font="Liberation;22" foregroundColor="#00ff9632" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget name="icon_moonrise" position="60,808" size="44,44" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moonrise.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="moonrise_value" position="112,802" size="170,32" font="Liberation;27" foregroundColor="#0092f1fc" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="moonrise_label" position="112,834" size="170,28" font="Liberation;22" foregroundColor="#0092f1fc" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="icon_moonset" position="716,808" size="44,44" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moonset.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="moonset_value" position="536,802" size="172,32" font="Liberation;27" foregroundColor="#0092f1fc" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget name="moonset_label" position="536,834" size="172,28" font="Liberation;22" foregroundColor="#0092f1fc" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget name="icon_moon_light" position="60,880" size="36,36" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moon_light.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="moon_illum" position="104,876" size="240,30" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="illum_bar" position="104,910" size="200,8" foregroundColor="#0092f1fc" backgroundColor="#00384858" borderWidth="0" zPosition="10" />
+    <widget name="moon_distance" position="420,876" size="280,30" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="right" valign="center" zPosition="10" />
+    <widget name="icon_moon_dist" position="706,878" size="54,34" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moon_dist.png" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="moon_label" position="60,922" size="700,40" font="Liberation;30" foregroundColor="#0092f1fc" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <!-- DAY STRIP (10 days, LEFT/RIGHT or 0-9 to select) -->
+    <widget name="day0_bg" position="820,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day0_name" position="820,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day0_icon" position="842,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day0_temp" position="820,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day1_bg" position="926,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day1_name" position="926,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day1_icon" position="948,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day1_temp" position="926,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day2_bg" position="1032,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day2_name" position="1032,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day2_icon" position="1054,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day2_temp" position="1032,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day3_bg" position="1138,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day3_name" position="1138,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day3_icon" position="1160,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day3_temp" position="1138,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day4_bg" position="1244,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day4_name" position="1244,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day4_icon" position="1266,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day4_temp" position="1244,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day5_bg" position="1350,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day5_name" position="1350,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day5_icon" position="1372,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day5_temp" position="1350,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day6_bg" position="1456,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day6_name" position="1456,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day6_icon" position="1478,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day6_temp" position="1456,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day7_bg" position="1562,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day7_name" position="1562,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day7_icon" position="1584,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day7_temp" position="1562,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day8_bg" position="1668,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day8_name" position="1668,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day8_icon" position="1690,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day8_temp" position="1668,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day9_bg" position="1774,118" size="100,134" zPosition="3" backgroundColor="#40000000" cornerRadius="18" />
+    <widget name="day9_name" position="1774,122" size="100,30" font="Liberation;24" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="day9_icon" position="1796,154" size="56,56" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="day9_temp" position="1774,214" size="100,32" font="Liberation;24" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <!-- HOURLY LIST: column headers + list -->
+    <widget name="hdr_hour" position="835,286" size="95,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="hdr_sky" position="935,286" size="370,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="hdr_temp" position="1313,286" size="110,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="hdr_feels" position="1425,286" size="120,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="hdr_wind" position="1553,286" size="160,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget name="hdr_precip" position="1717,286" size="75,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget name="hdr_hum" position="1795,286" size="75,34" font="Liberation;22" foregroundColor="#008fa8c0" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget source="menu" render="Listbox" position="825,330" size="1050,637" scrollbarMode="showOnDemand" transparent="1" zPosition="10" backgroundColor="#00000000">
         <convert type="TemplatedMultiContent">
             {"template": [
-                MultiContentEntryText(pos = (20, 0), size = (90, 110), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
-
-                MultiContentEntryPixmapAlphaBlend(pos = (110, 24), size = (70, 70), png = 4),
-                MultiContentEntryText(pos = (200, 20), size = (140, 35), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
-                MultiContentEntryText(pos = (200, 65), size = (140, 35), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3),
-                
-                MultiContentEntryPixmapAlphaBlend(pos = (360, 30), size = (50, 50), png = 2),
-                MultiContentEntryText(pos = (410, 20), size = (120, 35), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 5),
-                MultiContentEntryText(pos = (410, 65), size = (120, 35), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 6),
-                
-                MultiContentEntryText(pos = (540, 1), size = (550, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 7),
-                MultiContentEntryText(pos = (560, 31), size = (480, 24), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 8),
-                MultiContentEntryText(pos = (560, 56), size = (480, 24), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 9),
-                MultiContentEntryText(pos = (560, 81), size = (480, 24), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 10),
+                MultiContentEntryText(pos = (10, 0), size = (95, 90), font = 0, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0),
+                MultiContentEntryPixmapAlphaBlend(pos = (110, 10), size = (70, 70), png = 4),
+                MultiContentEntryText(pos = (192, 5), size = (290, 80), font = 1, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_WRAP, text = 7),
+                MultiContentEntryText(pos = (488, 0), size = (110, 90), font = 2, flags = RT_HALIGN_CENTER | RT_VALIGN_CENTER, text = 3),
+                MultiContentEntryText(pos = (600, 0), size = (120, 90), font = 1, flags = RT_HALIGN_CENTER | RT_VALIGN_CENTER, text = 11),
+                MultiContentEntryPixmapAlphaBlend(pos = (728, 27), size = (36, 36), png = 2),
+                MultiContentEntryText(pos = (770, 0), size = (120, 90), font = 1, flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 6),
+                MultiContentEntryText(pos = (892, 0), size = (75, 90), font = 1, flags = RT_HALIGN_CENTER | RT_VALIGN_CENTER, text = 12),
+                MultiContentEntryText(pos = (970, 0), size = (75, 90), font = 1, flags = RT_HALIGN_CENTER | RT_VALIGN_CENTER, text = 13)
             ],
-            "fonts": [gFont("Regular", 26), gFont("Regular", 20)],
-            "itemHeight": 110
+            "fonts": [gFont("Liberation", 30), gFont("Liberation", 26), gFont("Liberation", 36)],
+            "itemHeight": 90
             }
         </convert>
     </widget>
-    <!-- Location and current weather -->
-    <widget name="city_name" position="164,1122" size="769,45" zPosition="10" font="Liberation; 34" backgroundColor="#000000" transparent="1" valign="center" halign="center" foregroundColor="#0053a9ff" />
-    <widget name="temperature_current" position="63,147" size="150,60" zPosition="10" font="Liberation;54" foregroundColor="#49bbff" backgroundColor="#000000" transparent="1" valign="center" halign="center" />
-    <widget name="icon_temp_perc" position="40,590" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="temperature_feelslike" position="95,595" size="350,40" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" />
-    <!-- Moon phase -->
-    <widget name="icon_moon" position="358,345" size="90,90" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/moon/moon0000.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="moon_label" position="145,435" size="500,40" font="Liberation; 32" foregroundColor="#92f1fc" backgroundColor="#000000" transparent="1" valign="center" halign="center" zPosition="10" />
-    <widget name="icon_moon_light" position="40,470" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moon_light.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="moon_illum" position="95,470" size="260,40" font="Liberation; 26" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="left" zPosition="10" />
-    <widget name="illum_bar" position="95,510" size="250,15" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/buttons/progress_big.png" borderWidth="2" borderColor="#cccccc" zPosition="9" />
-    <widget name="icon_moon_dist" position="700,468" size="80,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moon_dist.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="moon_distance" position="360,470" size="330,40" zPosition="10" font="Liberation; 26" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_moonrise" position="40,338" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moonrise.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="moonrise_label" position="100,365" size="170,30" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="moonrise_value" position="100,335" size="170,30" font="Regular; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="left" zPosition="10" />
-    <widget name="icon_moonset" position="730,338" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/moonset.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="moonset_label" position="490,365" size="230,30" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="moonset_value" position="490,335" size="230,30" font="Regular; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="right" zPosition="10" />
-    <!-- Station -->
-    <widget name="station_name" position="95,540" size="491,40" font="Liberation; 26" halign="left" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" />
-    <!-- Weather description and details -->
-    <widget name="weather_description" position="29,20" size="770,70" zPosition="10" font="Liberation; 32" foregroundColor="#fe00" backgroundColor="#000000" transparent="1" valign="center" halign="center" />
-    <widget name="icon_sun" position="230,167" size="345,260" zPosition="8" backgroundColor="#000000" transparent="1" alphatest="blend" scale="1" />
-    <widget name="icon_dew_point" position="40,756" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="dewpoint_value" position="95,763" size="330,40" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="icon_weather" position="345,215" size="120,120" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <!-- Wind values -->
-    <widget name="icon_wind_speed" position="730,650" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="wind_speed_value" position="395,655" size="330,40" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_wind_direction" position="619,541" size="90,90" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="wind_gust_value" position="395,710" size="330,40" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_wind_burst" position="730,705" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <!-- Precipitation, humidity, pressure -->
-    <widget name="icon_rain" position="40,811" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="rain_value" position="95,815" size="350,40" zPosition="10" font="Liberation;26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="icon_humidity" position="40,700" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="humidity_value" position="95,710" size="350,40" zPosition="10" font="Liberation;26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="icon_pressure" position="40,645" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="barometer_desc" position="95,638" size="350,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="pressure_value" position="95,668" size="350,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <!-- Sun info -->
-    <widget name="day_length" position="306,185" size="200,38" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="center" />
-    <widget name="sunrise_label" position="100,285" size="230,33" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="icon_sunrise" position="40,260" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/sunrise.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="sunrise_value" position="100,258" size="230,28" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="left" />
-    <widget name="sunset_label" position="490,285" size="230,33" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_sunset" position="730,260" size="50,50" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/sunset.png" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="sunset_value" position="490,258" size="230,28" zPosition="10" font="Liberation; 28" foregroundColor="#ff9632" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <!-- uva -->
-    <widget name="uvi_value" position="395,798" size="330,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="uvi_desc" position="395,763" size="330,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_uvi" position="730,776" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <!-- sola radiation -->
-    <widget name="solar_value" position="395,942" size="330,35" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" zPosition="10" alphatest="blend" />
-    <widget name="solar_desc" position="395,910" size="330,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-    <widget name="icon_solar" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/rdsun.png" position="730,915" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <!-- AQI, probabilità pioggia/neve, aggiornamento -->
-    <widget name="icon_aqi" position="730,845" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="aqi_value" position="395,870" size="330,40" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" zPosition="10" />
-    <widget name="aqi_desc" position="395,841" size="330,35" zPosition="10" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="right" />
-
-    <widget name="icon_rainp" position="40,865" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="rainp_value" position="95,870" size="350,40" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" zPosition="10" />
-
-    <widget name="icon_snowp" position="40,920" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="snowp_value" position="95,925" size="350,40" font="Liberation; 26" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" zPosition="10" />
-
-    <widget name="icon_updated" position="1057,999" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="updated_label" position="1113,1007" size="430,32" font="Liberation; 24" foregroundColor="#ffffff" backgroundColor="#000000" transparent="1" valign="center" halign="left" zPosition="10" />
-    <!-- Station -->
-    <widget name="icon_observation" position="40,535" size="50,50" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <!-- Compass directions -->
-    <widget name="icon_wind" position="744,568" size="40,41" scale="1" zPosition="10" backgroundColor="#000000" transparent="1" alphatest="blend" />
-    <widget name="North" position="615,512" size="28,28" transparent="1" backgroundColor="#000080" foregroundColor="#0053a9ff" font="Liberation;22" zPosition="10" halign="center" valign="center" alphatest="blend" />
-    <widget name="South" position="615,633" size="28,28" transparent="1" backgroundColor="#000080" foregroundColor="#0053a9ff" font="Liberation;22" zPosition="10" halign="center" valign="center" alphatest="blend" />
-    <widget name="East" position="703,575" size="28,28" transparent="1" backgroundColor="#000080" foregroundColor="#0053a9ff" font="Liberation;22" zPosition="11" halign="center" valign="center" alphatest="blend" />
-    <widget name="West" position="547,575" size="28,28" transparent="1" backgroundColor="#000080" foregroundColor="#0053a9ff" font="Liberation;22" zPosition="10" halign="center" valign="center" alphatest="blend" />
+    <!-- FOOTER: keys -->
+    <eLabel position="48,1006" size="14,14" backgroundColor="#00e53935" cornerRadius="7" zPosition="10" />
+    <widget source="key_red" render="Label" position="70,999" size="160,28" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <eLabel position="233,1006" size="14,14" backgroundColor="#0043a047" cornerRadius="7" zPosition="10" />
+    <widget source="key_green" render="Label" position="255,999" size="160,28" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <eLabel position="418,1006" size="14,14" backgroundColor="#00fdd835" cornerRadius="7" zPosition="10" />
+    <widget source="key_yellow" render="Label" position="440,999" size="160,28" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <eLabel position="603,1006" size="14,14" backgroundColor="#001e88e5" cornerRadius="7" zPosition="10" />
+    <widget source="key_blue" render="Label" position="625,999" size="160,28" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget source="key_ok" render="Label" position="70,1028" size="160,28" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget source="key_menu" render="Label" position="255,1028" size="160,28" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget source="key_info" render="Label" position="440,1028" size="160,28" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget source="key_help" render="Label" position="625,1028" size="160,28" font="Liberation;22" foregroundColor="#00c8d8e8" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <!-- FOOTER: logo, last update, version -->
+    <ePixmap position="835,1007" size="174,40" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Foreca1/images/forecalogo.png" alphatest="blend" scale="1" zPosition="10" />
+    <widget name="icon_updated" position="1030,1005" size="44,44" scale="1" alphatest="blend" transparent="1" zPosition="10" />
+    <widget name="updated_label" position="1082,1005" size="440,44" font="Liberation;22" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="left" valign="center" zPosition="10" />
+    <widget source="title_version" render="Label" position="1530,998" size="170,58" font="Liberation;20" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget source="maintener" render="Label" position="1705,998" size="170,58" font="Liberation;20" foregroundColor="#009fd4ff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="10" />
+    <widget source="title_loading" render="Label" position="830,600" size="1040,60" font="Liberation;34" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="20" />
 </screen>

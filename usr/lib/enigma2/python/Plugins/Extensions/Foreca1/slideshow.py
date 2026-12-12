@@ -29,6 +29,10 @@ from . import (
     load_skin_for_class,
     apply_global_theme,
 )
+from . import tile_engine
+
+# Wetterkontor maps are updated a few times a day: keep them for one hour
+WETTERKONTOR_MAX_AGE = 3600
 
 
 REGION_MAPS_EUROPE = [
@@ -147,15 +151,23 @@ class ForecaSlideshow(Screen, HelpableScreen):
         self.onLayoutFinish.append(self.start_download)
         self.onLayoutFinish.append(self._apply_theme)
         self.onClose.append(self.clear_cache)
+        self._closed = False
+        self.onClose.append(self._mark_closed)
 
     def _apply_theme(self):
         apply_global_theme(self)
 
     def clear_cache(self):
+        """Remove only images older than WETTERKONTOR_MAX_AGE: reopening the
+        same region within the hour shows the maps immediately."""
         if exists(WETTERKONTOR_CACHE):
             try:
+                from os.path import getmtime
+                from time import time as _now
                 for f in listdir(WETTERKONTOR_CACHE):
-                    remove(join(WETTERKONTOR_CACHE, f))
+                    path = join(WETTERKONTOR_CACHE, f)
+                    if _now() - getmtime(path) > WETTERKONTOR_MAX_AGE:
+                        remove(path)
                 if DEBUG:
                     print(
                         f"[WetterKontor] Cleaned temporary files from {WETTERKONTOR_CACHE}")
@@ -183,25 +195,41 @@ class ForecaSlideshow(Screen, HelpableScreen):
     def download_all_images(self):
         """Download all 6 images for the region"""
 
-        for i in range(self.total_images):
+        def fetch(i):
             url = f"https://img.wetterkontor.de/karten/{self.region_code}{i}.jpg"
             cache_file = join(
                 WETTERKONTOR_CACHE,
                 f"{self.region_code}_{i}.jpg")
-            if not exists(cache_file):
-                try:
-                    response = requests.get(url, timeout=10)
-                    if response.status_code == 200:
-                        with open(cache_file, 'wb') as f:
-                            f.write(response.content)
-                        if DEBUG:
-                            print(f"[Foreca1] Downloaded: {url}")
-                    else:
-                        print(f"[Foreca1] Failed to download: {url}")
-                except Exception as e:
-                    print(f"[Foreca1] Error downloading {url}: {e}")
+            if exists(cache_file) or self._closed:
+                return
+            try:
+                response = requests.get(url, timeout=10)
+                if response.status_code == 200:
+                    tmp = cache_file + ".part"
+                    with open(tmp, 'wb') as f:
+                        f.write(response.content)
+                    from os import rename
+                    rename(tmp, cache_file)
+                    if DEBUG:
+                        print(f"[Foreca1] Downloaded: {url}")
+                else:
+                    print(f"[Foreca1] Failed to download: {url}")
+            except Exception as e:
+                print(f"[Foreca1] Error downloading {url}: {e}")
 
-        self.show_image(0)
+        # The 6 images in parallel (3 connections)
+        tile_engine.run_parallel(fetch, range(self.total_images), 3)
+
+        # Widgets may only be touched from the GUI thread
+        from twisted.internet import reactor
+        reactor.callFromThread(self._show_first_image)
+
+    def _mark_closed(self):
+        self._closed = True
+
+    def _show_first_image(self):
+        if not self._closed:
+            self.show_image(0)
 
     def show_image(self, index):
         """Show a specific image with the corresponding day label."""

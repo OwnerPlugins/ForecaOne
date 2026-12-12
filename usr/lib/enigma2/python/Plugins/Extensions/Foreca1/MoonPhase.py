@@ -8,7 +8,7 @@ import time
 import datetime
 import math
 from os.path import exists, join, isdir, basename
-from threading import Thread
+from threading import Thread, Lock
 import requests
 
 from . import _, DEBUG
@@ -25,6 +25,11 @@ MOON_PHASES = {
     "Last Quarter": _("Last Quarter"),
     "Waning Crescent": _("Waning Crescent"),
 }
+
+
+_MOON_CACHE = {}
+_MOON_CACHE_LOCK = Lock()
+_MOON_CACHE_TTL = 6 * 3600
 
 
 class MoonPhase:
@@ -48,13 +53,17 @@ class MoonPhase:
             return 75
 
         if "waxing crescent" in name:
-            return int(round(illum_percent * 25 / 50))
+            idx = int(round(illum_percent * 25 / 50))
+            return max(1, min(24, idx))
         if "waxing gibbous" in name:
-            return int(round(25 + (illum_percent - 50) * 25 / 50))
+            idx = int(round(25 + (illum_percent - 50) * 25 / 50))
+            return max(26, min(49, idx))
         if "waning gibbous" in name:
-            return int(round(50 + (100 - illum_percent) * 25 / 50))
+            idx = int(round(50 + (100 - illum_percent) * 25 / 50))
+            return max(51, min(74, idx))
         if "waning crescent" in name:
-            return int(round(75 + (50 - illum_percent) * 25 / 50))
+            idx = int(round(75 + (50 - illum_percent) * 25 / 50))
+            return max(76, min(99, idx))
         return 50
 
     # ------------------------------------------------------------------
@@ -62,67 +71,28 @@ class MoonPhase:
     # ------------------------------------------------------------------
     def _get_phase_name_from_date(self, dt):
         """
-        Calculate accurate moon phase name for given datetime.
-        Uses the nearest main phase (New/First/Full/Last) and then
-        determines the intermediate phase based on illumination and trend.
+        Calculate the moon phase name for the given datetime.
+
+        The name is derived from the illuminated fraction (Meeus) and its
+        trend (waxing/waning), both computed precisely. The previous method
+        estimated the lunation number from the calendar date, which could
+        land on the wrong quarter (e.g. "Waxing Gibbous" at 7% illumination).
         """
-        # Calculate Julian Day
         jd = DtoJD(dt.day, dt.month, dt.year, dt.hour, dt.minute, dt.second)
 
-        # Calculate illumination and trend (waxing/waning)
         illum = LunarIllum(jd) * 100
-        jd_next = jd + 0.25
-        illum_next = LunarIllum(jd_next) * 100
-        waxing = illum_next > illum   # True = waxing, False = waning
+        # Symmetric difference: robust also very close to new/full moon
+        waxing = LunarIllum(jd + 0.25) > LunarIllum(jd - 0.25)
 
-        # Calculate k value (number of lunations since 2000)
-        year = dt.year
-        month = dt.month
-        day = dt.day + (dt.hour + dt.minute / 60.0 + dt.second / 3600.0) / 24.0
-        YearFrac = year + (month - 1 + (day - 1) / 30.5) / 12
-        k = (YearFrac - 2000) * 12.3685
-
-        # Round to the nearest quarter (0, 0.25, 0.5, 0.75)
-        k0 = round(k * 4) / 4.0
-        jd_phase = JDLunarPhase(k0)
-
-        # Determine the main phase name based on fractional part of k0
-        frac = abs(k0 - int(k0))
-        if frac < 0.01:
-            main_phase = "New Moon"
-        elif abs(frac - 0.25) < 0.01:
-            main_phase = "First Quarter"
-        elif abs(frac - 0.5) < 0.01:
-            main_phase = "Full Moon"
-        else:
-            main_phase = "Last Quarter"
-
-        # If we are extremely close to the main phase (within ~0.02 days ≈ 30
-        # minutes)
-        if abs(jd - jd_phase) < 0.02:
-            return main_phase
-
-        # Determine intermediate phase
-        if main_phase == "New Moon":
+        if illum < 1.0:
+            return "New Moon"
+        if illum > 99.0:
+            return "Full Moon"
+        if 47.0 <= illum <= 53.0:
+            return "First Quarter" if waxing else "Last Quarter"
+        if illum < 50.0:
             return "Waxing Crescent" if waxing else "Waning Crescent"
-        elif main_phase == "First Quarter":
-            # After First Quarter -> Waxing Gibbous; before -> Waxing Crescent
-            if waxing:
-                return "Waxing Gibbous"
-            else:
-                return "Waxing Crescent"
-        elif main_phase == "Full Moon":
-            # After Full Moon -> Waning Gibbous; before -> Waxing Gibbous
-            if waxing:
-                return "Waxing Gibbous"
-            else:
-                return "Waning Gibbous"
-        else:  # Last Quarter
-            # After Last Quarter -> Waning Crescent; before -> Waning Gibbous
-            if waxing:
-                return "Waning Gibbous"
-            else:
-                return "Waning Crescent"
+        return "Waxing Gibbous" if waxing else "Waning Gibbous"
 
     # ------------------------------------------------------------------
     # Get complete information for a date (default now)
@@ -218,8 +188,30 @@ class MoonPhase:
             date=None):
         if offset_hours is None:
             offset_hours = self._get_offset_hours()
+        base_date = date if date is not None else datetime.date.today()
+        # Rise/set times of a given day and place do not change: cache them
+        # (every LEFT/RIGHT on the home asked the USNO server again)
+        cache_key = (round(float(lat), 3), round(float(lon), 3),
+                     str(base_date)[:10], offset_hours, max_days)
+        with _MOON_CACHE_LOCK:
+            hit = _MOON_CACHE.get(cache_key)
+        if hit and time.time() - hit[0] < _MOON_CACHE_TTL:
+            if hit[1].get("illumination") is not None:
+                self.api_data = hit[1]
+            return dict(hit[1])
+        result = self._get_moon_data_from_api_uncached(
+            lat, lon, max_days, offset_hours, base_date)
+        if result and (result.get("rise") != "N/A" or
+                       result.get("set") != "N/A"):
+            with _MOON_CACHE_LOCK:
+                if len(_MOON_CACHE) > 100:
+                    _MOON_CACHE.clear()
+                _MOON_CACHE[cache_key] = (time.time(), dict(result))
+        return result
+
+    def _get_moon_data_from_api_uncached(self, lat, lon, max_days,
+                                         offset_hours, base_date):
         try:
-            base_date = date if date is not None else datetime.date.today()
             moonrise = "N/A"
             moonset = "N/A"
             phase_name = "N/A"

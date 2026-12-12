@@ -1,4 +1,5 @@
 <screen name="ColorSelector" position="center,center" backgroundColor="#ff000000" size="1160,940" flags="wfNoBorder">
+    <!-- foreca:hybrid -->
     <!-- List -->
     <widget name="menu" itemHeight="44" position="80,105" size="1000,44*15" enableWrapAround="1" scrollbarMode="showOnDemand" valign="center" font="Liberation;32" transparent="1" backgroundColor="#000000" zPosition="3" />
     <!-- Description -->

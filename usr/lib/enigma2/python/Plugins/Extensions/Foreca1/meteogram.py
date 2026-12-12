@@ -54,26 +54,12 @@ if not exists(METEOGRAM_DIR):
 desk = getDesktop(0)
 res = (desk.size().width(), desk.size().height())
 
-if res == (1920, 1080):     # Full HD
-    GRAPH_WIDTH = 1665
-    GRAPH_HEIGHT = 522
-    HOUR_STEP = 48
-    GRAPH_TOP = 198
-elif res == (1280, 720):    # HD ready
-    GRAPH_WIDTH = 1105
-    GRAPH_HEIGHT = 348
-    HOUR_STEP = 32
-    GRAPH_TOP = 132
-elif res == (2560, 1440):   # WQHD
-    GRAPH_WIDTH = 2215
-    GRAPH_HEIGHT = 696
-    HOUR_STEP = 64
-    GRAPH_TOP = 264
-else:                       # fallback (should match skin defaults)
-    GRAPH_WIDTH = 1665
-    GRAPH_HEIGHT = 522
-    HOUR_STEP = 48
-    GRAPH_TOP = 198
+# FHD values, scaled exactly like the hybrid skin (HD, WQHD, UHD...)
+_GRAPH_SCALE = res[0] / 1920.0 if res[0] else 1.0
+GRAPH_WIDTH = int(round(1665 * _GRAPH_SCALE))
+GRAPH_HEIGHT = int(round(522 * _GRAPH_SCALE))
+HOUR_STEP = int(round(48 * _GRAPH_SCALE))
+GRAPH_TOP = int(round(198 * _GRAPH_SCALE))
 
 # Number of 3-hour periods to display (covers ~4.5 days, but typically we
 # have 7 days)

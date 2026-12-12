@@ -396,8 +396,9 @@ class ForecaMapAPI:
                         deleted_files += 1
 
             if deleted_files > 0:
-                print(
-                    f"[Foreca1MapAPI] Cleared {deleted_files} old cache files")
+                if DEBUG:
+                    print(
+                        f"[Foreca1MapAPI] Cleared {deleted_files} old cache files")
 
         except Exception as e:
             print(f"[Foreca1MapAPI] Error clearing cache: {e}")

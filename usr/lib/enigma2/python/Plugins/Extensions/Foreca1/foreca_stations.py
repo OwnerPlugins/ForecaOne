@@ -81,7 +81,18 @@ class ForecaStations(Screen, HelpableScreen):
         apply_global_theme(self)
 
     def load_stations(self):
+        """Fetch in a thread (scraping can take seconds), fill the list on
+        the GUI thread."""
         self["info"].setText(_("Loading..."))
+        self._closed = False
+        self.onClose.append(self._mark_closed)
+        from threading import Thread
+        Thread(target=self._load_stations_worker).start()
+
+    def _mark_closed(self):
+        self._closed = True
+
+    def _load_stations_worker(self):
         observations = []
         self.source = None  # Track the source used
 
@@ -94,7 +105,8 @@ class ForecaStations(Screen, HelpableScreen):
                     self.location_id, station_limit=15)
                 if observations:
                     self.source = "API"
-                    print("[ForecaStations] Authenticated API used")
+                    if DEBUG:
+                        print("[ForecaStations] Authenticated API used")
             except Exception as e:
                 print(f"[ForecaStations] Auth API error: {e}")
                 observations = []
@@ -112,6 +124,12 @@ class ForecaStations(Screen, HelpableScreen):
             except Exception as e:
                 print(f"[ForecaStations] Scraping error: {e}")
 
+        from twisted.internet import reactor
+        reactor.callFromThread(self._show_stations, observations)
+
+    def _show_stations(self, observations):
+        if getattr(self, "_closed", False):
+            return
         if not observations:
             self["info"].setText(_("No station data available"))
             self["list"].setList([(_("No stations found"), None)])

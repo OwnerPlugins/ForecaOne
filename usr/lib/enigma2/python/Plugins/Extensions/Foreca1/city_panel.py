@@ -27,7 +27,8 @@ from . import (
     load_skin_for_class,
     apply_global_theme,
     HEADERS,
-    SYSTEM_DIR
+    SYSTEM_DIR,
+    skin_scale
 )
 from .google_translate import _get_system_language
 
@@ -40,13 +41,15 @@ class CityPanel4List(GUIComponent):
     def __init__(self, entries):
         GUIComponent.__init__(self)
         self.lst = eListboxPythonMultiContent()
-        self.lst.setFont(0, gFont("Regular", 30))
+        # FHD values scaled to the current resolution (HD / WQHD)
+        self.lst.setFont(0, gFont("Regular", skin_scale(30)))
         self.foregroundColor = 0xffffff
         self.foregroundColorSelected = 0x00a0ff
         self.backgroundColor = 0x000000
         self.backgroundColorSelected = 0x2c2c2c
-        self.itemHeight = 45
-        self.column = 70
+        self.itemHeight = skin_scale(45)
+        self.column = skin_scale(70)
+        self.textWidth = skin_scale(1000)
         self.setList(entries)
 
     GUI_WIDGET = eListbox
@@ -147,6 +150,8 @@ class CityPanel4(Screen, HelpableScreen):
         self.onFirstExecBegin.append(self.onFirstExec)
         self.onShown.append(self.prepare_city_list)
         self.onLayoutFinish.append(self._apply_theme)
+        self._panel_closed = False
+        self.onClose.append(self._mark_panel_closed)
 
     def _apply_theme(self):
         apply_global_theme(self)
@@ -258,7 +263,7 @@ class CityPanel4(Screen, HelpableScreen):
             ),
             MultiContentEntryText(
                 pos=(col, 0),
-                size=(1000, itemHeight),
+                size=(getattr(widget, "textWidth", 1000), itemHeight),
                 font=0,
                 text=text,
                 color=text_color,
@@ -286,17 +291,38 @@ class CityPanel4(Screen, HelpableScreen):
         self.search_text = search_term
         self["description"].setText(_("Searching for '%s'...") % search_term)
 
-        # Attempt to search online
-        online_success = self.search_online(search_term)
+        # Online search in a thread: the GUI stays responsive (up to 8 s)
+        from threading import Thread
+        self._search_seq = getattr(self, "_search_seq", 0) + 1
+        seq = self._search_seq
 
-        # If online search fails (no results or errors), switch to local search
-        if not online_success:
+        def worker():
+            results = self._search_online_fetch(search_term)
+            from twisted.internet import reactor
+            reactor.callFromThread(self._search_done, search_term, results,
+                                   seq)
+
+        Thread(target=worker).start()
+
+    def _mark_panel_closed(self):
+        self._panel_closed = True
+
+    def _search_done(self, search_term, results, seq):
+        if seq != self._search_seq or getattr(self, "_panel_closed", False):
+            return  # a newer search started, or the panel was closed
+        # If online search fails (no results or errors), switch to local
+        if not (results and self._apply_online_results(search_term, results)):
             self.search_offline(search_term)
-
         self.search_ok = True
 
     def search_online(self, search_term):
         """Cerca tramite API Foreca. Ritorna True se ha trovato risultati, False altrimenti."""
+        return self._apply_online_results(
+            search_term, self._search_online_fetch(search_term))
+
+    def _search_online_fetch(self, search_term):
+        """Network part of the online search (thread-safe): results list
+        or None."""
         current_lang = _get_system_language()
         try:
             url = "%s/locations/search/%s.json" % (
@@ -311,9 +337,11 @@ class CityPanel4(Screen, HelpableScreen):
             data = response.json()
         except Exception as e:
             print("[CityPanel4] Online search error:", e)
-            return False
+            return None
+        return data.get("results", []) or None
 
-        results = data.get("results", [])
+    def _apply_online_results(self, search_term, results):
+        """GUI part of the online search."""
         if not results:
             return False
 
@@ -418,8 +446,9 @@ class CityPanel4(Screen, HelpableScreen):
         home_name = self._get_favorite_name('home')
         fav1_name = self._get_favorite_name('fav1')
         fav2_name = self._get_favorite_name('fav2')
-        print(
-            f"[CityPanel] home={home_name}, fav1={fav1_name}, fav2={fav2_name}")
+        if DEBUG:
+            print(
+                f"[CityPanel] home={home_name}, fav1={fav1_name}, fav2={fav2_name}")
 
         if home_name:
             self["key_blue"].setText(_(home_name))

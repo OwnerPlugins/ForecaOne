@@ -66,7 +66,8 @@ class MapLegend(Screen, HelpableScreen):
 
     def populate_legend(self):
         if self.image_path and exists(self.image_path):
-            print(f"[MapLegend] Showing image legend: {self.image_path}")
+            if DEBUG:
+                print(f"[MapLegend] Showing image legend: {self.image_path}")
             for i in range(1, 8):
                 if f"color{i}" in self:
                     self[f"color{i}"].hide()
@@ -112,7 +113,8 @@ class MapLegend(Screen, HelpableScreen):
                 self["legend_image"].show()
             return
         else:
-            print("[MapLegend] populate_legend called (text mode)")
+            if DEBUG:
+                print("[MapLegend] populate_legend called (text mode)")
             for i in range(1, 8):
                 self[f"color{i}"].hide()
                 self[f"desc{i}"].hide()
@@ -157,7 +159,8 @@ class MapLegend(Screen, HelpableScreen):
                     r = (color >> 16) & 0xFF
                     g = (color >> 8) & 0xFF
                     b = color & 0xFF
-                    print(f"[MapLegend] Setting color{i} to RGB({r},{g},{b})")
+                    if DEBUG:
+                        print(f"[MapLegend] Setting color{i} to RGB({r},{g},{b})")
                     self[f"color{i}"].instance.setBackgroundColor(
                         gRGB(r, g, b))
                     self[f"color{i}"].instance.setTransparent(False)

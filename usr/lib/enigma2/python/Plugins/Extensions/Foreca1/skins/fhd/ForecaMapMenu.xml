@@ -1,9 +1,10 @@
 <screen name="ForecaMapMenu" position="center,center" size="1067,934" title="Foreca 1 Live Maps" flags="wfNoBorder" backgroundColor="#ff000000">
+    <!-- foreca:hybrid -->
     <!-- List -->
     <widget name="list" position="66,144" size="930,658" itemHeight="47" font="Liberation;32" scrollbarMode="showNever" zPosition="3" />
     <!-- Description -->
     <widget name="title" position="45,45" size="980,50" font="Liberation; 42" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" halign="center" zPosition="4" />
-    <widget name="info" position="45,95" size="980,40" font="Liberation; 38" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
+    <widget name="info" position="45,95" size="980,40" font="Liberation;33" foregroundColor="#53a9ff" backgroundColor="#000000" transparent="1" valign="center" zPosition="10" halign="center" />
     
     <!-- Button icons -->
     <eLabel text="▲/▼ ◄/► ≡ OK ℹ ❓ ✖ ⬤" position="34,822" size="1000,50" font="Liberation;38" halign="center" valign="center" zPosition="3" transparent="1" foregroundColor="#aaaaaa" />

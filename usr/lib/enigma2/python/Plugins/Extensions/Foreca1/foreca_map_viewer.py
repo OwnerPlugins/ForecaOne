@@ -4,7 +4,6 @@
 # foreca_map_viewer.py - Foreca map viewer with OSM background and Foreca
 # tiles overlay
 
-import hashlib
 import requests
 from datetime import datetime
 from threading import Thread
@@ -24,6 +23,7 @@ from Components.Sources.StaticText import StaticText
 from PIL import Image
 
 from .map_legend import MapLegendOverlay, MapLegendOverlayImage
+from . import tile_engine
 from . import (
     _,
     DEBUG,
@@ -36,6 +36,7 @@ from . import (
 )
 
 TILE_SIZE = 256
+DOWNLOAD_WORKERS = 6
 OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 
 # OSM Tile Cache Directory
@@ -107,6 +108,8 @@ class ForecaMapViewer(Screen, HelpableScreen):
         self.current_time_index = layer.get('times', {}).get('current', 0)
 
         self._downloading = False
+        self._pending_refresh = False
+        self._closed = False
 
         self["map"] = Pixmap()
         self["title"] = Label(self.layer_title)
@@ -155,9 +158,13 @@ class ForecaMapViewer(Screen, HelpableScreen):
         self.onLayoutFinish.append(self.get_widget_size)
         self.onLayoutFinish.append(self._apply_theme)
         self.onLayoutFinish.append(self.load_current_tile)
+        self.onClose.append(self._mark_closed)
         self.onClose.append(self.clear_cache)
 
         self.onLayoutFinish.append(self._create_legend)
+
+    def _mark_closed(self):
+        self._closed = True
 
     def _create_legend(self):
         if self.legend is None:
@@ -198,13 +205,18 @@ class ForecaMapViewer(Screen, HelpableScreen):
                     f"[ForecaMapViewer] Widget size: {self.widget_width}x{self.widget_height}")
 
     def clear_cache(self):
+        """Remove the composed images only. OSM base tiles (osm_*) do not
+        change and are kept between sessions (size bounded by
+        enforce_cache_limit): deleting them made every opening slow."""
         try:
             if exists(OSM_CACHE_DIR):
                 for f in listdir(OSM_CACHE_DIR):
+                    if f.startswith("osm_"):
+                        continue
                     if f.endswith('.png') or f.endswith('.jpg'):
                         remove(join(OSM_CACHE_DIR, f))
                 if DEBUG:
-                    print("[ForecaMapViewer] OSM Cache cleaned")
+                    print("[ForecaMapViewer] Cache cleaned (OSM tiles kept)")
         except Exception as e:
             print(f"[ForecaMapViewer] Error cleaning cache: {e}")
 
@@ -216,47 +228,11 @@ class ForecaMapViewer(Screen, HelpableScreen):
         return x, y
 
     def download_tile(self, url, prefix=''):
-        """Download a tile with appropriate headers"""
-        key = (prefix + url).encode()
-        cache_file = join(OSM_CACHE_DIR, hashlib.md5(key).hexdigest() + '.png')
-
-        # Return if already cached
-        if exists(cache_file):
-            return cache_file
-
-        # Choose headers based on tile type
-        if 'openstreetmap.org' in url or 'openrailwaymap.org' in url:
-            headers = OSM_HEADERS  # Use specific headers for OSM/ORM
-        else:
-            headers = HEADERS  # Use generic headers for other services
-
-        try:
-            if DEBUG:
-                print(f"[ForecaMapViewer] Downloading tile: {url}")
-                print(f"[ForecaMapViewer] Using headers: {headers}")
-
-            r = requests.get(url, headers=headers, timeout=5)
-
-            if r.status_code == 200:
-                with open(cache_file, 'wb') as f:
-                    f.write(r.content)
-                enforce_cache_limit(OSM_CACHE_DIR, max_files=500)
-                if DEBUG:
-                    print(f"[ForecaMapViewer] Tile downloaded: {cache_file}")
-                return cache_file
-            elif r.status_code == 429:
-                # Too many requests - log and wait
-                print(f"[ForecaMapViewer] Rate limited (429) for {url}")
-                return None
-            else:
-                if DEBUG:
-                    print(
-                        f"[ForecaMapViewer] Tile download error {r.status_code}: {url}")
-                    if r.status_code == 403:
-                        print("[ForecaMapViewer] 403 Forbidden - Check headers")
-        except Exception as e:
-            print(f"[ForecaMapViewer] download exception: {e}")
-        return None
+        """Download a tile with appropriate headers (cached)."""
+        headers = OSM_HEADERS if tile_engine.is_osm_url(url) else HEADERS
+        return tile_engine.download_tile(
+            url, OSM_CACHE_DIR, prefix or "tile", headers,
+            log_tag="[ForecaMapViewer]")
 
     def get_foreca_tile(self, x, y, z, timestamp):
         return self.api.get_tile(
@@ -268,10 +244,15 @@ class ForecaMapViewer(Screen, HelpableScreen):
         )
 
     def load_current_tile(self):
+        if self._closed:
+            return
         if self._downloading:
-            print("[ForecaMapViewer] Already downloading, skipping")
+            # Keep the last request (zoom/pan/time pressed while loading):
+            # it runs as soon as the current download ends.
+            self._pending_refresh = True
             return
         self._downloading = True
+        self._pending_refresh = False
 
         if not self.timestamps:
             now = datetime.utcnow().strftime("%d.%m.%YT%H:%M:%SZ")
@@ -344,105 +325,134 @@ class ForecaMapViewer(Screen, HelpableScreen):
 
     def toggle_legend(self):
         if self.legend_active:
-            self.legend.hide()
+            if self.legend:
+                self.legend.hide()
+            self.legend_active = False
+            return
+        if getattr(self, "_legend_loading", False):
+            return
+        # The legend image is downloaded in a thread (first time only:
+        # it is cached), the dialog is created on the GUI thread
+        self._legend_loading = True
+        self["info"].setText(_("Loading legend..."))
+
+        def worker():
+            path = None
+            try:
+                path = self.download_legend()
+            except Exception as e:
+                print(f"[ForecaMapViewer] legend error: {e}")
+            reactor.callFromThread(self._show_legend, path)
+
+        Thread(target=worker).start()
+
+    def _show_legend(self, legend_path):
+        self._legend_loading = False
+        if self._closed:
+            return
+        # replace the previous dialog instead of leaking a new one each time
+        if self.legend:
+            try:
+                self.legend.hide()
+                self.session.deleteDialog(self.legend)
+            except Exception:
+                pass
+            self.legend = None
+        if legend_path:
+            self.legend = self.session.instantiateDialog(
+                MapLegendOverlayImage,
+                layer_type='temp',
+                image_path=legend_path
+            )
         else:
-            legend_path = self.download_legend()
-            if legend_path:
-                self.legend = self.session.instantiateDialog(
-                    MapLegendOverlayImage,
-                    layer_type='temp',
-                    image_path=legend_path
-                )
-            else:
-                self.legend = self.session.instantiateDialog(
-                    MapLegendOverlay,
-                    layer_type='temp'
-                )
-            self.legend.show()
-        self.legend_active = not self.legend_active
+            self.legend = self.session.instantiateDialog(
+                MapLegendOverlay,
+                layer_type='temp'
+            )
+        self.legend.show()
+        self.legend_active = True
+        self["info"].setText("")
 
     def download_tile_grid_async(self, timestamp):
-        print("[ForecaMapViewer] download_tile_grid_async started")
-
         def download_thread():
-            print("[ForecaMapViewer] download_thread running")
-            cx, cy = self.latlon_to_tile(
-                self.center_lat, self.center_lon, self.zoom_level)
-            offset_cols = self.grid_cols // 2
-            offset_rows = self.grid_rows // 2
+            try:
+                g = tile_engine.view_geometry(
+                    self.center_lat, self.center_lon, self.zoom_level,
+                    self.widget_width or 1819, self.widget_height or 853)
+                z = g["zoom"]
+                # One token request before the parallel downloads
+                try:
+                    self.api.get_token()
+                except Exception as e:
+                    print(f"[ForecaMapViewer] token error: {e}")
+                jobs = []
+                for col, row, x, y in g["tiles"]:
+                    jobs.append(("osm", col, row, x, y))
+                    jobs.append(("foreca", col, row, x, y))
 
-            osm_tiles = []
-            foreca_tiles = []
-            for dx in range(-offset_cols, offset_cols + 1):
-                for dy in range(-offset_rows, offset_rows + 1):
-                    x = cx + dx
-                    y = cy + dy
-
-                    # Tile OSM
-                    osm_url = OSM_URL.format(z=self.zoom_level, x=x, y=y)
-                    osm_path = self.download_tile(osm_url, prefix='osm')
-                    if osm_path:
-                        osm_tiles.append(
-                            (dx + offset_cols, dy + offset_rows, osm_path))
+                def fetch(job):
+                    kind, col, row, x, y = job
+                    if kind == "osm":
+                        path = self.download_tile(
+                            OSM_URL.format(z=z, x=x, y=y), prefix="osm")
                     else:
-                        print(f"[ForecaMapViewer] OSM tile missing: ({x},{y})")
+                        path = self.get_foreca_tile(x, y, z, timestamp)
+                    if path and exists(path):
+                        return kind, col, row, path
+                    return None
 
-                    # Tile Foreca
-                    foreca_path = self.get_foreca_tile(
-                        x, y, self.zoom_level, timestamp)
-                    if foreca_path and exists(foreca_path):
-                        foreca_tiles.append(
-                            (dx + offset_cols, dy + offset_rows, foreca_path))
+                results = tile_engine.run_parallel(
+                    fetch, jobs, DOWNLOAD_WORKERS,
+                    should_stop=lambda: self._closed)
+                if self._closed:
+                    return
+                osm_tiles = [(r[1], r[2], r[3]) for r in results
+                             if r and r[0] == "osm"]
+                foreca_tiles = [(r[1], r[2], r[3]) for r in results
+                                if r and r[0] == "foreca"]
+                enforce_cache_limit(OSM_CACHE_DIR, max_files=1500)
+                if DEBUG:
+                    print("[ForecaMapViewer] %d OSM, %d Foreca tiles" %
+                          (len(osm_tiles), len(foreca_tiles)))
+                if osm_tiles:
+                    merged = self.merge_tile_grid(
+                        osm_tiles, foreca_tiles, g["cols"], g["rows"],
+                        g["crop"])
+                    if merged:
+                        reactor.callFromThread(self.show_map, merged)
                     else:
-                        print(
-                            f"[ForecaMapViewer] Foreca tile missing: ({x},{y})")
-            if osm_tiles:
-                print(
-                    f"[ForecaMapViewer] {len(osm_tiles)} OSM tiles, {len(foreca_tiles)} Foreca tiles")
-                merged = self.merge_tile_grid(osm_tiles, foreca_tiles)
-                if merged:
-                    reactor.callFromThread(self.show_map, merged)
+                        reactor.callFromThread(
+                            lambda: self["info"].setText(_("Merge failed")))
                 else:
                     reactor.callFromThread(
-                        lambda: self["info"].setText(
-                            _("Merge failed")))
-            else:
-                print("[ForecaMapViewer] No OSM tiles")
+                        lambda: self["info"].setText(_("No OSM tiles")))
+            except Exception as e:
+                print(f"[ForecaMapViewer] download error: {e}")
                 reactor.callFromThread(
-                    lambda: self["info"].setText(
-                        _("No OSM tiles")))
-
-            # Reset flag quando il thread termina
-            reactor.callFromThread(self._reset_download_flag)
+                    lambda: self["info"].setText(_("Download error")))
+            finally:
+                reactor.callFromThread(self._reset_download_flag)
 
         Thread(target=download_thread).start()
 
     def _reset_download_flag(self):
         self._downloading = False
+        if self._pending_refresh and not self._closed:
+            self.load_current_tile()
 
-    def merge_tile_grid(self, osm_tiles, foreca_tiles):
+    def merge_tile_grid(self, osm_tiles, foreca_tiles, cols=None, rows=None,
+                        crop=None):
         try:
-            # Create background with OSM tiles
-            bg = Image.new('RGBA', (self.map_w, self.map_h), (0, 0, 0, 255))
-            for col, row, path in osm_tiles:
-                tile = Image.open(path).convert('RGBA')
-                x = col * TILE_SIZE
-                y = row * TILE_SIZE
-                bg.paste(tile, (x, y), tile)
-
-            # Overlay radar tiles
-            for col, row, path in foreca_tiles:
-                tile = Image.open(path).convert('RGBA')
-                x = col * TILE_SIZE
-                y = row * TILE_SIZE
-                bg.paste(tile, (x, y), tile)
-
-            bg_rgb = bg.convert('RGB')
+            # SVG tiles (wind layer) cannot be pasted: PNG only
+            foreca_png = [t for t in foreca_tiles
+                          if not t[2].lower().endswith('.svg')]
             out_path = join(
                 OSM_CACHE_DIR,
                 f"merged_{self.layer_id}_{self.zoom_level}.jpg")
-            bg_rgb.save(out_path, 'JPEG', quality=90)
-            return out_path
+            return tile_engine.compose(
+                [osm_tiles, foreca_png],
+                cols or self.grid_cols, rows or self.grid_rows, crop,
+                out_path)
         except Exception as e:
             print(f"[ForecaMapViewer] merge error: {e}")
             return None
@@ -452,9 +462,10 @@ class ForecaMapViewer(Screen, HelpableScreen):
             if not self.widget_width or not self.widget_height:
                 self.get_widget_size()
 
-            from PIL import Image
             img = Image.open(path)
-            if hasattr(self, 'widget_width') and self.widget_width > 0:
+            if img.size == (self.widget_width, self.widget_height):
+                self["map"].instance.setPixmapFromFile(path)
+            elif hasattr(self, 'widget_width') and self.widget_width > 0:
                 img = img.resize(
                     (self.widget_width,
                      self.widget_height),
