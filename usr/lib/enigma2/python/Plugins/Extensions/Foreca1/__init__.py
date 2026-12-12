@@ -241,7 +241,8 @@ def _get_google_translate():
         return trans
     except ImportError:
         if DEBUG:
-            print("[Foreca1] Google Translate module not available, falling back to gettext")
+            print(
+                "[Foreca1] Google Translate module not available, falling back to gettext")
         return None
 
 
@@ -605,7 +606,9 @@ def load_skin_by_class(class_name):
     custom_file = join(CUSTOM_SKINS_PATH, resolution, "%s.xml" % class_name)
     if exists(custom_file):
         if DEBUG:
-            print("[SKIN DEBUG] %s: custom skin %s" % (class_name, custom_file))
+            print(
+                "[SKIN DEBUG] %s: custom skin %s" %
+                (class_name, custom_file))
         content = _read_skin_file(custom_file)
         if content:
             return content

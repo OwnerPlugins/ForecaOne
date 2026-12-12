@@ -160,7 +160,8 @@ class MapLegend(Screen, HelpableScreen):
                     g = (color >> 8) & 0xFF
                     b = color & 0xFF
                     if DEBUG:
-                        print(f"[MapLegend] Setting color{i} to RGB({r},{g},{b})")
+                        print(
+                            f"[MapLegend] Setting color{i} to RGB({r},{g},{b})")
                     self[f"color{i}"].instance.setBackgroundColor(
                         gRGB(r, g, b))
                     self[f"color{i}"].instance.setTransparent(False)
