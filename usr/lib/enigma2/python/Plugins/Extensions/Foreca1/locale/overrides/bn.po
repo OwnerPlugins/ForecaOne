@@ -1,0 +1,46 @@
+# Reviewed translations for "bn": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+msgid "Mon"
+msgstr "সোম"
+
+msgid "Tue"
+msgstr "মঙ্গল"
+
+msgid "Wed"
+msgstr "বুধ"
+
+msgid "Thu"
+msgstr "বৃহঃ"
+
+msgid "Fri"
+msgstr "শুক্র"
+
+msgid "Sat"
+msgstr "শনি"
+
+msgid "Sun"
+msgstr "রবি"
+
+msgid "Hour"
+msgstr "সময়"
+
+msgid "Sky"
+msgstr "আকাশ"
+
+msgid "Temp."
+msgstr "তাপমাত্রা"
+
+msgid "Feels"
+msgstr "অনুভূত"
+
+msgid "Precip."
+msgstr "বৃষ্টিপাত"
+
+msgid "Hum."
+msgstr "আর্দ্রতা"

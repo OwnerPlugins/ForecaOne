@@ -1,0 +1,46 @@
+# Reviewed translations for "pl": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+
+msgid "Mon"
+msgstr "Pon"
+
+msgid "Tue"
+msgstr "Wt"
+
+msgid "Wed"
+msgstr "Śr"
+
+msgid "Thu"
+msgstr "Czw"
+
+msgid "Fri"
+msgstr "Pt"
+
+msgid "Sat"
+msgstr "Sob"
+
+msgid "Sun"
+msgstr "Nd"
+
+msgid "Hour"
+msgstr "Godz."
+
+msgid "Sky"
+msgstr "Niebo"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Odczuw."
+
+msgid "Precip."
+msgstr "Opady"
+
+msgid "Hum."
+msgstr "Wilg."

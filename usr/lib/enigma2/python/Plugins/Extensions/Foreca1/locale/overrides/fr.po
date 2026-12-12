@@ -1,0 +1,46 @@
+# Reviewed translations for "fr": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mer"
+
+msgid "Thu"
+msgstr "Jeu"
+
+msgid "Fri"
+msgstr "Ven"
+
+msgid "Sat"
+msgstr "Sam"
+
+msgid "Sun"
+msgstr "Dim"
+
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Sky"
+msgstr "Ciel"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Ressenti"
+
+msgid "Precip."
+msgstr "Précip."
+
+msgid "Hum."
+msgstr "Humid."
