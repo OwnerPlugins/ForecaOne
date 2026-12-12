@@ -1,0 +1,46 @@
+# Reviewed translations for "ja": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "Tue"
+msgstr "火"
+
+msgid "Wed"
+msgstr "水"
+
+msgid "Thu"
+msgstr "木"
+
+msgid "Fri"
+msgstr "金"
+
+msgid "Sat"
+msgstr "土"
+
+msgid "Sun"
+msgstr "日"
+
+msgid "Hour"
+msgstr "時刻"
+
+msgid "Sky"
+msgstr "天気"
+
+msgid "Temp."
+msgstr "気温"
+
+msgid "Feels"
+msgstr "体感"
+
+msgid "Precip."
+msgstr "降水"
+
+msgid "Hum."
+msgstr "湿度"

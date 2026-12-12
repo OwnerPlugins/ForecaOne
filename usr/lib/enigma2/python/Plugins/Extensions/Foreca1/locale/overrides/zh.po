@@ -1,0 +1,46 @@
+# Reviewed translations for "zh": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+msgid "Mon"
+msgstr "周一"
+
+msgid "Tue"
+msgstr "周二"
+
+msgid "Wed"
+msgstr "周三"
+
+msgid "Thu"
+msgstr "周四"
+
+msgid "Fri"
+msgstr "周五"
+
+msgid "Sat"
+msgstr "周六"
+
+msgid "Sun"
+msgstr "周日"
+
+msgid "Hour"
+msgstr "时间"
+
+msgid "Sky"
+msgstr "天空"
+
+msgid "Temp."
+msgstr "温度"
+
+msgid "Feels"
+msgstr "体感"
+
+msgid "Precip."
+msgstr "降水"
+
+msgid "Hum."
+msgstr "湿度"

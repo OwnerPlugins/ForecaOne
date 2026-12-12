@@ -1,0 +1,46 @@
+# Reviewed translations for "ru": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Thu"
+msgstr "Чт"
+
+msgid "Fri"
+msgstr "Пт"
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "Hour"
+msgstr "Час"
+
+msgid "Sky"
+msgstr "Небо"
+
+msgid "Temp."
+msgstr "Темп."
+
+msgid "Feels"
+msgstr "Ощущ."
+
+msgid "Precip."
+msgstr "Осадки"
+
+msgid "Hum."
+msgstr "Влажн."

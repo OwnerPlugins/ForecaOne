@@ -1,0 +1,46 @@
+# Reviewed translations for "hi": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Mon"
+msgstr "सोम"
+
+msgid "Tue"
+msgstr "मंगल"
+
+msgid "Wed"
+msgstr "बुध"
+
+msgid "Thu"
+msgstr "गुरु"
+
+msgid "Fri"
+msgstr "शुक्र"
+
+msgid "Sat"
+msgstr "शनि"
+
+msgid "Sun"
+msgstr "रवि"
+
+msgid "Hour"
+msgstr "समय"
+
+msgid "Sky"
+msgstr "आकाश"
+
+msgid "Temp."
+msgstr "तापमान"
+
+msgid "Feels"
+msgstr "महसूस"
+
+msgid "Precip."
+msgstr "वर्षा"
+
+msgid "Hum."
+msgstr "नमी"

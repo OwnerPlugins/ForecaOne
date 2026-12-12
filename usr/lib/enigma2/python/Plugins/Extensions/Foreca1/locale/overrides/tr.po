@@ -1,0 +1,46 @@
+# Reviewed translations for "tr": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Mon"
+msgstr "Pzt"
+
+msgid "Tue"
+msgstr "Sal"
+
+msgid "Wed"
+msgstr "Çar"
+
+msgid "Thu"
+msgstr "Per"
+
+msgid "Fri"
+msgstr "Cum"
+
+msgid "Sat"
+msgstr "Cmt"
+
+msgid "Sun"
+msgstr "Paz"
+
+msgid "Hour"
+msgstr "Saat"
+
+msgid "Sky"
+msgstr "Gökyüzü"
+
+msgid "Temp."
+msgstr "Sıc."
+
+msgid "Feels"
+msgstr "Hissedilen"
+
+msgid "Precip."
+msgstr "Yağış"
+
+msgid "Hum."
+msgstr "Nem"

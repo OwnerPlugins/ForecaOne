@@ -1,0 +1,46 @@
+# Reviewed translations for "fa": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa\n"
+
+msgid "Mon"
+msgstr "دوشنبه"
+
+msgid "Tue"
+msgstr "سه‌شنبه"
+
+msgid "Wed"
+msgstr "چهارشنبه"
+
+msgid "Thu"
+msgstr "پنجشنبه"
+
+msgid "Fri"
+msgstr "جمعه"
+
+msgid "Sat"
+msgstr "شنبه"
+
+msgid "Sun"
+msgstr "یکشنبه"
+
+msgid "Hour"
+msgstr "ساعت"
+
+msgid "Sky"
+msgstr "آسمان"
+
+msgid "Temp."
+msgstr "دما"
+
+msgid "Feels"
+msgstr "احساس"
+
+msgid "Precip."
+msgstr "بارش"
+
+msgid "Hum."
+msgstr "رطوبت"
