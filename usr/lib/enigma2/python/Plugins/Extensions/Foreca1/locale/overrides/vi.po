@@ -1,0 +1,46 @@
+# Reviewed translations for "vi": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Mon"
+msgstr "T2"
+
+msgid "Tue"
+msgstr "T3"
+
+msgid "Wed"
+msgstr "T4"
+
+msgid "Thu"
+msgstr "T5"
+
+msgid "Fri"
+msgstr "T6"
+
+msgid "Sat"
+msgstr "T7"
+
+msgid "Sun"
+msgstr "CN"
+
+msgid "Hour"
+msgstr "Giờ"
+
+msgid "Sky"
+msgstr "Bầu trời"
+
+msgid "Temp."
+msgstr "Nhiệt độ"
+
+msgid "Feels"
+msgstr "Cảm giác"
+
+msgid "Precip."
+msgstr "Mưa"
+
+msgid "Hum."
+msgstr "Độ ẩm"

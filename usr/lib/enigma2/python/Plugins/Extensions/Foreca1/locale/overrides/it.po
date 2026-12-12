@@ -1,0 +1,199 @@
+# Reviewed translations for "it": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mer"
+
+msgid "Thu"
+msgstr "Gio"
+
+msgid "Fri"
+msgstr "Ven"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Hour"
+msgstr "Ora"
+
+msgid "Sky"
+msgstr "Cielo"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Percepita"
+
+msgid "Precip."
+msgstr "Prec."
+
+msgid "Hum."
+msgstr "Umid."
+
+msgid "Feels like {}{}"
+msgstr "Percepita {}{}"
+
+msgid "Feels like: {}"
+msgstr "Percepita: {}"
+
+msgid "Feels like {}"
+msgstr "Percepita {}"
+
+msgid "Feels like"
+msgstr "Percepita"
+
+msgid "Rise"
+msgstr "Sorge"
+
+msgid "Sets"
+msgstr "Tramonta"
+
+msgid "W"
+msgstr "O"
+
+msgid "New Moon"
+msgstr "Luna nuova"
+
+msgid "Waxing Crescent"
+msgstr "Luna crescente"
+
+msgid "Waning Crescent"
+msgstr "Luna calante"
+
+msgid "Waxing Gibbous"
+msgstr "Gibbosa crescente"
+
+msgid "Waning Gibbous"
+msgstr "Gibbosa calante"
+
+msgid "Wind speed: {:.1f} {}"
+msgstr "Vento: {:.1f} {}"
+
+msgid "Wind speed {}"
+msgstr "Vento {}"
+
+msgid "Rain prob. {}%"
+msgstr "Prob. pioggia {}%"
+
+msgid "Rain prob.: N/A"
+msgstr "Prob. pioggia: N/D"
+
+msgid "Snow prob. {}%"
+msgstr "Prob. neve {}%"
+
+msgid "Snow prob.: N/A"
+msgstr "Prob. neve: N/D"
+
+msgid "Updated {}"
+msgstr "Aggiornato {}"
+
+msgid "Dewpoint {}°C"
+msgstr "Rugiada {}°C"
+
+msgid "Dewpoint {}"
+msgstr "Rugiada {}"
+
+msgid "Favorite 1"
+msgstr "Preferito 1"
+
+msgid "Favorite 2"
+msgstr "Preferito 2"
+
+msgid "Precipitations: {}%"
+msgstr "Prob. precipitazioni: {}%"
+
+msgid "Min {} / Max {}"
+msgstr "Min {} / Max {}"
+
+msgid "Forecast for {}"
+msgstr "Previsione per {}"
+
+msgid "Loading legend..."
+msgstr "Caricamento legenda..."
+
+msgid "Overlay position"
+msgstr "Posizione overlay"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: posizione rapida   Frecce: sposta"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: salva   EXIT: annulla"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "L'overlay non è attivo: riavvia la GUI dopo averlo abilitato."
+
+msgid "Temperature Overlay"
+msgstr "Overlay temperatura"
+
+msgid "Overlay: %s"
+msgstr "Overlay: %s"
+
+msgid "enable"
+msgstr "attiva"
+
+msgid "disable"
+msgstr "disattiva"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Sposta l'overlay (1-9 / frecce)"
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "API Settings"
+msgstr "Impostazioni API"
+
+msgid "City Selection Help:"
+msgstr "Aiuto selezione città:"
+
+msgid "Temperature overlay %s."
+msgstr "Overlay temperatura %s."
+
+msgid "enabled"
+msgstr "attivato"
+
+msgid "disabled"
+msgstr "disattivato"
+
+msgid "• BLUE to save as Home"
+msgstr "• BLU per salvare come Casa"
+
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH- per saltare 500 città"
+
+msgid "• GREEN to save as Favorite 1"
+msgstr "• VERDE per salvare come Preferito 1"
+
+msgid "• OK to select city"
+msgstr "• OK per selezionare la città"
+
+msgid "• RED to open search keyboard"
+msgstr "• ROSSO per aprire la tastiera di ricerca"
+
+msgid "• Use arrow keys to navigate"
+msgstr "• Usa le frecce per spostarti"
+
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr "• VOL+/VOL- per saltare 100 città"
+
+msgid "• YELLOW to save as Favorite 2"
+msgstr "• GIALLO per salvare come Preferito 2"
+
+msgid "Please wait ..."
+msgstr "Attendere..."

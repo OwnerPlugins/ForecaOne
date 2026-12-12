@@ -1,0 +1,46 @@
+# Reviewed translations for "ar": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Mon"
+msgstr "الاثنين"
+
+msgid "Tue"
+msgstr "الثلاثاء"
+
+msgid "Wed"
+msgstr "الأربعاء"
+
+msgid "Thu"
+msgstr "الخميس"
+
+msgid "Fri"
+msgstr "الجمعة"
+
+msgid "Sat"
+msgstr "السبت"
+
+msgid "Sun"
+msgstr "الأحد"
+
+msgid "Hour"
+msgstr "الساعة"
+
+msgid "Sky"
+msgstr "السماء"
+
+msgid "Temp."
+msgstr "الحرارة"
+
+msgid "Feels"
+msgstr "المحسوسة"
+
+msgid "Precip."
+msgstr "الهطول"
+
+msgid "Hum."
+msgstr "الرطوبة"

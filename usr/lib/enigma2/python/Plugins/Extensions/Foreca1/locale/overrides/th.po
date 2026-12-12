@@ -1,0 +1,46 @@
+# Reviewed translations for "th": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: th\n"
+
+msgid "Mon"
+msgstr "จ."
+
+msgid "Tue"
+msgstr "อ."
+
+msgid "Wed"
+msgstr "พ."
+
+msgid "Thu"
+msgstr "พฤ."
+
+msgid "Fri"
+msgstr "ศ."
+
+msgid "Sat"
+msgstr "ส."
+
+msgid "Sun"
+msgstr "อา."
+
+msgid "Hour"
+msgstr "เวลา"
+
+msgid "Sky"
+msgstr "ท้องฟ้า"
+
+msgid "Temp."
+msgstr "อุณหภูมิ"
+
+msgid "Feels"
+msgstr "รู้สึก"
+
+msgid "Precip."
+msgstr "ฝน"
+
+msgid "Hum."
+msgstr "ความชื้น"

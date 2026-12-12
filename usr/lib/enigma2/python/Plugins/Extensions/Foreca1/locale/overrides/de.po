@@ -1,0 +1,46 @@
+# Reviewed translations for "de": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Sun"
+msgstr "So"
+
+msgid "Hour"
+msgstr "Zeit"
+
+msgid "Sky"
+msgstr "Himmel"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Gefühlt"
+
+msgid "Precip."
+msgstr "Nieders."
+
+msgid "Hum."
+msgstr "Feuchte"
