@@ -34,8 +34,12 @@ msgstr "• ROSSO per aprire la tastiera di ricerca\n"
 msgid "• Use arrow keys to navigate\n"
 msgstr "• Utilizzare i tasti freccia per navigare\n"
 
-msgid "• VOL+/VOL- to jump 100 cities\n\n"
-msgstr "• VOL+/VOL- per saltare 100 città\n\n"
+msgid ""
+"• VOL+/VOL- to jump 100 cities\n"
+"\n"
+msgstr ""
+"• VOL+/VOL- per saltare 100 città\n"
+"\n"
 
 msgid "• YELLOW to save as Favorite 2\n"
 msgstr "• GIALLO per salvare come preferito 2\n"
@@ -97,8 +101,20 @@ msgstr "Diametro angolare: {:.0f}″"
 msgid "Angular diameter: N/A"
 msgstr "Diametro angolare: N/D"
 
-msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
-msgstr "File di configurazione API non trovato!\n\nCrea file:\n{0}\n\ncon le tue credenziali API Foreca."
+msgid ""
+"API configuration file not found!\n"
+"\n"
+"Please create file:\n"
+"{0}\n"
+"\n"
+"with your Foreca API credentials."
+msgstr ""
+"File di configurazione API non trovato!\n"
+"\n"
+"Crea file:\n"
+"{0}\n"
+"\n"
+"con le tue credenziali API Foreca."
 
 msgid "API credentials not configured."
 msgstr "Credenziali API non configurate."
@@ -199,8 +215,12 @@ msgstr "File dell'elenco delle città non trovato!"
 msgid "City Selection"
 msgstr "Selezione della città"
 
-msgid "City Selection Help:\n\n"
-msgstr "Aiuto per la selezione della città:\n\n"
+msgid ""
+"City Selection Help:\n"
+"\n"
+msgstr ""
+"Aiuto per la selezione della città:\n"
+"\n"
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "Pulire i file temporanei di Foreca One?"
@@ -323,10 +343,10 @@ msgid "Details"
 msgstr "Dettagli"
 
 msgid "Dewpoint {}"
-msgstr "Punto di rugiada {}"
+msgstr "Rugiada {}"
 
 msgid "Dewpoint {}°C"
-msgstr "Punto di rugiada {}°C"
+msgstr "Rugiada {}°C"
 
 msgid "Dewpoint: %d%s"
 msgstr "Punto di rugiada: %d%s"
@@ -418,17 +438,21 @@ msgstr "Estremi/Temporali"
 msgid "Fahrenheit, mph, inHg"
 msgstr "Fahrenheit, mph, polliciHg"
 
-msgid "Failed to write configuration file:\n%s"
-msgstr "Impossibile scrivere il file di configurazione:\n%s"
+msgid ""
+"Failed to write configuration file:\n"
+"%s"
+msgstr ""
+"Impossibile scrivere il file di configurazione:\n"
+"%s"
 
 msgid "Faster: {}s"
 msgstr "Più veloce: {}s"
 
 msgid "Favorite 1"
-msgstr "preferito 1"
+msgstr "Preferito 1"
 
 msgid "Favorite 2"
-msgstr "preferito 2"
+msgstr "Preferito 2"
 
 msgid "Favorites details"
 msgstr "Dettagli sui preferiti"
@@ -437,16 +461,16 @@ msgid "Favorites Details"
 msgstr "Dettagli preferiti"
 
 msgid "Feels like"
-msgstr "Sembra"
+msgstr "Percepita"
 
 msgid "Feels like {}"
-msgstr "Sembra che {}"
+msgstr "Percepita {}"
 
 msgid "Feels like {}{}"
-msgstr "Sembra che {}{}"
+msgstr "Percepita {}{}"
 
 msgid "Feels like: {}"
-msgstr "Sembra: {}"
+msgstr "Percepita: {}"
 
 msgid "Feels like: {}{}"
 msgstr "Sembra: {}{}"
@@ -800,7 +824,7 @@ msgid "Netherlands"
 msgstr "Paesi Bassi"
 
 msgid "New Moon"
-msgstr "Luna Nuova"
+msgstr "Luna nuova"
 
 msgid "New version {version} is available."
 msgstr "La nuova versione {version} è disponibile."
@@ -1004,7 +1028,7 @@ msgid "Precipitations"
 msgstr "Precipitazioni"
 
 msgid "Precipitations: {}%"
-msgstr "Precipitazioni: {}%"
+msgstr "Prob. precipitazioni: {}%"
 
 msgid "Press RED to search again"
 msgstr "Premere ROSSO per cercare nuovamente"
@@ -1049,10 +1073,10 @@ msgid "Rain Prob."
 msgstr "Probabile pioggia"
 
 msgid "Rain prob. {}%"
-msgstr "Probabile pioggia {}%"
+msgstr "Prob. pioggia {}%"
 
 msgid "Rain prob.: N/A"
-msgstr "Probabile pioggia: N/D"
+msgstr "Prob. pioggia: N/D"
 
 msgid "Rain: {:.1f} {}"
 msgstr "Pioggia: {:.1f} {}"
@@ -1082,7 +1106,7 @@ msgid "Right arrow - Next day"
 msgstr "Freccia destra: giorno successivo"
 
 msgid "Rise"
-msgstr "Salita"
+msgstr "Sorge"
 
 msgid "Rise azimuth: {:.0f}°"
 msgstr "Azimut di aumento: {:.0f}°"
@@ -1163,7 +1187,7 @@ msgid "Set azimuth: N/A"
 msgstr "Imposta l'azimut: N/D"
 
 msgid "Sets"
-msgstr "Imposta"
+msgstr "Tramonta"
 
 msgid "Show info"
 msgstr "Mostra informazioni"
@@ -1181,10 +1205,10 @@ msgid "Snow / ice"
 msgstr "Neve/ghiaccio"
 
 msgid "Snow prob. {}%"
-msgstr "Probabile neve. {}%"
+msgstr "Prob. neve {}%"
 
 msgid "Snow prob.: N/A"
-msgstr "Probabilità neve: N/D"
+msgstr "Prob. neve: N/D"
 
 msgid "South Africa"
 msgstr "Sudafrica"
@@ -1334,7 +1358,7 @@ msgid "Update completed. Please restart Enigma2."
 msgstr "Aggiornamento completato. Per favore riavvia Enigma2."
 
 msgid "Updated {}"
-msgstr "{} aggiornato"
+msgstr "Aggiornato {}"
 
 msgid "Updated: {}"
 msgstr "Aggiornato: {}"
@@ -1397,22 +1421,22 @@ msgid "Visibility: %s m"
 msgstr "Visibilità: %s m"
 
 msgid "W"
-msgstr "W"
+msgstr "O"
 
 msgid "Waning Crescent"
-msgstr "Mezzaluna calante"
+msgstr "Luna calante"
 
 msgid "Waning Gibbous"
-msgstr "Gibbous calante"
+msgstr "Gibbosa calante"
 
 msgid "Warm (20-30°C)"
 msgstr "Caldo (20-30°C)"
 
 msgid "Waxing Crescent"
-msgstr "Mezzaluna ceretta"
+msgstr "Luna crescente"
 
 msgid "Waxing Gibbous"
-msgstr "Gibbosa ceretta"
+msgstr "Gibbosa crescente"
 
 msgid "Weather"
 msgstr "Tempo atmosferico"
@@ -1460,10 +1484,10 @@ msgid "Wind speed"
 msgstr "Velocità del vento"
 
 msgid "Wind speed {}"
-msgstr "Velocità del vento {}"
+msgstr "Vento {}"
 
 msgid "Wind speed: {:.1f} {}"
-msgstr "Velocità del vento: {:.1f} {}"
+msgstr "Vento: {:.1f} {}"
 
 msgid "Wind: {}"
 msgstr "Vento: {}"
@@ -1489,8 +1513,12 @@ msgstr "Trasparenza della finestra"
 msgid "Yellow - Favorite 2"
 msgstr "Giallo: preferito 2"
 
-msgid "You already have version {version} installed.\nDo you want to reinstall it?"
-msgstr "Hai già installato la versione {version}.\nVuoi reinstallarla?"
+msgid ""
+"You already have version {version} installed.\n"
+"Do you want to reinstall it?"
+msgstr ""
+"Hai già installato la versione {version}.\n"
+"Vuoi reinstallarla?"
 
 msgid "Zoom In"
 msgstr "Zoom avanti"
@@ -1507,3 +1535,77 @@ msgstr "Zoom:"
 msgid "Zoom+"
 msgstr "Zoom+"
 
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mer"
+
+msgid "Thu"
+msgstr "Gio"
+
+msgid "Fri"
+msgstr "Ven"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Hour"
+msgstr "Ora"
+
+msgid "Sky"
+msgstr "Cielo"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Percepita"
+
+msgid "Precip."
+msgstr "Prec."
+
+msgid "Hum."
+msgstr "Umid."
+
+msgid "Min {} / Max {}"
+msgstr "Min {} / Max {}"
+
+msgid "Forecast for {}"
+msgstr "Previsione per {}"
+
+msgid "Loading legend..."
+msgstr "Caricamento legenda..."
+
+msgid "Overlay position"
+msgstr "Posizione overlay"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: posizione rapida   Frecce: sposta"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: salva   EXIT: annulla"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "L'overlay non è attivo: riavvia la GUI dopo averlo abilitato."
+
+msgid "Temperature Overlay"
+msgstr "Overlay temperatura"
+
+msgid "Overlay: %s"
+msgstr "Overlay: %s"
+
+msgid "enable"
+msgstr "attiva"
+
+msgid "disable"
+msgstr "disattiva"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Sposta l'overlay (1-9 / frecce)"

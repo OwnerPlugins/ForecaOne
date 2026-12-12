@@ -1537,3 +1537,42 @@ msgstr "Zoom:"
 
 msgid "Zoom+"
 msgstr "Zoom+"
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Sun"
+msgstr "So"
+
+msgid "Hour"
+msgstr "Zeit"
+
+msgid "Sky"
+msgstr "Himmel"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Gefühlt"
+
+msgid "Precip."
+msgstr "Nieders."
+
+msgid "Hum."
+msgstr "Feuchte"
