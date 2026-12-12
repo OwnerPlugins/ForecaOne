@@ -34,8 +34,12 @@ msgstr "• สีแดง เพื่อเปิดแป้นพิมพ�
 msgid "• Use arrow keys to navigate\n"
 msgstr "• ใช้ปุ่มลูกศรเพื่อนำทาง \n"
 
-msgid "• VOL+/VOL- to jump 100 cities\n\n"
-msgstr "• VOL+/VOL- เพื่อกระโดด 100 เมือง\n\n"
+msgid ""
+"• VOL+/VOL- to jump 100 cities\n"
+"\n"
+msgstr ""
+"• VOL+/VOL- เพื่อกระโดด 100 เมือง\n"
+"\n"
 
 msgid "• YELLOW to save as Favorite 2\n"
 msgstr "• สีเหลือง เพื่อบันทึกเป็นรายการโปรด 2\n"
@@ -97,8 +101,20 @@ msgstr "เส้นผ่านศูนย์กลางเชิงมุม
 msgid "Angular diameter: N/A"
 msgstr "เส้นผ่านศูนย์กลางเชิงมุม: N/A"
 
-msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
-msgstr "ไม่พบไฟล์การกำหนดค่า API!\n\nโปรดสร้างไฟล์:\n{0}\n\nด้วยข้อมูลรับรอง Foreca API ของคุณ"
+msgid ""
+"API configuration file not found!\n"
+"\n"
+"Please create file:\n"
+"{0}\n"
+"\n"
+"with your Foreca API credentials."
+msgstr ""
+"ไม่พบไฟล์การกำหนดค่า API!\n"
+"\n"
+"โปรดสร้างไฟล์:\n"
+"{0}\n"
+"\n"
+"ด้วยข้อมูลรับรอง Foreca API ของคุณ"
 
 msgid "API credentials not configured."
 msgstr "ไม่ได้กำหนดค่าข้อมูลรับรอง API"
@@ -199,8 +215,12 @@ msgstr "ไม่พบไฟล์รายชื่อเมือง!"
 msgid "City Selection"
 msgstr "การเลือกเมือง"
 
-msgid "City Selection Help:\n\n"
-msgstr "ความช่วยเหลือในการเลือกเมือง:\n\n"
+msgid ""
+"City Selection Help:\n"
+"\n"
+msgstr ""
+"ความช่วยเหลือในการเลือกเมือง:\n"
+"\n"
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "ล้างข้อมูลไฟล์ Foreca One Temp หรือไม่"
@@ -418,8 +438,12 @@ msgstr "สุดขีด / พายุฝนฟ้าคะนอง"
 msgid "Fahrenheit, mph, inHg"
 msgstr "ฟาเรนไฮต์ ไมล์ต่อชั่วโมง ในปรอท"
 
-msgid "Failed to write configuration file:\n%s"
-msgstr "ไม่สามารถเขียนไฟล์การกำหนดค่า:\n%s"
+msgid ""
+"Failed to write configuration file:\n"
+"%s"
+msgstr ""
+"ไม่สามารถเขียนไฟล์การกำหนดค่า:\n"
+"%s"
 
 msgid "Faster: {}s"
 msgstr "เร็วขึ้น: {} วินาที"
@@ -1489,8 +1513,12 @@ msgstr "ความโปร่งใสของหน้าต่าง"
 msgid "Yellow - Favorite 2"
 msgstr "สีเหลือง - รายการโปรด 2"
 
-msgid "You already have version {version} installed.\nDo you want to reinstall it?"
-msgstr "คุณได้ติดตั้งเวอร์ชัน {version} ไว้แล้ว\nคุณต้องการติดตั้งใหม่หรือไม่"
+msgid ""
+"You already have version {version} installed.\n"
+"Do you want to reinstall it?"
+msgstr ""
+"คุณได้ติดตั้งเวอร์ชัน {version} ไว้แล้ว\n"
+"คุณต้องการติดตั้งใหม่หรือไม่"
 
 msgid "Zoom In"
 msgstr "ซูมเข้า"
@@ -1507,3 +1535,41 @@ msgstr "ซูม:"
 msgid "Zoom+"
 msgstr "ซูม+"
 
+msgid "Mon"
+msgstr "จ."
+
+msgid "Tue"
+msgstr "อ."
+
+msgid "Wed"
+msgstr "พ."
+
+msgid "Thu"
+msgstr "พฤ."
+
+msgid "Fri"
+msgstr "ศ."
+
+msgid "Sat"
+msgstr "ส."
+
+msgid "Sun"
+msgstr "อา."
+
+msgid "Hour"
+msgstr "เวลา"
+
+msgid "Sky"
+msgstr "ท้องฟ้า"
+
+msgid "Temp."
+msgstr "อุณหภูมิ"
+
+msgid "Feels"
+msgstr "รู้สึก"
+
+msgid "Precip."
+msgstr "ฝน"
+
+msgid "Hum."
+msgstr "ความชื้น"
