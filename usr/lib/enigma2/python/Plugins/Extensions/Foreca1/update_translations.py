@@ -444,9 +444,16 @@ def auto_translate_po_file(po_file, target_lang):
         msgid, _ = _read_po_field(lines, "msgid")
         msgstr, _ = _read_po_field(lines, "msgstr")
 
+        # A fuzzy entry is msgmerge's guess from a similar old string (often
+        # wrong, and excluded from the .mo): translate it again instead of
+        # keeping it forever.
+        is_fuzzy = any(line.startswith("#,") and "fuzzy" in line
+                       for line in lines)
+
         # Keep headers, plural entries, comments and already translated entries
         # intact.
-        if msgid is None or msgstr is None or msgid == "" or msgstr.strip():
+        if (msgid is None or msgstr is None or msgid == "" or
+                (msgstr.strip() and not is_fuzzy)):
             output_entries.append(lines)
             continue
         if any(
@@ -459,6 +466,11 @@ def auto_translate_po_file(po_file, target_lang):
         translated = translate_text(msgid, target_lang)
         if translated and translated != msgid:
             lines = _replace_po_field(lines, "msgstr", translated)
+            if is_fuzzy:
+                lines = [ln for ln in lines
+                         if not (ln.startswith("#,") and ln.strip() == "#, fuzzy")]
+                lines = [ln.replace(", fuzzy", "") if ln.startswith("#,") else ln
+                         for ln in lines]
             translated_count += 1
             # Full pair in the log: wrong ones can be copied to
             # locale/overrides/<lang>.po
