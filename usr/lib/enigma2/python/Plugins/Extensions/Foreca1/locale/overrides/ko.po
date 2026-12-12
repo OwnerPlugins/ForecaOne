@@ -1,0 +1,46 @@
+# Reviewed translations for "ko": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "Mon"
+msgstr "월"
+
+msgid "Tue"
+msgstr "화"
+
+msgid "Wed"
+msgstr "수"
+
+msgid "Thu"
+msgstr "목"
+
+msgid "Fri"
+msgstr "금"
+
+msgid "Sat"
+msgstr "토"
+
+msgid "Sun"
+msgstr "일"
+
+msgid "Hour"
+msgstr "시간"
+
+msgid "Sky"
+msgstr "하늘"
+
+msgid "Temp."
+msgstr "기온"
+
+msgid "Feels"
+msgstr "체감"
+
+msgid "Precip."
+msgstr "강수"
+
+msgid "Hum."
+msgstr "습도"

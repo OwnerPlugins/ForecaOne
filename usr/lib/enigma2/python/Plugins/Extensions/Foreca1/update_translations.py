@@ -444,9 +444,16 @@ def auto_translate_po_file(po_file, target_lang):
         msgid, _ = _read_po_field(lines, "msgid")
         msgstr, _ = _read_po_field(lines, "msgstr")
 
+        # A fuzzy entry is msgmerge's guess from a similar old string (often
+        # wrong, and excluded from the .mo): translate it again instead of
+        # keeping it forever.
+        is_fuzzy = any(line.startswith("#,") and "fuzzy" in line
+                       for line in lines)
+
         # Keep headers, plural entries, comments and already translated entries
         # intact.
-        if msgid is None or msgstr is None or msgid == "" or msgstr.strip():
+        if (msgid is None or msgstr is None or msgid == "" or
+                (msgstr.strip() and not is_fuzzy)):
             output_entries.append(lines)
             continue
         if any(
@@ -459,8 +466,19 @@ def auto_translate_po_file(po_file, target_lang):
         translated = translate_text(msgid, target_lang)
         if translated and translated != msgid:
             lines = _replace_po_field(lines, "msgstr", translated)
+            if is_fuzzy:
+                lines = [
+                    ln for ln in lines if not (
+                        ln.startswith("#,") and ln.strip() == "#, fuzzy")]
+                lines = [
+                    ln.replace(
+                        ", fuzzy",
+                        "") if ln.startswith("#,") else ln for ln in lines]
             translated_count += 1
-            print("  [auto-translated] {}...".format(msgid[:60]))
+            # Full pair in the log: wrong ones can be copied to
+            # locale/overrides/<lang>.po
+            print("  [auto-translated] {!r} -> {!r}".format(
+                msgid[:80], translated[:80]))
 
         output_entries.append(lines)
 
@@ -476,6 +494,81 @@ def auto_translate_po_file(po_file, target_lang):
     except Exception as exc:
         print("ERROR writing {}: {}".format(po_file, exc))
         return False
+
+
+# ============================================================
+# MANUAL OVERRIDES (glossary)
+# ============================================================
+# locale/overrides/<lang>.po holds translations reviewed by hand. They are
+# applied at EVERY run, after msgmerge and machine translation and before
+# the .mo files are compiled: an entry listed there always wins, even over
+# an existing (wrong) translation. Standard PO syntax, editable with Poedit.
+
+OVERRIDES_DIR = join(LOCALE_DIR, "overrides")
+
+
+def load_overrides(lang_code):
+    path = join(OVERRIDES_DIR, "{}.po".format(lang_code))
+    if not exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+    except Exception as exc:
+        print("ERROR reading overrides {}: {}".format(path, exc))
+        return {}
+    overrides = {}
+    for lines in _parse_po_entries(text):
+        msgid, _ = _read_po_field(lines, "msgid")
+        msgstr, _ = _read_po_field(lines, "msgstr")
+        if msgid and msgstr:
+            overrides[msgid] = msgstr
+    return overrides
+
+
+def _placeholders(text):
+    return sorted(
+        re.findall(
+            r"\{[^{}]*\}|%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]|%[diouxXeEfFgGcrs]",
+            text))
+
+
+def apply_overrides(po_file, lang_code):
+    """Force the reviewed translations of locale/overrides/<lang>.po."""
+    overrides = load_overrides(lang_code)
+    if not overrides or not exists(po_file):
+        return 0
+    with open(po_file, "r", encoding="utf-8") as f:
+        entries = _parse_po_entries(f.read())
+    changed = 0
+    output = []
+    for lines in entries:
+        msgid, _ = _read_po_field(lines, "msgid")
+        msgstr, _ = _read_po_field(lines, "msgstr")
+        new = overrides.get(msgid) if msgid else None
+        if new is not None and msgstr is not None:
+            if _placeholders(new) != _placeholders(msgid):
+                print(
+                    "  [override SKIPPED, placeholders differ] {!r}".format(msgid))
+            elif new != msgstr or any(
+                    line.startswith("#,") and "fuzzy" in line for line in lines):
+                lines = _replace_po_field(lines, "msgstr", new)
+                # a reviewed translation is never fuzzy
+                lines = [
+                    ln for ln in lines if not (
+                        ln.startswith("#,") and ln.strip() == "#, fuzzy")]
+                lines = [
+                    ln.replace(
+                        ", fuzzy",
+                        "") if ln.startswith("#,") else ln for ln in lines]
+                changed += 1
+        output.append(lines)
+    if changed:
+        with open(po_file, "w", encoding="utf-8") as f:
+            f.write("\n\n".join("\n".join(e) for e in output) + "\n")
+    print("  {}: {} overrides applied ({} in glossary)".format(
+        lang_code, changed, len(overrides)))
+    return changed
 
 
 def ensure_directory_structure(lang_code):
@@ -799,6 +892,7 @@ def update_po_files():
                     continue
 
         auto_translate_po_file(po_file, lang_code)
+        apply_overrides(po_file, lang_code)
 
 
 def compile_mo_files():

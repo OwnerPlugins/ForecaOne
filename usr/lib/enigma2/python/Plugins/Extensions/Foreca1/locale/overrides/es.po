@@ -1,0 +1,46 @@
+# Reviewed translations for "es": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mié"
+
+msgid "Thu"
+msgstr "Jue"
+
+msgid "Fri"
+msgstr "Vie"
+
+msgid "Sat"
+msgstr "Sáb"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Hour"
+msgstr "Hora"
+
+msgid "Sky"
+msgstr "Cielo"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Sensación"
+
+msgid "Precip."
+msgstr "Precip."
+
+msgid "Hum."
+msgstr "Hum."

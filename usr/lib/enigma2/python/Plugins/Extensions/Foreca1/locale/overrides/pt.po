@@ -1,0 +1,46 @@
+# Reviewed translations for "pt": applied at every run of update_translations.py,
+# after machine translation. An entry here always wins.
+# Add the wrong ones you find in the workflow log ("[auto-translated] ...").
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+msgid "Mon"
+msgstr "Seg"
+
+msgid "Tue"
+msgstr "Ter"
+
+msgid "Wed"
+msgstr "Qua"
+
+msgid "Thu"
+msgstr "Qui"
+
+msgid "Fri"
+msgstr "Sex"
+
+msgid "Sat"
+msgstr "Sáb"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Hour"
+msgstr "Hora"
+
+msgid "Sky"
+msgstr "Céu"
+
+msgid "Temp."
+msgstr "Temp."
+
+msgid "Feels"
+msgstr "Sensação"
+
+msgid "Precip."
+msgstr "Precip."
+
+msgid "Hum."
+msgstr "Umid."
