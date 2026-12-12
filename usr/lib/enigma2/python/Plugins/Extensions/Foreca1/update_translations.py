@@ -467,10 +467,13 @@ def auto_translate_po_file(po_file, target_lang):
         if translated and translated != msgid:
             lines = _replace_po_field(lines, "msgstr", translated)
             if is_fuzzy:
-                lines = [ln for ln in lines
-                         if not (ln.startswith("#,") and ln.strip() == "#, fuzzy")]
-                lines = [ln.replace(", fuzzy", "") if ln.startswith("#,") else ln
-                         for ln in lines]
+                lines = [
+                    ln for ln in lines if not (
+                        ln.startswith("#,") and ln.strip() == "#, fuzzy")]
+                lines = [
+                    ln.replace(
+                        ", fuzzy",
+                        "") if ln.startswith("#,") else ln for ln in lines]
             translated_count += 1
             # Full pair in the log: wrong ones can be copied to
             # locale/overrides/<lang>.po
@@ -524,9 +527,10 @@ def load_overrides(lang_code):
 
 
 def _placeholders(text):
-    return sorted(re.findall(
-        r"\{[^{}]*\}|%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]|%[diouxXeEfFgGcrs]",
-        text))
+    return sorted(
+        re.findall(
+            r"\{[^{}]*\}|%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]|%[diouxXeEfFgGcrs]",
+            text))
 
 
 def apply_overrides(po_file, lang_code):
@@ -544,15 +548,19 @@ def apply_overrides(po_file, lang_code):
         new = overrides.get(msgid) if msgid else None
         if new is not None and msgstr is not None:
             if _placeholders(new) != _placeholders(msgid):
-                print("  [override SKIPPED, placeholders differ] {!r}".format(msgid))
+                print(
+                    "  [override SKIPPED, placeholders differ] {!r}".format(msgid))
             elif new != msgstr or any(
                     line.startswith("#,") and "fuzzy" in line for line in lines):
                 lines = _replace_po_field(lines, "msgstr", new)
                 # a reviewed translation is never fuzzy
-                lines = [ln for ln in lines
-                         if not (ln.startswith("#,") and ln.strip() == "#, fuzzy")]
-                lines = [ln.replace(", fuzzy", "") if ln.startswith("#,") else ln
-                         for ln in lines]
+                lines = [
+                    ln for ln in lines if not (
+                        ln.startswith("#,") and ln.strip() == "#, fuzzy")]
+                lines = [
+                    ln.replace(
+                        ", fuzzy",
+                        "") if ln.startswith("#,") else ln for ln in lines]
                 changed += 1
         output.append(lines)
     if changed:
