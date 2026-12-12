@@ -13,45 +13,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr "{hours} год {mins} хв"
-
-msgid "• BLUE to save as Home\n"
-msgstr "• СИНІЙ, щоб зберегти як Home\n"
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr "• CH+/CH- для переходу на 500 міст\n"
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr "• ЗЕЛЕНИЙ, щоб зберегти як улюблене 1\n"
-
-msgid "• OK to select city\n"
-msgstr "• OK, щоб вибрати місто\n"
-
-msgid "• RED to open search keyboard\n"
-msgstr "• ЧЕРВОНИЙ, щоб відкрити пошукову клавіатуру\n"
-
-msgid "• Use arrow keys to navigate\n"
-msgstr "• Використовуйте клавіші зі стрілками для навігації \n"
-
-msgid ""
-"• VOL+/VOL- to jump 100 cities\n"
-"\n"
-msgstr ""
-"• VOL+/VOL-, щоб перейти на 100 міст\n"
-"\n"
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr "• ЖОВТИЙ, щоб зберегти як улюблене 2\n"
-
-msgid "← Frame"
-msgstr "← Рамка"
-
 msgid "0 - Today"
 msgstr "0 - Сьогодні"
 
 msgid "1 - Today + 1 day"
 msgstr "1 - Сьогодні + 1 день"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: швидка позиція Стрілки: переміщення"
 
 msgid "2 - Today + 2 days"
 msgstr "2 - Сьогодні + 2 дні"
@@ -80,26 +49,9 @@ msgstr "8 - Сьогодні + 8 днів"
 msgid "9 - Today + 9 days"
 msgstr "9 - Сьогодні + 9 днів"
 
-msgid "Advanced"
-msgstr "Просунутий"
-
-msgid "Advanced Unit Settings"
-msgstr "Розширені налаштування пристрою"
-
-msgid "Afternoon"
-msgstr "полудень"
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr "Вік після молодика: {:.1f} днів"
-
-msgid "Age: N/A"
-msgstr "Вік: Н/Д"
-
-msgid "Angular diameter: {:.0f}″"
-msgstr "Кутовий діаметр: {:.0f}″"
-
-msgid "Angular diameter: N/A"
-msgstr "Кутовий діаметр: Н/Д"
+#, fuzzy
+msgid "API Settings"
+msgstr "Зберегти налаштування API"
 
 msgid ""
 "API configuration file not found!\n"
@@ -128,14 +80,35 @@ msgstr "Пароль API"
 msgid "API user"
 msgstr "Користувач API"
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr "Видима зоряна величина: {:.2f}"
-
 msgid "AQI {}"
 msgstr "AQI {}"
 
 msgid "AQI: N/A"
 msgstr "AQI: Н/Д"
+
+msgid "Advanced"
+msgstr "Просунутий"
+
+msgid "Advanced Unit Settings"
+msgstr "Розширені налаштування пристрою"
+
+msgid "Afternoon"
+msgstr "полудень"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "Вік після молодика: {:.1f} днів"
+
+msgid "Age: N/A"
+msgstr "Вік: Н/Д"
+
+msgid "Angular diameter: N/A"
+msgstr "Кутовий діаметр: Н/Д"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "Кутовий діаметр: {:.0f}″"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "Видима зоряна величина: {:.2f}"
 
 msgid "Assign to Favorite 1"
 msgstr "Призначити до улюбленого 1"
@@ -209,18 +182,17 @@ msgstr "Перевірте наявність оновлень"
 msgid "Choose detail view"
 msgstr "Виберіть детальний перегляд"
 
-msgid "City list file not found!"
-msgstr "Файл списку міст не знайдено!"
-
 msgid "City Selection"
 msgstr "Вибір міста"
 
-msgid ""
-"City Selection Help:\n"
-"\n"
+#, fuzzy
+msgid "City Selection Help:"
 msgstr ""
 "Допомога у виборі міста: \n"
 "\n"
+
+msgid "City list file not found! Press RED to search for your city online."
+msgstr "Файл списку міст не знайдено! Натисніть ЧЕРВОНУ, щоб шукати своє місто в Інтернеті."
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "Очистити файли Foreca One Temp?"
@@ -267,13 +239,16 @@ msgstr "Хмарно, гроза з дощем"
 msgid "Cold (< 0°C)"
 msgstr "Холодна (< 0°C)"
 
+msgid "Color Legend"
+msgstr "Кольорова легенда"
+
+msgid "Color Selector"
+msgstr "Вибір кольору"
+
 msgid "Color data"
 msgstr "Кольорові дані"
 
 msgid "Color legend"
-msgstr "Кольорова легенда"
-
-msgid "Color Legend"
 msgstr "Кольорова легенда"
 
 msgid "Color name"
@@ -282,20 +257,20 @@ msgstr "Назва кольору"
 msgid "Color select"
 msgstr "Вибір кольору"
 
-msgid "Color Selector"
-msgstr "Вибір кольору"
-
 msgid "Condition: {}"
 msgstr "Хвороба: {}"
-
-msgid "Configure Foreca API credentials"
-msgstr "Налаштуйте облікові дані Foreca API"
 
 msgid "Continents Weather Maps"
 msgstr "Карти погоди континентів"
 
 msgid "Cool (0-10°C)"
 msgstr "Охолодження (0-10°C)"
+
+msgid "Could not create temporary update file: %s"
+msgstr "Не вдалося створити файл тимчасового оновлення: %s"
+
+msgid "Could not download the installer: %s"
+msgstr "Не вдалося завантажити програму встановлення: %s"
 
 msgid "Could not fetch update information."
 msgstr "Не вдалося отримати інформацію про оновлення."
@@ -308,6 +283,9 @@ msgstr "Не вдалося завантажити дані прогнозу"
 
 msgid "Could not parse version information."
 msgstr "Не вдалося проаналізувати інформацію про версію."
+
+msgid "Could not validate installer: %s"
+msgstr "Не вдалося перевірити програму встановлення: %s"
 
 msgid "Current weather and forecast"
 msgstr "Поточна погода та прогноз"
@@ -363,14 +341,14 @@ msgstr "Відстань"
 msgid "Distance {} km"
 msgstr "Відстань {} км"
 
+msgid "Distance: %s"
+msgstr "Відстань: %s"
+
 msgid "Distance: {}"
 msgstr "Відстань: {}"
 
 msgid "Distance: {} km"
 msgstr "Відстань: {} км"
-
-msgid "Distance: %s"
-msgstr "Відстань: %s"
 
 msgid "Do you want to install it now?"
 msgstr "Ви хочете встановити його зараз?"
@@ -454,11 +432,14 @@ msgstr "Улюблений 1"
 msgid "Favorite 2"
 msgstr "Улюблений 2"
 
+msgid "Favorites Details"
+msgstr "Вибрані подробиці"
+
 msgid "Favorites details"
 msgstr "Вибрані деталі"
 
-msgid "Favorites Details"
-msgstr "Вибрані подробиці"
+msgid "Feels"
+msgstr "Відчув."
 
 msgid "Feels like"
 msgstr "Відчувається як"
@@ -469,15 +450,6 @@ msgstr "Відчуття як {}"
 msgid "Feels like {}{}"
 msgstr "Відчуття як {}{}"
 
-msgid "Feels like: {}"
-msgstr "Відчуття: {}"
-
-msgid "Feels like: {}{}"
-msgstr "Відчуття: {}{}"
-
-msgid "Feels like: {}°C"
-msgstr "Відчувається як: {}°C"
-
 msgid "Feels like: %d%s"
 msgstr "Відчуття: %d%s"
 
@@ -486,6 +458,15 @@ msgstr "Відчувається як: %s°C"
 
 msgid "Feels like: N/A"
 msgstr "Відчуття: Н/Д"
+
+msgid "Feels like: {}"
+msgstr "Відчуття: {}"
+
+msgid "Feels like: {}{}"
+msgstr "Відчуття: {}{}"
+
+msgid "Feels like: {}°C"
+msgstr "Відчувається як: {}°C"
 
 msgid "Finland"
 msgstr "Фінляндія"
@@ -496,20 +477,17 @@ msgstr "Перша чверть"
 msgid "Fog"
 msgstr "Туман"
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
-msgstr "Облікові дані Foreca API ще не налаштовано. Введіть їх на екрані налаштування."
+msgid "Foreca API Setup"
+msgstr "Налаштування Foreca API"
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
+msgstr "Облікові дані Foreca API не налаштовано. Плагін працюватиме у безкоштовному режимі. Ви можете додати облікові дані пізніше в Меню -> Налаштування API."
 
 msgid "Foreca API settings saved successfully."
 msgstr "Налаштування Foreca API успішно збережено."
 
-msgid "Foreca API Setup"
-msgstr "Налаштування Foreca API"
-
 msgid "Foreca One"
 msgstr "Foreca One"
-
-msgid "Foreca One | Map {}"
-msgstr "Foreca One | Карта {}"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Foreca One Live Maps (API)"
@@ -520,17 +498,26 @@ msgstr "Foreca One Menu"
 msgid "Foreca One No stations found"
 msgstr "Foreca One Станцій не знайдено"
 
-msgid "Foreca One Setup"
-msgstr "Налаштування Foreca One"
-
 msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Станції Foreca One: {} станцій поблизу ({})"
+
+msgid "Foreca One Weather Forecast"
+msgstr "Foreca One Прогноз погоди"
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr "Foreca One Weather and Forecast ver. %s"
 
-msgid "Foreca One Weather Forecast"
-msgstr "Foreca One Прогноз погоди"
+msgid "Foreca One | Map {}"
+msgstr "Foreca One | Карта {}"
+
+msgid "Forecast for {}"
+msgstr "Прогноз для {}"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "Знайдено %d міста для \"%s\""
+
+msgid "Found %d cities online for '%s'"
+msgstr "Знайдено %d міст онлайн для \"%s\""
 
 msgid "Frame →"
 msgstr "Рамка →"
@@ -540,6 +527,9 @@ msgstr "Рамка: {}"
 
 msgid "France"
 msgstr "Франція"
+
+msgid "Fri"
+msgstr "Пт"
 
 msgid "Full Moon"
 msgstr "повний місяць"
@@ -574,6 +564,9 @@ msgstr "Порив {}"
 msgid "Gust: {:.1f} {}"
 msgstr "Порив: {:.1f} {}"
 
+msgid "HTML"
+msgstr "HTML"
+
 msgid "Hamburg"
 msgstr "Гамбург"
 
@@ -601,20 +594,23 @@ msgstr "додому"
 msgid "Hot (30-40°C)"
 msgstr "Гарячий (30-40°C)"
 
+msgid "Hour"
+msgstr "Год."
+
 msgid "Hour Details"
 msgstr "Деталі години"
 
-msgid "HTML"
-msgstr "HTML"
+msgid "Hum."
+msgstr "Волог."
 
 msgid "Humidity"
 msgstr "Вологість"
 
-msgid "Humidity: {}%"
-msgstr "Вологість: {}%"
-
 msgid "Humidity: %s%%"
 msgstr "Вологість: %s%%"
+
+msgid "Humidity: {}%"
+msgstr "Вологість: {}%"
 
 msgid "Hungary"
 msgstr "Угорщина"
@@ -648,6 +644,14 @@ msgstr "Інформація"
 
 msgid "Info - About"
 msgstr "Інформація - Про"
+
+msgid ""
+"Installer has a syntax error:\n"
+"%s"
+msgstr "Інсталятор має синтаксичну помилку:\n%s"
+
+msgid "Invalid installer file: %s"
+msgstr "Недійсний файл інсталятора: %s"
 
 msgid "Ireland"
 msgstr "Ірландія"
@@ -697,6 +701,10 @@ msgstr "Від легкого до помірного"
 msgid "Loading available maps..."
 msgstr "Завантаження доступних карт..."
 
+#, fuzzy
+msgid "Loading legend..."
+msgstr "Завантаження плиток..."
+
 msgid "Loading lunar phases..."
 msgstr "Завантаження місячних фаз..."
 
@@ -730,9 +738,6 @@ msgstr "Люксембург"
 msgid "Magnitude: N/A"
 msgstr "Магнітуда: N/A"
 
-msgid "Map {} selected"
-msgstr "Карту {} вибрано"
-
 msgid "Map & Tiles Loaded"
 msgstr "Карту та фрагменти завантажено"
 
@@ -741,6 +746,9 @@ msgstr "Карту завантажено"
 
 msgid "Map server"
 msgstr "Сервер карт"
+
+msgid "Map {} selected"
+msgstr "Карту {} вибрано"
 
 msgid "Mecklenburg-Vorpommern"
 msgstr "Мекленбург-Передня Померанія"
@@ -772,6 +780,10 @@ msgstr "Близький Схід"
 msgid "Mild (10-20°C)"
 msgstr "М'який (10-20°C)"
 
+#, fuzzy
+msgid "Min {} / Max {}"
+msgstr "Вітер: {} км/год {}"
+
 msgid "Moderate"
 msgstr "Помірний"
 
@@ -781,13 +793,16 @@ msgstr "Помірний (20-40 км/год)"
 msgid "Moderate rain"
 msgstr "Помірний дощ"
 
+msgid "Mon"
+msgstr "Пн"
+
 msgid "Month"
 msgstr "місяць"
 
-msgid "Moon details"
+msgid "Moon Details"
 msgstr "Деталі місяця"
 
-msgid "Moon Details"
+msgid "Moon details"
 msgstr "Деталі місяця"
 
 msgid "Moonrise: {}"
@@ -802,17 +817,20 @@ msgstr "Ранок"
 msgid "Mostly clear"
 msgstr "Переважно ясно"
 
-msgid "Move down"
-msgstr "Рухатися вниз"
-
 msgid "Move Down"
 msgstr "Рух вниз"
 
-msgid "Move up"
-msgstr "Рухатися вгору"
-
 msgid "Move Up"
 msgstr "Рух вгору"
+
+msgid "Move down"
+msgstr "Рухатися вниз"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Перемістити накладення (1-9 / стрілки)"
+
+msgid "Move up"
+msgstr "Рухатися вгору"
 
 msgid "N"
 msgstr "Н"
@@ -832,17 +850,26 @@ msgstr "Доступна нова версія {version}."
 msgid "Next"
 msgstr "Далі"
 
-msgid "Next frame"
-msgstr "Наступний кадр"
-
 msgid "Next Image"
 msgstr "Наступне зображення"
+
+msgid "Next frame"
+msgstr "Наступний кадр"
 
 msgid "Next page"
 msgstr "Наступна сторінка"
 
 msgid "Next time"
 msgstr "Наступного разу"
+
+msgid "No Internet connection detected."
+msgstr "Підключення до Інтернету не виявлено."
+
+msgid "No OSM tiles"
+msgstr "Жодних плиток OSM"
+
+msgid "No cities found locally for '%s'"
+msgstr "Немає міст для \"%s\""
 
 msgid "No city selected"
 msgstr "Місто не вибрано"
@@ -853,14 +880,8 @@ msgstr "Немає даних"
 msgid "No date available"
 msgstr "Дата недоступна"
 
-msgid "No Internet connection detected."
-msgstr "Підключення до Інтернету не виявлено."
-
 msgid "No location selected"
 msgstr "Місцезнаходження не вибрано"
-
-msgid "No OSM tiles"
-msgstr "Жодних плиток OSM"
 
 msgid "No specific legend available."
 msgstr "Немає конкретної легенди."
@@ -889,9 +910,6 @@ msgstr "Північний Рейн-Вестфалія"
 msgid "Norway"
 msgstr "Норвегія"
 
-msgid "Ok - Details"
-msgstr "Добре - Деталі"
-
 msgid "OK - Ext Info"
 msgstr "OK - Ext Info"
 
@@ -900,6 +918,12 @@ msgstr "OK - Прогноз"
 
 msgid "OK - Open Map"
 msgstr "OK - Відкрити карту"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: зберегти EXIT: скасувати"
+
+msgid "Ok - Details"
+msgstr "Добре - Деталі"
 
 msgid "Open Keyboard"
 msgstr "Відкрийте клавіатуру"
@@ -943,20 +967,27 @@ msgstr "Хмарно, мокрий сніг"
 msgid "Overcast, thunderstorms with rain"
 msgstr "Похмуро, гроза з дощем"
 
+msgid "Overlay position"
+msgstr "Позиція накладання"
+
+#, fuzzy
+msgid "Overlay: %s"
+msgstr "Похмуро"
+
 msgid "Overnight"
 msgstr "Ночівля"
-
-msgid "Page down"
-msgstr "Сторінка вниз"
 
 msgid "Page Down"
 msgstr "Page Down"
 
-msgid "Page up"
-msgstr "Сторінка вгору"
-
 msgid "Page Up"
 msgstr "Page Up"
+
+msgid "Page down"
+msgstr "Сторінка вниз"
+
+msgid "Page up"
+msgstr "Сторінка вгору"
 
 msgid "Pan down"
 msgstr "Панорама вниз"
@@ -1018,6 +1049,9 @@ msgstr "Польща"
 msgid "Portugal"
 msgstr "Португалія"
 
+msgid "Precip."
+msgstr "Опади"
+
 msgid "Precipitation"
 msgstr "Опади"
 
@@ -1036,12 +1070,6 @@ msgstr "Натисніть ЧЕРВОНУ для повторного пошук
 msgid "Pressure"
 msgstr "Тиск"
 
-msgid "Pressure: {}"
-msgstr "Тиск: {}"
-
-msgid "Pressure: {} hPa"
-msgstr "Тиск: {} гПа"
-
 msgid "Pressure: %s"
 msgstr "Тиск: %s"
 
@@ -1051,17 +1079,23 @@ msgstr "Тиск: %s гПа"
 msgid "Pressure: N/A"
 msgstr "Тиск: Н/Д"
 
+msgid "Pressure: {}"
+msgstr "Тиск: {}"
+
+msgid "Pressure: {} hPa"
+msgstr "Тиск: {} гПа"
+
 msgid "Prev"
 msgstr "попередня"
 
 msgid "Previous"
 msgstr "Попередній"
 
-msgid "Previous frame"
-msgstr "Попередній кадр"
-
 msgid "Previous Image"
 msgstr "Попереднє зображення"
+
+msgid "Previous frame"
+msgstr "Попередній кадр"
 
 msgid "Previous page"
 msgstr "Попередня сторінка"
@@ -1108,11 +1142,11 @@ msgstr "Стрілка вправо - наступного дня"
 msgid "Rise"
 msgstr "Підйом"
 
-msgid "Rise azimuth: {:.0f}°"
-msgstr "Азимут підйому: {:.0f}°"
-
 msgid "Rise azimuth: N/A"
 msgstr "Азимут підйому: Н/Д"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Азимут підйому: {:.0f}°"
 
 msgid "Russia"
 msgstr "Росія"
@@ -1122,6 +1156,9 @@ msgstr "С"
 
 msgid "Saarland"
 msgstr "Саар"
+
+msgid "Sat"
+msgstr "Сб"
 
 msgid "Satellite Photos"
 msgstr "Супутникові фото"
@@ -1156,11 +1193,14 @@ msgstr "Пошук спочатку виконується онлайн, якщ�
 msgid "Search your City"
 msgstr "Шукайте своє місто"
 
+msgid "Searching for '%s'..."
+msgstr "Пошук \"%s\"..."
+
 msgid "Select"
 msgstr "Виберіть"
 
-msgid "Select {} unit"
-msgstr "Виберіть одиницю {}"
+msgid "Select Region"
+msgstr "Виберіть регіон"
 
 msgid "Select a city"
 msgstr "Виберіть місто"
@@ -1168,23 +1208,23 @@ msgstr "Виберіть місто"
 msgid "Select a map with OK"
 msgstr "Виберіть карту за допомогою ОК"
 
-msgid "Select Region"
-msgstr "Виберіть регіон"
-
 msgid "Select unit system"
 msgstr "Виберіть систему одиниць"
 
 msgid "Select wind unit"
 msgstr "Виберіть вітрову установку"
 
+msgid "Select {} unit"
+msgstr "Виберіть одиницю {}"
+
 msgid "Selected hour details"
 msgstr "Вибрані деталі години"
 
-msgid "Set azimuth: {:.0f}°"
-msgstr "Встановити азимут: {:.0f}°"
-
 msgid "Set azimuth: N/A"
 msgstr "Встановити азимут: Н/Д"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Встановити азимут: {:.0f}°"
 
 msgid "Sets"
 msgstr "Набори"
@@ -1194,6 +1234,9 @@ msgstr "Показати інформацію"
 
 msgid "Showers"
 msgstr "Душові кабіни"
+
+msgid "Sky"
+msgstr "Небо"
 
 msgid "Slovakia"
 msgstr "Словаччина"
@@ -1231,6 +1274,9 @@ msgstr "Станція: {}"
 msgid "Strong (40-60 km/h)"
 msgstr "Сильний (40-60 км/год)"
 
+msgid "Sun"
+msgstr "Нд"
+
 msgid "Sunrise"
 msgstr "Схід сонця"
 
@@ -1252,17 +1298,19 @@ msgstr "Цільова мова"
 msgid "Temp"
 msgstr "темп"
 
+msgid "Temp."
+msgstr "Темп."
+
 msgid "Temperature"
 msgstr "Температура"
 
-msgid "Temperature: {}"
-msgstr "Температура: {}"
+#, fuzzy
+msgid "Temperature Overlay"
+msgstr "Температура"
 
-msgid "Temperature: {}{}"
-msgstr "Температура: {}{}"
-
-msgid "Temperature: {}°C"
-msgstr "Температура: {}°C"
+#, fuzzy
+msgid "Temperature overlay %s."
+msgstr "Температура: %d%s"
 
 msgid "Temperature: %d%s"
 msgstr "Температура: %d%s"
@@ -1273,14 +1321,29 @@ msgstr "Температура: %s°C"
 msgid "Temperature: N/A"
 msgstr "Температура: Н/Д"
 
+msgid "Temperature: {}"
+msgstr "Температура: {}"
+
+msgid "Temperature: {}{}"
+msgstr "Температура: {}{}"
+
+msgid "Temperature: {}°C"
+msgstr "Температура: {}°C"
+
 msgid "Thanks {thanks} and other friends for suggestions"
 msgstr "Дякуємо {thanks} та іншим друзям за пропозиції"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "Накладання неактивне: перезапустіть графічний інтерфейс після його ввімкнення."
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr "Віддалена версія ({remote}) старша за поточну ({current})."
 
 msgid "Thin upper cloud"
 msgstr "Тонка верхня хмара"
+
+msgid "Thu"
+msgstr "Чт"
 
 msgid "Thuringia"
 msgstr "Тюрінгія"
@@ -1312,20 +1375,32 @@ msgstr "завтра"
 msgid "Transit (culmination): {}"
 msgstr "Транзит (кульмінація): {}"
 
-msgid "Transit altitude: {:.0f}°"
-msgstr "Висота проходження: {:.0f}°"
-
 msgid "Transit altitude: N/A"
 msgstr "Транзитна висота: Н/Д"
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "Висота проходження: {:.0f}°"
 
 msgid "Translation Settings"
 msgstr "Налаштування перекладу"
 
+msgid "Transparency Settings"
+msgstr "Налаштування прозорості"
+
 msgid "Transparency level"
 msgstr "Рівень прозорості"
 
-msgid "Transparency Settings"
-msgstr "Налаштування прозорості"
+msgid "Tue"
+msgstr "Вт"
+
+msgid "UV"
+msgstr "УФ"
+
+msgid "UV Index"
+msgstr "УФ-індекс"
+
+msgid "UV N/A"
+msgstr "УФ Н/Д"
 
 msgid "Unhealthy"
 msgstr "Нездоровий"
@@ -1360,14 +1435,20 @@ msgstr "Оновлення завершено. Перезапустіть Enigma
 msgid "Updated {}"
 msgstr "Оновлено {}"
 
-msgid "Updated: {}"
-msgstr "Оновлено: {}"
-
 msgid "Updated: N/A"
 msgstr "Оновлено: Н/Д"
 
+msgid "Updated: {}"
+msgstr "Оновлено: {}"
+
 msgid "Updating..."
 msgstr "Оновлення..."
+
+msgid "Use Google Translate"
+msgstr "Використовуйте Google Translate"
+
+msgid "Use arrow keys to scroll"
+msgstr "Використовуйте клавіші зі стрілками для прокручування"
 
 msgid "Use ← → to change time | OK to exit"
 msgstr "Використовуйте ← →, щоб змінити час | OK, щоб вийти"
@@ -1378,26 +1459,8 @@ msgstr "Використовуйте ←/→/↑/↓, щоб перемісти�
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "Використовуйте ▲/▼ для зміни, OK для вибору"
 
-msgid "Use arrow keys to scroll"
-msgstr "Використовуйте клавіші зі стрілками для прокручування"
-
-msgid "Use Google Translate"
-msgstr "Використовуйте Google Translate"
-
 msgid "Using current time"
 msgstr "Використання поточного часу"
-
-msgid "UV"
-msgstr "УФ"
-
-msgid "UV Index"
-msgstr "УФ-індекс"
-
-msgid "UV N/A"
-msgstr "УФ Н/Д"
-
-msgid "v."
-msgstr "v."
 
 msgid "Very heavy rain"
 msgstr "Дуже сильний дощ"
@@ -1414,11 +1477,11 @@ msgstr "Дуже низький"
 msgid "Very unhealthy"
 msgstr "Дуже нездоровий"
 
-msgid "Visibility: {} m"
-msgstr "Видимість: {} м"
-
 msgid "Visibility: %s m"
 msgstr "Видимість: %s хв"
+
+msgid "Visibility: {} m"
+msgstr "Видимість: {} м"
 
 msgid "W"
 msgstr "В"
@@ -1447,11 +1510,11 @@ msgstr "Карта погоди"
 msgid "Weather Maps"
 msgstr "Карти погоди"
 
-msgid "Weather Maps (Wetterkontor)"
-msgstr "Карти погоди (Wetterkontor)"
-
 msgid "Weather Maps & Satellite"
 msgstr "Карти погоди та супутник"
+
+msgid "Weather Maps (Wetterkontor)"
+msgstr "Карти погоди (Wetterkontor)"
 
 msgid "Weather Maps Slideshow"
 msgstr "Слайд-шоу карт погоди"
@@ -1465,20 +1528,23 @@ msgstr "Погода сьогодні"
 msgid "Weather tomorrow"
 msgstr "Погода на завтра"
 
+msgid "Wed"
+msgstr "Ср"
+
 msgid "Weekly Forecast"
 msgstr "Тижневий прогноз"
 
 msgid "Wind"
 msgstr "Вітер"
 
-msgid "Wind direction"
-msgstr "Напрямок вітру"
-
 msgid "Wind Direction today"
 msgstr "Напрям вітру сьогодні"
 
 msgid "Wind Direction tomorrow"
 msgstr "Напрямок вітру завтра"
+
+msgid "Wind direction"
+msgstr "Напрямок вітру"
 
 msgid "Wind speed"
 msgstr "Швидкість вітру"
@@ -1489,15 +1555,6 @@ msgstr "Швидкість вітру {}"
 msgid "Wind speed: {:.1f} {}"
 msgstr "Швидкість вітру: {:.1f} {}"
 
-msgid "Wind: {}"
-msgstr "Вітер: {}"
-
-msgid "Wind: {} {} {}"
-msgstr "Вітер: {} {} {}"
-
-msgid "Wind: {} km/h {}"
-msgstr "Вітер: {} км/год {}"
-
 msgid "Wind: %d %s %s"
 msgstr "Вітер: %d %s %s"
 
@@ -1506,6 +1563,15 @@ msgstr "Вітер: %s км/год %s"
 
 msgid "Wind: N/A"
 msgstr "Вітер: немає"
+
+msgid "Wind: {}"
+msgstr "Вітер: {}"
+
+msgid "Wind: {} km/h {}"
+msgstr "Вітер: {} км/год {}"
+
+msgid "Wind: {} {} {}"
+msgstr "Вітер: {} {} {}"
 
 msgid "Window transparency"
 msgstr "Прозорість вікна"
@@ -1526,50 +1592,78 @@ msgstr "Збільшити"
 msgid "Zoom Out"
 msgstr "Зменшити"
 
+msgid "Zoom+"
+msgstr "Збільшити+"
+
 msgid "Zoom-"
 msgstr "Zoom-"
 
 msgid "Zoom:"
 msgstr "Масштаб:"
 
-msgid "Zoom+"
-msgstr "Збільшити+"
+msgid "disable"
+msgstr "відключити"
 
-msgid "Mon"
-msgstr "Пн"
+msgid "disabled"
+msgstr "вимкнено"
 
-msgid "Tue"
-msgstr "Вт"
+msgid "enable"
+msgstr "включити"
 
-msgid "Wed"
-msgstr "Ср"
+msgid "enabled"
+msgstr "включено"
 
-msgid "Thu"
-msgstr "Чт"
+msgid "v."
+msgstr "v."
 
-msgid "Fri"
-msgstr "Пт"
+msgid "{hours} h {mins} min"
+msgstr "{hours} год {mins} хв"
 
-msgid "Sat"
-msgstr "Сб"
+#, fuzzy
+msgid "• BLUE to save as Home"
+msgstr "• СИНІЙ, щоб зберегти як Home\n"
 
-msgid "Sun"
-msgstr "Нд"
+#, fuzzy
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH- для переходу на 500 міст\n"
 
-msgid "Hour"
-msgstr "Год."
+#, fuzzy
+msgid "• GREEN to save as Favorite 1"
+msgstr "• ЗЕЛЕНИЙ, щоб зберегти як улюблене 1\n"
 
-msgid "Sky"
-msgstr "Небо"
+#, fuzzy
+msgid "• OK to select city"
+msgstr "• OK, щоб вибрати місто\n"
 
-msgid "Temp."
-msgstr "Темп."
+#, fuzzy
+msgid "• RED to open search keyboard"
+msgstr "• ЧЕРВОНИЙ, щоб відкрити пошукову клавіатуру\n"
 
-msgid "Feels"
-msgstr "Відчув."
+#, fuzzy
+msgid "• Use arrow keys to navigate"
+msgstr "• Використовуйте клавіші зі стрілками для навігації \n"
 
-msgid "Precip."
-msgstr "Опади"
+#, fuzzy
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+"• VOL+/VOL-, щоб перейти на 100 міст\n"
+"\n"
 
-msgid "Hum."
-msgstr "Волог."
+#, fuzzy
+msgid "• YELLOW to save as Favorite 2"
+msgstr "• ЖОВТИЙ, щоб зберегти як улюблене 2\n"
+
+msgid "← Frame"
+msgstr "← Рамка"
+
+#~ msgid "City list file not found!"
+#~ msgstr "Файл списку міст не знайдено!"
+
+#~ msgid "Configure Foreca API credentials"
+#~ msgstr "Налаштуйте облікові дані Foreca API"
+
+#~ msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+#~ msgstr "Облікові дані Foreca API ще не налаштовано. Введіть їх на екрані налаштування."
+
+#~ msgid "Foreca One Setup"
+#~ msgstr "Налаштування Foreca One"

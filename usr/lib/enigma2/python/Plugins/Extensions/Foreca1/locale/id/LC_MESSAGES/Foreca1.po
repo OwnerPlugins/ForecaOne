@@ -13,45 +13,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr "{hours} jam {mins} menit"
-
-msgid "• BLUE to save as Home\n"
-msgstr "• BIRU untuk menyimpan sebagai Home\n"
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr "• CH+/CH- untuk melompati 500 kota\n"
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr "• HIJAU untuk disimpan sebagai Favorit 1\n"
-
-msgid "• OK to select city\n"
-msgstr "• OK untuk memilih kota\n"
-
-msgid "• RED to open search keyboard\n"
-msgstr "• MERAH untuk membuka keyboard pencarian\n"
-
-msgid "• Use arrow keys to navigate\n"
-msgstr "• Gunakan tombol panah untuk menavigasi\n"
-
-msgid ""
-"• VOL+/VOL- to jump 100 cities\n"
-"\n"
-msgstr ""
-"• VOL+/VOL- untuk melompati 100 kota\n"
-"\n"
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr "• KUNING untuk menyimpan sebagai Favorit 2\n"
-
-msgid "← Frame"
-msgstr "← Bingkai"
-
 msgid "0 - Today"
 msgstr "0 - Hari ini"
 
 msgid "1 - Today + 1 day"
 msgstr "1 - Hari ini + 1 hari"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: posisi cepat Panah: bergerak"
 
 msgid "2 - Today + 2 days"
 msgstr "2 - Hari ini + 2 hari"
@@ -80,26 +49,9 @@ msgstr "8 - Hari ini + 8 hari"
 msgid "9 - Today + 9 days"
 msgstr "9 - Hari ini + 9 hari"
 
-msgid "Advanced"
-msgstr "Canggih"
-
-msgid "Advanced Unit Settings"
-msgstr "Pengaturan Unit Lanjutan"
-
-msgid "Afternoon"
-msgstr "Sore"
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr "Usia sejak Bulan Baru: {:.1f} hari"
-
-msgid "Age: N/A"
-msgstr "Usia: Tidak Ada"
-
-msgid "Angular diameter: {:.0f}″"
-msgstr "Diameter sudut: {:.0f}″"
-
-msgid "Angular diameter: N/A"
-msgstr "Diameter sudut: T/A"
+#, fuzzy
+msgid "API Settings"
+msgstr "Simpan pengaturan API"
 
 msgid ""
 "API configuration file not found!\n"
@@ -128,14 +80,35 @@ msgstr "kata sandi API"
 msgid "API user"
 msgstr "pengguna API"
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr "Magnitudo semu: {:.2f}"
-
 msgid "AQI {}"
 msgstr "AQI {}"
 
 msgid "AQI: N/A"
 msgstr "AQI: Tidak Ada"
+
+msgid "Advanced"
+msgstr "Canggih"
+
+msgid "Advanced Unit Settings"
+msgstr "Pengaturan Unit Lanjutan"
+
+msgid "Afternoon"
+msgstr "Sore"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "Usia sejak Bulan Baru: {:.1f} hari"
+
+msgid "Age: N/A"
+msgstr "Usia: Tidak Ada"
+
+msgid "Angular diameter: N/A"
+msgstr "Diameter sudut: T/A"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "Diameter sudut: {:.0f}″"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "Magnitudo semu: {:.2f}"
 
 msgid "Assign to Favorite 1"
 msgstr "Tetapkan ke Favorit 1"
@@ -209,18 +182,17 @@ msgstr "Periksa pembaruan"
 msgid "Choose detail view"
 msgstr "Pilih tampilan detail"
 
-msgid "City list file not found!"
-msgstr "File daftar kota tidak ditemukan!"
-
 msgid "City Selection"
 msgstr "Seleksi Kota"
 
-msgid ""
-"City Selection Help:\n"
-"\n"
+#, fuzzy
+msgid "City Selection Help:"
 msgstr ""
 "Bantuan Pemilihan Kota:\n"
 "\n"
+
+msgid "City list file not found! Press RED to search for your city online."
+msgstr "File daftar kota tidak ditemukan! Tekan MERAH untuk mencari kota Anda secara online."
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "Bersihkan File Temp Foreca One?"
@@ -267,14 +239,17 @@ msgstr "Berawan, banyak badai petir disertai hujan"
 msgid "Cold (< 0°C)"
 msgstr "Dingin (<0°C)"
 
+msgid "Color Legend"
+msgstr "Legenda Warna"
+
+msgid "Color Selector"
+msgstr "Pemilih Warna"
+
 msgid "Color data"
 msgstr "data warna"
 
 msgid "Color legend"
 msgstr "Legenda warna"
-
-msgid "Color Legend"
-msgstr "Legenda Warna"
 
 msgid "Color name"
 msgstr "Nama warna"
@@ -282,20 +257,20 @@ msgstr "Nama warna"
 msgid "Color select"
 msgstr "Pilih warna"
 
-msgid "Color Selector"
-msgstr "Pemilih Warna"
-
 msgid "Condition: {}"
 msgstr "Kondisi: {}"
-
-msgid "Configure Foreca API credentials"
-msgstr "Konfigurasikan kredensial Foreca API"
 
 msgid "Continents Weather Maps"
 msgstr "Peta Cuaca Benua"
 
 msgid "Cool (0-10°C)"
 msgstr "Dingin (0-10°C)"
+
+msgid "Could not create temporary update file: %s"
+msgstr "Tidak dapat membuat file pembaruan sementara: %s"
+
+msgid "Could not download the installer: %s"
+msgstr "Tidak dapat mengunduh penginstal: %s"
 
 msgid "Could not fetch update information."
 msgstr "Tidak dapat mengambil informasi pembaruan."
@@ -308,6 +283,9 @@ msgstr "Tidak dapat memuat data perkiraan"
 
 msgid "Could not parse version information."
 msgstr "Tidak dapat menguraikan informasi versi."
+
+msgid "Could not validate installer: %s"
+msgstr "Tidak dapat memvalidasi penginstal: %s"
 
 msgid "Current weather and forecast"
 msgstr "Cuaca dan perkiraan saat ini"
@@ -363,14 +341,14 @@ msgstr "Jarak"
 msgid "Distance {} km"
 msgstr "Jarak {} km"
 
+msgid "Distance: %s"
+msgstr "Jarak: %s"
+
 msgid "Distance: {}"
 msgstr "Jarak: {}"
 
 msgid "Distance: {} km"
 msgstr "Jarak: {} km"
-
-msgid "Distance: %s"
-msgstr "Jarak: %s"
 
 msgid "Do you want to install it now?"
 msgstr "Apakah Anda ingin menginstalnya sekarang?"
@@ -454,11 +432,14 @@ msgstr "Favorit 1"
 msgid "Favorite 2"
 msgstr "Favorit 2"
 
+msgid "Favorites Details"
+msgstr "Detail Favorit"
+
 msgid "Favorites details"
 msgstr "Detail favorit"
 
-msgid "Favorites Details"
-msgstr "Detail Favorit"
+msgid "Feels"
+msgstr "Terasa"
 
 msgid "Feels like"
 msgstr "Terasa seperti"
@@ -469,15 +450,6 @@ msgstr "Rasanya seperti {}"
 msgid "Feels like {}{}"
 msgstr "Terasa seperti {}{}"
 
-msgid "Feels like: {}"
-msgstr "Rasanya seperti: {}"
-
-msgid "Feels like: {}{}"
-msgstr "Rasanya seperti: {}{}"
-
-msgid "Feels like: {}°C"
-msgstr "Terasa seperti: {}°C"
-
 msgid "Feels like: %d%s"
 msgstr "Terasa seperti: %d%s"
 
@@ -486,6 +458,15 @@ msgstr "Terasa seperti: %s°C"
 
 msgid "Feels like: N/A"
 msgstr "Terasa seperti: T/A"
+
+msgid "Feels like: {}"
+msgstr "Rasanya seperti: {}"
+
+msgid "Feels like: {}{}"
+msgstr "Rasanya seperti: {}{}"
+
+msgid "Feels like: {}°C"
+msgstr "Terasa seperti: {}°C"
 
 msgid "Finland"
 msgstr "Finlandia"
@@ -496,20 +477,17 @@ msgstr "Kuartal Pertama"
 msgid "Fog"
 msgstr "Kabut"
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
-msgstr "Kredensial Foreca API belum dikonfigurasi. Silakan masukkan di layar pengaturan."
+msgid "Foreca API Setup"
+msgstr "Pengaturan API Foreca"
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
+msgstr "Kredensial Foreca API tidak dikonfigurasi. Plugin akan berjalan dalam mode bebas. Anda dapat menambahkan kredensial nanti dari Menu -> Pengaturan API."
 
 msgid "Foreca API settings saved successfully."
 msgstr "Pengaturan Foreca API berhasil disimpan."
 
-msgid "Foreca API Setup"
-msgstr "Pengaturan API Foreca"
-
 msgid "Foreca One"
 msgstr "Foreca Satu"
-
-msgid "Foreca One | Map {}"
-msgstr "Foreca Satu | Peta {}"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Peta Langsung Foreca One (API)"
@@ -520,17 +498,26 @@ msgstr "Menu Foreca Satu"
 msgid "Foreca One No stations found"
 msgstr "Foreca One Tidak ada stasiun yang ditemukan"
 
-msgid "Foreca One Setup"
-msgstr "Pengaturan Foreca Satu"
-
 msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Stasiun Foreca One: {} stasiun terdekat ({})"
+
+msgid "Foreca One Weather Forecast"
+msgstr "Prakiraan Cuaca Foreca Satu"
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr "Foreca One Cuaca dan Prakiraan ver. %S"
 
-msgid "Foreca One Weather Forecast"
-msgstr "Prakiraan Cuaca Foreca Satu"
+msgid "Foreca One | Map {}"
+msgstr "Foreca Satu | Peta {}"
+
+msgid "Forecast for {}"
+msgstr "Perkiraan untuk {}"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "Menemukan %d kota secara lokal untuk '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "Menemukan %d kota online untuk '%s'"
 
 msgid "Frame →"
 msgstr "Bingkai →"
@@ -540,6 +527,9 @@ msgstr "Bingkai: {}"
 
 msgid "France"
 msgstr "Perancis"
+
+msgid "Fri"
+msgstr "Jum"
 
 msgid "Full Moon"
 msgstr "Bulan purnama"
@@ -574,6 +564,9 @@ msgstr "Hembusan {}"
 msgid "Gust: {:.1f} {}"
 msgstr "Hembusan: {:.1f} {}"
 
+msgid "HTML"
+msgstr "HTML"
+
 msgid "Hamburg"
 msgstr "Hamburg"
 
@@ -601,20 +594,23 @@ msgstr "Rumah"
 msgid "Hot (30-40°C)"
 msgstr "Panas (30-40°C)"
 
+msgid "Hour"
+msgstr "Jam"
+
 msgid "Hour Details"
 msgstr "Detail Jam"
 
-msgid "HTML"
-msgstr "HTML"
+msgid "Hum."
+msgstr "Lembap"
 
 msgid "Humidity"
 msgstr "Kelembaban"
 
-msgid "Humidity: {}%"
-msgstr "Kelembapan: {}%"
-
 msgid "Humidity: %s%%"
 msgstr "Kelembapan: %s%%"
+
+msgid "Humidity: {}%"
+msgstr "Kelembapan: {}%"
 
 msgid "Hungary"
 msgstr "Hongaria"
@@ -648,6 +644,14 @@ msgstr "Informasi"
 
 msgid "Info - About"
 msgstr "Info - Tentang"
+
+msgid ""
+"Installer has a syntax error:\n"
+"%s"
+msgstr "Penginstal mengalami kesalahan sintaksis:\n%s"
+
+msgid "Invalid installer file: %s"
+msgstr "File pemasang tidak valid: %s"
 
 msgid "Ireland"
 msgstr "Irlandia"
@@ -697,6 +701,10 @@ msgstr "Ringan hingga sedang"
 msgid "Loading available maps..."
 msgstr "Memuat peta yang tersedia..."
 
+#, fuzzy
+msgid "Loading legend..."
+msgstr "Memuat ubin..."
+
 msgid "Loading lunar phases..."
 msgstr "Memuat fase bulan..."
 
@@ -730,9 +738,6 @@ msgstr "Luksemburg"
 msgid "Magnitude: N/A"
 msgstr "Besaran: Tidak Ada"
 
-msgid "Map {} selected"
-msgstr "Peta {} dipilih"
-
 msgid "Map & Tiles Loaded"
 msgstr "Peta & Ubin Dimuat"
 
@@ -741,6 +746,9 @@ msgstr "Peta dimuat"
 
 msgid "Map server"
 msgstr "Server peta"
+
+msgid "Map {} selected"
+msgstr "Peta {} dipilih"
 
 msgid "Mecklenburg-Vorpommern"
 msgstr "Mecklenburg-Vorpommern"
@@ -772,6 +780,10 @@ msgstr "Timur Tengah"
 msgid "Mild (10-20°C)"
 msgstr "Ringan (10-20°C)"
 
+#, fuzzy
+msgid "Min {} / Max {}"
+msgstr "Angin: {} km/jam {}"
+
 msgid "Moderate"
 msgstr "Sedang"
 
@@ -781,14 +793,17 @@ msgstr "Sedang (20-40 km/jam)"
 msgid "Moderate rain"
 msgstr "Hujan sedang"
 
+msgid "Mon"
+msgstr "Sen"
+
 msgid "Month"
 msgstr "Bulan"
 
-msgid "Moon details"
-msgstr "Detail bulan"
-
 msgid "Moon Details"
 msgstr "Detail Bulan"
+
+msgid "Moon details"
+msgstr "Detail bulan"
 
 msgid "Moonrise: {}"
 msgstr "Bulan terbit: {}"
@@ -802,17 +817,20 @@ msgstr "Pagi"
 msgid "Mostly clear"
 msgstr "Sebagian besar jelas"
 
-msgid "Move down"
-msgstr "Pindah ke bawah"
-
 msgid "Move Down"
 msgstr "Pindah ke Bawah"
 
-msgid "Move up"
-msgstr "Naik"
-
 msgid "Move Up"
 msgstr "Pindah ke Atas"
+
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Pindahkan overlay (1-9 / panah)"
+
+msgid "Move up"
+msgstr "Naik"
 
 msgid "N"
 msgstr "N"
@@ -832,17 +850,26 @@ msgstr "Versi baru {version} tersedia."
 msgid "Next"
 msgstr "Berikutnya"
 
-msgid "Next frame"
-msgstr "Bingkai berikutnya"
-
 msgid "Next Image"
 msgstr "Gambar Berikutnya"
+
+msgid "Next frame"
+msgstr "Bingkai berikutnya"
 
 msgid "Next page"
 msgstr "Halaman berikutnya"
 
 msgid "Next time"
 msgstr "Lain kali"
+
+msgid "No Internet connection detected."
+msgstr "Tidak ada koneksi Internet yang terdeteksi."
+
+msgid "No OSM tiles"
+msgstr "Tidak ada ubin OSM"
+
+msgid "No cities found locally for '%s'"
+msgstr "Tidak ada kota yang ditemukan secara lokal untuk '%s'"
 
 msgid "No city selected"
 msgstr "Tidak ada kota yang dipilih"
@@ -853,14 +880,8 @@ msgstr "Tidak ada data"
 msgid "No date available"
 msgstr "Tidak ada tanggal yang tersedia"
 
-msgid "No Internet connection detected."
-msgstr "Tidak ada koneksi Internet yang terdeteksi."
-
 msgid "No location selected"
 msgstr "Tidak ada lokasi yang dipilih"
-
-msgid "No OSM tiles"
-msgstr "Tidak ada ubin OSM"
 
 msgid "No specific legend available."
 msgstr "Tidak ada legenda khusus yang tersedia."
@@ -889,9 +910,6 @@ msgstr "Rhine-Westphalia Utara"
 msgid "Norway"
 msgstr "Norwegia"
 
-msgid "Ok - Details"
-msgstr "Oke - Detail"
-
 msgid "OK - Ext Info"
 msgstr "Oke - Info Ekst"
 
@@ -900,6 +918,12 @@ msgstr "Oke - Prakiraan"
 
 msgid "OK - Open Map"
 msgstr "Oke - Buka Peta"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: simpan EXIT: batalkan"
+
+msgid "Ok - Details"
+msgstr "Oke - Detail"
 
 msgid "Open Keyboard"
 msgstr "Buka Papan Ketik"
@@ -943,20 +967,27 @@ msgstr "Hujan salju mendung dan basah"
 msgid "Overcast, thunderstorms with rain"
 msgstr "Mendung, badai petir disertai hujan"
 
+msgid "Overlay position"
+msgstr "Posisi hamparan"
+
+#, fuzzy
+msgid "Overlay: %s"
+msgstr "Mendung"
+
 msgid "Overnight"
 msgstr "Semalam"
-
-msgid "Page down"
-msgstr "Halaman ke bawah"
 
 msgid "Page Down"
 msgstr "Halaman Bawah"
 
-msgid "Page up"
-msgstr "Halaman ke atas"
-
 msgid "Page Up"
 msgstr "Halaman Atas"
+
+msgid "Page down"
+msgstr "Halaman ke bawah"
+
+msgid "Page up"
+msgstr "Halaman ke atas"
 
 msgid "Pan down"
 msgstr "Geser ke bawah"
@@ -1018,6 +1049,9 @@ msgstr "Polandia"
 msgid "Portugal"
 msgstr "Portugal"
 
+msgid "Precip."
+msgstr "Hujan"
+
 msgid "Precipitation"
 msgstr "Pengendapan"
 
@@ -1036,12 +1070,6 @@ msgstr "Tekan MERAH untuk mencari lagi"
 msgid "Pressure"
 msgstr "Tekanan"
 
-msgid "Pressure: {}"
-msgstr "Tekanan: {}"
-
-msgid "Pressure: {} hPa"
-msgstr "Tekanan: {} hPa"
-
 msgid "Pressure: %s"
 msgstr "Tekanan: %s"
 
@@ -1051,17 +1079,23 @@ msgstr "Tekanan: %s hPa"
 msgid "Pressure: N/A"
 msgstr "Tekanan: Tidak Ada"
 
+msgid "Pressure: {}"
+msgstr "Tekanan: {}"
+
+msgid "Pressure: {} hPa"
+msgstr "Tekanan: {} hPa"
+
 msgid "Prev"
 msgstr "Sebelumnya"
 
 msgid "Previous"
 msgstr "Sebelumnya"
 
-msgid "Previous frame"
-msgstr "Bingkai sebelumnya"
-
 msgid "Previous Image"
 msgstr "Gambar Sebelumnya"
+
+msgid "Previous frame"
+msgstr "Bingkai sebelumnya"
 
 msgid "Previous page"
 msgstr "Halaman sebelumnya"
@@ -1108,11 +1142,11 @@ msgstr "Panah kanan - Hari berikutnya"
 msgid "Rise"
 msgstr "Bangkit"
 
-msgid "Rise azimuth: {:.0f}°"
-msgstr "Kenaikan azimuth: {:.0f}°"
-
 msgid "Rise azimuth: N/A"
 msgstr "Kenaikan azimuth: T/A"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Kenaikan azimuth: {:.0f}°"
 
 msgid "Russia"
 msgstr "Rusia"
@@ -1122,6 +1156,9 @@ msgstr "S"
 
 msgid "Saarland"
 msgstr "Saarland"
+
+msgid "Sat"
+msgstr "Sab"
 
 msgid "Satellite Photos"
 msgstr "Foto Satelit"
@@ -1156,11 +1193,14 @@ msgstr "Pencarian pertama kali mencoba online, jika gagal menggunakan daftar lok
 msgid "Search your City"
 msgstr "Cari Kota Anda"
 
+msgid "Searching for '%s'..."
+msgstr "Mencari '%s'..."
+
 msgid "Select"
 msgstr "Memilih"
 
-msgid "Select {} unit"
-msgstr "Pilih satuan {}"
+msgid "Select Region"
+msgstr "Pilih Wilayah"
 
 msgid "Select a city"
 msgstr "Pilih kota"
@@ -1168,23 +1208,23 @@ msgstr "Pilih kota"
 msgid "Select a map with OK"
 msgstr "Pilih peta dengan OK"
 
-msgid "Select Region"
-msgstr "Pilih Wilayah"
-
 msgid "Select unit system"
 msgstr "Pilih sistem satuan"
 
 msgid "Select wind unit"
 msgstr "Pilih unit angin"
 
+msgid "Select {} unit"
+msgstr "Pilih satuan {}"
+
 msgid "Selected hour details"
 msgstr "Detail jam yang dipilih"
 
-msgid "Set azimuth: {:.0f}°"
-msgstr "Atur azimuth: {:.0f}°"
-
 msgid "Set azimuth: N/A"
 msgstr "Tetapkan azimuth: T/A"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Atur azimuth: {:.0f}°"
 
 msgid "Sets"
 msgstr "Set"
@@ -1194,6 +1234,9 @@ msgstr "Tampilkan informasi"
 
 msgid "Showers"
 msgstr "Hujan"
+
+msgid "Sky"
+msgstr "Langit"
 
 msgid "Slovakia"
 msgstr "Slowakia"
@@ -1231,6 +1274,9 @@ msgstr "Stasiun: {}"
 msgid "Strong (40-60 km/h)"
 msgstr "Kuat (40-60 km/jam)"
 
+msgid "Sun"
+msgstr "Min"
+
 msgid "Sunrise"
 msgstr "Matahari terbit"
 
@@ -1252,17 +1298,19 @@ msgstr "Bahasa Sasaran"
 msgid "Temp"
 msgstr "Suhu"
 
+msgid "Temp."
+msgstr "Suhu"
+
 msgid "Temperature"
 msgstr "Suhu"
 
-msgid "Temperature: {}"
-msgstr "Suhu: {}"
+#, fuzzy
+msgid "Temperature Overlay"
+msgstr "Suhu"
 
-msgid "Temperature: {}{}"
-msgstr "Suhu: {}{}"
-
-msgid "Temperature: {}°C"
-msgstr "Suhu: {}°C"
+#, fuzzy
+msgid "Temperature overlay %s."
+msgstr "Suhu: %d%s"
 
 msgid "Temperature: %d%s"
 msgstr "Suhu: %d%s"
@@ -1273,14 +1321,29 @@ msgstr "Suhu: %s°C"
 msgid "Temperature: N/A"
 msgstr "Suhu: Tidak Ada"
 
+msgid "Temperature: {}"
+msgstr "Suhu: {}"
+
+msgid "Temperature: {}{}"
+msgstr "Suhu: {}{}"
+
+msgid "Temperature: {}°C"
+msgstr "Suhu: {}°C"
+
 msgid "Thanks {thanks} and other friends for suggestions"
 msgstr "Terima kasih {thanks} dan teman lainnya atas sarannya"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "Hamparan tidak aktif: mulai ulang GUI setelah mengaktifkannya."
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr "Versi jarak jauh ({remote}) lebih lama dari versi saat ini ({current})."
 
 msgid "Thin upper cloud"
 msgstr "Awan atas yang tipis"
+
+msgid "Thu"
+msgstr "Kam"
 
 msgid "Thuringia"
 msgstr "Thuringia"
@@ -1312,20 +1375,32 @@ msgstr "Besok"
 msgid "Transit (culmination): {}"
 msgstr "Transit (puncak): {}"
 
-msgid "Transit altitude: {:.0f}°"
-msgstr "Ketinggian transit: {:.0f}°"
-
 msgid "Transit altitude: N/A"
 msgstr "Ketinggian transit: T/A"
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "Ketinggian transit: {:.0f}°"
 
 msgid "Translation Settings"
 msgstr "Pengaturan Terjemahan"
 
+msgid "Transparency Settings"
+msgstr "Pengaturan Transparansi"
+
 msgid "Transparency level"
 msgstr "Tingkat transparansi"
 
-msgid "Transparency Settings"
-msgstr "Pengaturan Transparansi"
+msgid "Tue"
+msgstr "Sel"
+
+msgid "UV"
+msgstr "UV"
+
+msgid "UV Index"
+msgstr "Indeks UV"
+
+msgid "UV N/A"
+msgstr "UV Tidak T/A"
 
 msgid "Unhealthy"
 msgstr "Tidak sehat"
@@ -1360,14 +1435,20 @@ msgstr "Pembaruan selesai. Silakan mulai ulang Enigma2."
 msgid "Updated {}"
 msgstr "Diperbarui {}"
 
-msgid "Updated: {}"
-msgstr "Diperbarui: {}"
-
 msgid "Updated: N/A"
 msgstr "Diperbarui: Tidak Ada"
 
+msgid "Updated: {}"
+msgstr "Diperbarui: {}"
+
 msgid "Updating..."
 msgstr "Memperbarui..."
+
+msgid "Use Google Translate"
+msgstr "Gunakan Google Terjemahan"
+
+msgid "Use arrow keys to scroll"
+msgstr "Gunakan tombol panah untuk menggulir"
 
 msgid "Use ← → to change time | OK to exit"
 msgstr "Gunakan ← → untuk mengubah waktu | Oke untuk keluar"
@@ -1378,26 +1459,8 @@ msgstr "Gunakan ←/→/↑/↓ untuk memindahkan | Oke untuk keluar"
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "Gunakan ▲/▼ untuk mengubah, OK untuk memilih"
 
-msgid "Use arrow keys to scroll"
-msgstr "Gunakan tombol panah untuk menggulir"
-
-msgid "Use Google Translate"
-msgstr "Gunakan Google Terjemahan"
-
 msgid "Using current time"
 msgstr "Menggunakan waktu saat ini"
-
-msgid "UV"
-msgstr "UV"
-
-msgid "UV Index"
-msgstr "Indeks UV"
-
-msgid "UV N/A"
-msgstr "UV Tidak T/A"
-
-msgid "v."
-msgstr "ay."
 
 msgid "Very heavy rain"
 msgstr "Hujan yang sangat lebat"
@@ -1414,11 +1477,11 @@ msgstr "Sangat rendah"
 msgid "Very unhealthy"
 msgstr "Sangat tidak sehat"
 
-msgid "Visibility: {} m"
-msgstr "Visibilitas: {} m"
-
 msgid "Visibility: %s m"
 msgstr "Visibilitas: %s m"
+
+msgid "Visibility: {} m"
+msgstr "Visibilitas: {} m"
 
 msgid "W"
 msgstr "W"
@@ -1447,11 +1510,11 @@ msgstr "Peta Cuaca"
 msgid "Weather Maps"
 msgstr "Peta Cuaca"
 
-msgid "Weather Maps (Wetterkontor)"
-msgstr "Peta Cuaca (Wetterkontor)"
-
 msgid "Weather Maps & Satellite"
 msgstr "Peta Cuaca & Satelit"
+
+msgid "Weather Maps (Wetterkontor)"
+msgstr "Peta Cuaca (Wetterkontor)"
 
 msgid "Weather Maps Slideshow"
 msgstr "Tayangan Slide Peta Cuaca"
@@ -1465,20 +1528,23 @@ msgstr "Cuaca hari ini"
 msgid "Weather tomorrow"
 msgstr "Cuaca besok"
 
+msgid "Wed"
+msgstr "Rab"
+
 msgid "Weekly Forecast"
 msgstr "Prakiraan Mingguan"
 
 msgid "Wind"
 msgstr "Angin"
 
-msgid "Wind direction"
-msgstr "Arah angin"
-
 msgid "Wind Direction today"
 msgstr "Arah Angin hari ini"
 
 msgid "Wind Direction tomorrow"
 msgstr "Arah Angin besok"
+
+msgid "Wind direction"
+msgstr "Arah angin"
 
 msgid "Wind speed"
 msgstr "Kecepatan angin"
@@ -1489,15 +1555,6 @@ msgstr "Kecepatan angin {}"
 msgid "Wind speed: {:.1f} {}"
 msgstr "Kecepatan angin: {:.1f} {}"
 
-msgid "Wind: {}"
-msgstr "Angin: {}"
-
-msgid "Wind: {} {} {}"
-msgstr "Angin: {} {} {}"
-
-msgid "Wind: {} km/h {}"
-msgstr "Angin: {} km/jam {}"
-
 msgid "Wind: %d %s %s"
 msgstr "Angin: %d %s %s"
 
@@ -1506,6 +1563,15 @@ msgstr "Angin: %s km/jam %s"
 
 msgid "Wind: N/A"
 msgstr "Angin: Tidak Ada"
+
+msgid "Wind: {}"
+msgstr "Angin: {}"
+
+msgid "Wind: {} km/h {}"
+msgstr "Angin: {} km/jam {}"
+
+msgid "Wind: {} {} {}"
+msgstr "Angin: {} {} {}"
 
 msgid "Window transparency"
 msgstr "Transparansi jendela"
@@ -1526,50 +1592,78 @@ msgstr "Perbesar"
 msgid "Zoom Out"
 msgstr "Perkecil"
 
+msgid "Zoom+"
+msgstr "Perbesar+"
+
 msgid "Zoom-"
 msgstr "Perbesar-"
 
 msgid "Zoom:"
 msgstr "Perbesar:"
 
-msgid "Zoom+"
-msgstr "Perbesar+"
+msgid "disable"
+msgstr "cacat"
 
-msgid "Mon"
-msgstr "Sen"
+msgid "disabled"
+msgstr "dengan disabilitas"
 
-msgid "Tue"
-msgstr "Sel"
+msgid "enable"
+msgstr "memungkinkan"
 
-msgid "Wed"
-msgstr "Rab"
+msgid "enabled"
+msgstr "diaktifkan"
 
-msgid "Thu"
-msgstr "Kam"
+msgid "v."
+msgstr "ay."
 
-msgid "Fri"
-msgstr "Jum"
+msgid "{hours} h {mins} min"
+msgstr "{hours} jam {mins} menit"
 
-msgid "Sat"
-msgstr "Sab"
+#, fuzzy
+msgid "• BLUE to save as Home"
+msgstr "• BIRU untuk menyimpan sebagai Home\n"
 
-msgid "Sun"
-msgstr "Min"
+#, fuzzy
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH- untuk melompati 500 kota\n"
 
-msgid "Hour"
-msgstr "Jam"
+#, fuzzy
+msgid "• GREEN to save as Favorite 1"
+msgstr "• HIJAU untuk disimpan sebagai Favorit 1\n"
 
-msgid "Sky"
-msgstr "Langit"
+#, fuzzy
+msgid "• OK to select city"
+msgstr "• OK untuk memilih kota\n"
 
-msgid "Temp."
-msgstr "Suhu"
+#, fuzzy
+msgid "• RED to open search keyboard"
+msgstr "• MERAH untuk membuka keyboard pencarian\n"
 
-msgid "Feels"
-msgstr "Terasa"
+#, fuzzy
+msgid "• Use arrow keys to navigate"
+msgstr "• Gunakan tombol panah untuk menavigasi\n"
 
-msgid "Precip."
-msgstr "Hujan"
+#, fuzzy
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+"• VOL+/VOL- untuk melompati 100 kota\n"
+"\n"
 
-msgid "Hum."
-msgstr "Lembap"
+#, fuzzy
+msgid "• YELLOW to save as Favorite 2"
+msgstr "• KUNING untuk menyimpan sebagai Favorit 2\n"
+
+msgid "← Frame"
+msgstr "← Bingkai"
+
+#~ msgid "City list file not found!"
+#~ msgstr "File daftar kota tidak ditemukan!"
+
+#~ msgid "Configure Foreca API credentials"
+#~ msgstr "Konfigurasikan kredensial Foreca API"
+
+#~ msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+#~ msgstr "Kredensial Foreca API belum dikonfigurasi. Silakan masukkan di layar pengaturan."
+
+#~ msgid "Foreca One Setup"
+#~ msgstr "Pengaturan Foreca Satu"

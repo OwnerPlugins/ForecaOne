@@ -13,57 +13,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr "{hours} घंटा {mins} मिनट"
-
-msgid "• BLUE to save as Home\n"
-msgstr ""
-"• Home\n"
-" के रूप में सहेजने के लिए नीला\n"
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr "• CH+/CH- 500 शहरों की छलांग लगाने के लिए\n"
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr ""
-"• पसंदीदा 1\n"
-" के रूप में सहेजने के लिए हरा\n"
-
-msgid "• OK to select city\n"
-msgstr ""
-"• शहर\n"
-" का चयन करना ठीक है\n"
-
-msgid "• RED to open search keyboard\n"
-msgstr ""
-"• खोज कीबोर्ड\n"
-" खोलने के लिए लाल\n"
-
-msgid "• Use arrow keys to navigate\n"
-msgstr ""
-"•\n"
-" नेविगेट करने के लिए तीर कुंजियों का उपयोग करें\n"
-
-msgid ""
-"• VOL+/VOL- to jump 100 cities\n"
-"\n"
-msgstr ""
-"• VOL+/VOL- 100 शहरों की छलांग लगाने के लिए\n"
-"\n"
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr ""
-"• पसंदीदा 2\n"
-" के रूप में सहेजने के लिए पीला\n"
-
-msgid "← Frame"
-msgstr "← फ़्रेम"
-
 msgid "0 - Today"
 msgstr "0 - आज"
 
 msgid "1 - Today + 1 day"
 msgstr "1 - आज + 1 दिन"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: त्वरित स्थिति तीर: हटो"
 
 msgid "2 - Today + 2 days"
 msgstr "2 - आज + 2 दिन"
@@ -92,26 +49,9 @@ msgstr "8 - आज + 8 दिन"
 msgid "9 - Today + 9 days"
 msgstr "9 - आज + 9 दिन"
 
-msgid "Advanced"
-msgstr "विकसित"
-
-msgid "Advanced Unit Settings"
-msgstr "उन्नत इकाई सेटिंग्स"
-
-msgid "Afternoon"
-msgstr "दोपहर"
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr "अमावस्या से आयु: {:.1f} दिन"
-
-msgid "Age: N/A"
-msgstr "आयु: एन/ए"
-
-msgid "Angular diameter: {:.0f}″"
-msgstr "कोणीय व्यास: {:.0f}″"
-
-msgid "Angular diameter: N/A"
-msgstr "कोणीय व्यास: एन/ए"
+#, fuzzy
+msgid "API Settings"
+msgstr "एपीआई सेटिंग्स सहेजें"
 
 msgid ""
 "API configuration file not found!\n"
@@ -140,14 +80,35 @@ msgstr "एपीआई पासवर्ड"
 msgid "API user"
 msgstr "एपीआई उपयोगकर्ता"
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr "स्पष्ट परिमाण: {:.2f}"
-
 msgid "AQI {}"
 msgstr "एक्यूआई {}"
 
 msgid "AQI: N/A"
 msgstr "एक्यूआई: एन/ए"
+
+msgid "Advanced"
+msgstr "विकसित"
+
+msgid "Advanced Unit Settings"
+msgstr "उन्नत इकाई सेटिंग्स"
+
+msgid "Afternoon"
+msgstr "दोपहर"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "अमावस्या से आयु: {:.1f} दिन"
+
+msgid "Age: N/A"
+msgstr "आयु: एन/ए"
+
+msgid "Angular diameter: N/A"
+msgstr "कोणीय व्यास: एन/ए"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "कोणीय व्यास: {:.0f}″"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "स्पष्ट परिमाण: {:.2f}"
 
 msgid "Assign to Favorite 1"
 msgstr "पसंदीदा 1 को असाइन करें"
@@ -221,18 +182,17 @@ msgstr "अद्यतन के लिए जाँच"
 msgid "Choose detail view"
 msgstr "विवरण दृश्य चुनें"
 
-msgid "City list file not found!"
-msgstr "शहर सूची फ़ाइल नहीं मिली!"
-
 msgid "City Selection"
 msgstr "शहर चयन"
 
-msgid ""
-"City Selection Help:\n"
-"\n"
+#, fuzzy
+msgid "City Selection Help:"
 msgstr ""
 "शहर चयन सहायता:\n"
 "\n"
+
+msgid "City list file not found! Press RED to search for your city online."
+msgstr "शहर सूची फ़ाइल नहीं मिली! अपने शहर को ऑनलाइन खोजने के लिए लाल दबाएँ।"
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "फ़ोरेका वन टेंप फ़ाइलें साफ़ करें?"
@@ -279,13 +239,16 @@ msgstr "बादल छाए रहेंगे, गरज के साथ �
 msgid "Cold (< 0°C)"
 msgstr "ठंडा (<0°C)"
 
+msgid "Color Legend"
+msgstr "रंग किंवदंती"
+
+msgid "Color Selector"
+msgstr "रंग चयनकर्ता"
+
 msgid "Color data"
 msgstr "रंग डेटा"
 
 msgid "Color legend"
-msgstr "रंग किंवदंती"
-
-msgid "Color Legend"
 msgstr "रंग किंवदंती"
 
 msgid "Color name"
@@ -294,20 +257,20 @@ msgstr "रंग का नाम"
 msgid "Color select"
 msgstr "रंग चयन करें"
 
-msgid "Color Selector"
-msgstr "रंग चयनकर्ता"
-
 msgid "Condition: {}"
 msgstr "स्थिति: {}"
-
-msgid "Configure Foreca API credentials"
-msgstr "फ़ोरेका एपीआई क्रेडेंशियल कॉन्फ़िगर करें"
 
 msgid "Continents Weather Maps"
 msgstr "महाद्वीपों के मौसम मानचित्र"
 
 msgid "Cool (0-10°C)"
 msgstr "ठंडा (0-10°C)"
+
+msgid "Could not create temporary update file: %s"
+msgstr "अस्थायी अद्यतन फ़ाइल नहीं बनाई जा सकी: %s"
+
+msgid "Could not download the installer: %s"
+msgstr "इंस्टॉलर डाउनलोड नहीं हो सका: %s"
 
 msgid "Could not fetch update information."
 msgstr "अद्यतन जानकारी प्राप्त नहीं की जा सकी."
@@ -320,6 +283,9 @@ msgstr "पूर्वानुमान डेटा लोड नहीं �
 
 msgid "Could not parse version information."
 msgstr "संस्करण जानकारी को पार्स नहीं किया जा सका."
+
+msgid "Could not validate installer: %s"
+msgstr "इंस्टॉलर को मान्य नहीं किया जा सका: %s"
 
 msgid "Current weather and forecast"
 msgstr "वर्तमान मौसम और पूर्वानुमान"
@@ -375,14 +341,14 @@ msgstr "दूरी"
 msgid "Distance {} km"
 msgstr "दूरी {} किमी"
 
+msgid "Distance: %s"
+msgstr "दूरी: %s"
+
 msgid "Distance: {}"
 msgstr "दूरी: {}"
 
 msgid "Distance: {} km"
 msgstr "दूरी: {} किमी"
-
-msgid "Distance: %s"
-msgstr "दूरी: %s"
 
 msgid "Do you want to install it now?"
 msgstr "क्या आप इसे अभी इंस्टॉल करना चाहते हैं?"
@@ -466,11 +432,14 @@ msgstr "पसंदीदा 1"
 msgid "Favorite 2"
 msgstr "पसंदीदा 2"
 
+msgid "Favorites Details"
+msgstr "पसंदीदा विवरण"
+
 msgid "Favorites details"
 msgstr "पसंदीदा विवरण"
 
-msgid "Favorites Details"
-msgstr "पसंदीदा विवरण"
+msgid "Feels"
+msgstr "महसूस"
 
 msgid "Feels like"
 msgstr "की तरह लगना"
@@ -481,15 +450,6 @@ msgstr "की तरह लगना {}"
 msgid "Feels like {}{}"
 msgstr "की तरह लगना {}{}"
 
-msgid "Feels like: {}"
-msgstr "की तरह लगना: {}"
-
-msgid "Feels like: {}{}"
-msgstr "की तरह लगना: {}{}"
-
-msgid "Feels like: {}°C"
-msgstr "ऐसा महसूस होता है: {}°C"
-
 msgid "Feels like: %d%s"
 msgstr "ऐसा लगता है: %d%s"
 
@@ -498,6 +458,15 @@ msgstr "ऐसा महसूस होता है: %s°C"
 
 msgid "Feels like: N/A"
 msgstr "ऐसा महसूस होता है: एन/ए"
+
+msgid "Feels like: {}"
+msgstr "की तरह लगना: {}"
+
+msgid "Feels like: {}{}"
+msgstr "की तरह लगना: {}{}"
+
+msgid "Feels like: {}°C"
+msgstr "ऐसा महसूस होता है: {}°C"
 
 msgid "Finland"
 msgstr "फिनलैंड"
@@ -508,20 +477,17 @@ msgstr "पहली तिमाही"
 msgid "Fog"
 msgstr "कोहरा"
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
-msgstr "फोर्का एपीआई क्रेडेंशियल अभी तक कॉन्फ़िगर नहीं किए गए हैं। कृपया उन्हें सेटअप स्क्रीन में दर्ज करें।"
+msgid "Foreca API Setup"
+msgstr "फोर्का एपीआई सेटअप"
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
+msgstr "फ़ोरेका एपीआई क्रेडेंशियल कॉन्फ़िगर नहीं किए गए हैं। प्लगइन फ्री मोड में चलेगा. आप बाद में मेनू -> एपीआई सेटिंग्स से क्रेडेंशियल जोड़ सकते हैं।"
 
 msgid "Foreca API settings saved successfully."
 msgstr "फ़ोरेका एपीआई सेटिंग्स सफलतापूर्वक सहेजी गईं।"
 
-msgid "Foreca API Setup"
-msgstr "फोर्का एपीआई सेटअप"
-
 msgid "Foreca One"
 msgstr "फ़ोरेका वन"
-
-msgid "Foreca One | Map {}"
-msgstr "फ़ोरेका वन | मानचित्र {}"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "फ़ोरेका वन लाइव मैप्स (एपीआई)"
@@ -532,17 +498,26 @@ msgstr "फ़ोरेका वन मेनू"
 msgid "Foreca One No stations found"
 msgstr "फ़ोरेका वन कोई स्टेशन नहीं मिला"
 
-msgid "Foreca One Setup"
-msgstr "फोर्का वन सेटअप"
-
 msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "फ़ोरेका वन स्टेशन: {} आस-पास के स्टेशन ({})"
+
+msgid "Foreca One Weather Forecast"
+msgstr "फ़ोरेका वन मौसम पूर्वानुमान"
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr "फ़ोरेका वन मौसम और पूर्वानुमान देखें। %एस"
 
-msgid "Foreca One Weather Forecast"
-msgstr "फ़ोरेका वन मौसम पूर्वानुमान"
+msgid "Foreca One | Map {}"
+msgstr "फ़ोरेका वन | मानचित्र {}"
+
+msgid "Forecast for {}"
+msgstr "{} के लिए पूर्वानुमान"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "'%s' के लिए स्थानीय स्तर पर %d शहर मिले"
+
+msgid "Found %d cities online for '%s'"
+msgstr "'%s' के लिए %d शहर ऑनलाइन मिले"
 
 msgid "Frame →"
 msgstr "फ़्रेम →"
@@ -552,6 +527,9 @@ msgstr "चौखटा: {}"
 
 msgid "France"
 msgstr "फ्रांस"
+
+msgid "Fri"
+msgstr "शुक्र"
 
 msgid "Full Moon"
 msgstr "पूर्णचंद्र"
@@ -586,6 +564,9 @@ msgstr "झोंका {}"
 msgid "Gust: {:.1f} {}"
 msgstr "झोंका: {:.1f} {}"
 
+msgid "HTML"
+msgstr "एचटीएमएल"
+
 msgid "Hamburg"
 msgstr "हैम्बर्ग"
 
@@ -613,20 +594,23 @@ msgstr "घर"
 msgid "Hot (30-40°C)"
 msgstr "गर्म (30-40°C)"
 
+msgid "Hour"
+msgstr "समय"
+
 msgid "Hour Details"
 msgstr "घंटे का विवरण"
 
-msgid "HTML"
-msgstr "एचटीएमएल"
+msgid "Hum."
+msgstr "नमी"
 
 msgid "Humidity"
 msgstr "नमी"
 
-msgid "Humidity: {}%"
-msgstr "नमी: {}%"
-
 msgid "Humidity: %s%%"
 msgstr "आर्द्रता: %s%%"
+
+msgid "Humidity: {}%"
+msgstr "नमी: {}%"
 
 msgid "Hungary"
 msgstr "हंगरी"
@@ -660,6 +644,14 @@ msgstr "जानकारी"
 
 msgid "Info - About"
 msgstr "जानकारी - के बारे में"
+
+msgid ""
+"Installer has a syntax error:\n"
+"%s"
+msgstr "इंस्टॉलर में एक सिंटैक्स त्रुटि है:\n%s"
+
+msgid "Invalid installer file: %s"
+msgstr "अमान्य इंस्टॉलर फ़ाइल: %s"
 
 msgid "Ireland"
 msgstr "आयरलैंड"
@@ -709,6 +701,10 @@ msgstr "हल्के से मध्यम"
 msgid "Loading available maps..."
 msgstr "उपलब्ध मानचित्र लोड हो रहे हैं..."
 
+#, fuzzy
+msgid "Loading legend..."
+msgstr "टाइल्स लोड हो रहा है..."
+
 msgid "Loading lunar phases..."
 msgstr "चंद्र चरण लोड हो रहा है..."
 
@@ -742,9 +738,6 @@ msgstr "लक्समबर्ग"
 msgid "Magnitude: N/A"
 msgstr "परिमाण: एन/ए"
 
-msgid "Map {} selected"
-msgstr "मानचित्र {} चयनित"
-
 msgid "Map & Tiles Loaded"
 msgstr "मानचित्र एवं टाइलें लोड की गईं"
 
@@ -753,6 +746,9 @@ msgstr "मानचित्र लोड किया गया"
 
 msgid "Map server"
 msgstr "मानचित्र सर्वर"
+
+msgid "Map {} selected"
+msgstr "मानचित्र {} चयनित"
 
 msgid "Mecklenburg-Vorpommern"
 msgstr "मैक्लेनबर्ग-वोर्पोमर्न"
@@ -784,6 +780,10 @@ msgstr "मध्य पूर्व"
 msgid "Mild (10-20°C)"
 msgstr "हल्का (10-20°C)"
 
+#, fuzzy
+msgid "Min {} / Max {}"
+msgstr "हवा: {} किमी/घंटा {}"
+
 msgid "Moderate"
 msgstr "मध्यम"
 
@@ -793,13 +793,16 @@ msgstr "मध्यम (20-40 किमी/घंटा)"
 msgid "Moderate rain"
 msgstr "औसत दर्जे की वर्षा"
 
+msgid "Mon"
+msgstr "सोम"
+
 msgid "Month"
 msgstr "महीना"
 
-msgid "Moon details"
+msgid "Moon Details"
 msgstr "चंद्रमा का विवरण"
 
-msgid "Moon Details"
+msgid "Moon details"
 msgstr "चंद्रमा का विवरण"
 
 msgid "Moonrise: {}"
@@ -814,16 +817,19 @@ msgstr "सुबह"
 msgid "Mostly clear"
 msgstr "अधिकतर स्पष्ट"
 
-msgid "Move down"
-msgstr "नीचे की ओर"
-
 msgid "Move Down"
 msgstr "नीचे की ओर"
 
-msgid "Move up"
+msgid "Move Up"
 msgstr "बढ़ाना"
 
-msgid "Move Up"
+msgid "Move down"
+msgstr "नीचे की ओर"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "ओवरले को स्थानांतरित करें (1-9 / तीर)"
+
+msgid "Move up"
 msgstr "बढ़ाना"
 
 msgid "N"
@@ -844,17 +850,26 @@ msgstr "नया संस्करण {version} उपलब्ध है."
 msgid "Next"
 msgstr "अगला"
 
-msgid "Next frame"
-msgstr "अगला फ़्रेम"
-
 msgid "Next Image"
 msgstr "अगली छवि"
+
+msgid "Next frame"
+msgstr "अगला फ़्रेम"
 
 msgid "Next page"
 msgstr "अगला पृष्ठ"
 
 msgid "Next time"
 msgstr "अगली बार"
+
+msgid "No Internet connection detected."
+msgstr "कोई इंटरनेट कनेक्शन नहीं मिला."
+
+msgid "No OSM tiles"
+msgstr "कोई OSM टाइल्स नहीं"
+
+msgid "No cities found locally for '%s'"
+msgstr "'%s' के लिए स्थानीय स्तर पर कोई शहर नहीं मिला"
 
 msgid "No city selected"
 msgstr "कोई शहर चयनित नहीं"
@@ -865,14 +880,8 @@ msgstr "कोई डेटा नहीं"
 msgid "No date available"
 msgstr "कोई तारीख उपलब्ध नहीं है"
 
-msgid "No Internet connection detected."
-msgstr "कोई इंटरनेट कनेक्शन नहीं मिला."
-
 msgid "No location selected"
 msgstr "कोई स्थान चयनित नहीं"
-
-msgid "No OSM tiles"
-msgstr "कोई OSM टाइल्स नहीं"
 
 msgid "No specific legend available."
 msgstr "कोई विशिष्ट किंवदंती उपलब्ध नहीं है."
@@ -901,9 +910,6 @@ msgstr "उत्तरी राइन वेस्ट्फ़ेलिया"
 msgid "Norway"
 msgstr "नॉर्वे"
 
-msgid "Ok - Details"
-msgstr "ठीक है - विवरण"
-
 msgid "OK - Ext Info"
 msgstr "ठीक है - अतिरिक्त जानकारी"
 
@@ -912,6 +918,12 @@ msgstr "ठीक है - पूर्वानुमान"
 
 msgid "OK - Open Map"
 msgstr "ठीक है - मानचित्र खोलें"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "ठीक है: सहेजें निकास: रद्द करें"
+
+msgid "Ok - Details"
+msgstr "ठीक है - विवरण"
 
 msgid "Open Keyboard"
 msgstr "कीबोर्ड खोलें"
@@ -955,19 +967,26 @@ msgstr "बादल छाये हुए और गीली बर्फ़ 
 msgid "Overcast, thunderstorms with rain"
 msgstr "बादल छाए रहेंगे, गरज के साथ बारिश होगी"
 
+msgid "Overlay position"
+msgstr "ओवरले स्थिति"
+
+#, fuzzy
+msgid "Overlay: %s"
+msgstr "घटाटोप"
+
 msgid "Overnight"
 msgstr "रातों रात"
-
-msgid "Page down"
-msgstr "पेज नीचे"
 
 msgid "Page Down"
 msgstr "पेज नीचे"
 
-msgid "Page up"
+msgid "Page Up"
 msgstr "पेज अप"
 
-msgid "Page Up"
+msgid "Page down"
+msgstr "पेज नीचे"
+
+msgid "Page up"
 msgstr "पेज अप"
 
 msgid "Pan down"
@@ -1030,6 +1049,9 @@ msgstr "पोलैंड"
 msgid "Portugal"
 msgstr "पुर्तगाल"
 
+msgid "Precip."
+msgstr "वर्षा"
+
 msgid "Precipitation"
 msgstr "वर्षण"
 
@@ -1048,12 +1070,6 @@ msgstr "पुनः खोजने के लिए लाल दबाएँ"
 msgid "Pressure"
 msgstr "दबाव"
 
-msgid "Pressure: {}"
-msgstr "दबाव: {}"
-
-msgid "Pressure: {} hPa"
-msgstr "दबाव: {} एचपीए"
-
 msgid "Pressure: %s"
 msgstr "दबाव: %s"
 
@@ -1063,17 +1079,23 @@ msgstr "दबाव: %s hPa"
 msgid "Pressure: N/A"
 msgstr "दबाव: एन/ए"
 
+msgid "Pressure: {}"
+msgstr "दबाव: {}"
+
+msgid "Pressure: {} hPa"
+msgstr "दबाव: {} एचपीए"
+
 msgid "Prev"
 msgstr "पिछला"
 
 msgid "Previous"
 msgstr "पहले का"
 
-msgid "Previous frame"
-msgstr "पिछला फ़्रेम"
-
 msgid "Previous Image"
 msgstr "पिछली छवि"
+
+msgid "Previous frame"
+msgstr "पिछला फ़्रेम"
 
 msgid "Previous page"
 msgstr "पिछला पृष्ठ"
@@ -1120,11 +1142,11 @@ msgstr "दायां तीर - अगले दिन"
 msgid "Rise"
 msgstr "उठना"
 
-msgid "Rise azimuth: {:.0f}°"
-msgstr "उदय अज़ीमुथ: {:.0f}°"
-
 msgid "Rise azimuth: N/A"
 msgstr "उदय अज़ीमुथ: एन/ए"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "उदय अज़ीमुथ: {:.0f}°"
 
 msgid "Russia"
 msgstr "रूस"
@@ -1134,6 +1156,9 @@ msgstr "एस"
 
 msgid "Saarland"
 msgstr "सारलैंड"
+
+msgid "Sat"
+msgstr "शनि"
 
 msgid "Satellite Photos"
 msgstr "सैटेलाइट तस्वीरें"
@@ -1168,11 +1193,14 @@ msgstr "खोज पहले ऑनलाइन प्रयास करत�
 msgid "Search your City"
 msgstr "अपना शहर खोजें"
 
+msgid "Searching for '%s'..."
+msgstr "'%s' की खोज की जा रही है..."
+
 msgid "Select"
 msgstr "चुनना"
 
-msgid "Select {} unit"
-msgstr "{} इकाई का चयन करें"
+msgid "Select Region"
+msgstr "क्षेत्र का चयन करें"
 
 msgid "Select a city"
 msgstr "एक शहर चुनें"
@@ -1180,23 +1208,23 @@ msgstr "एक शहर चुनें"
 msgid "Select a map with OK"
 msgstr "OK वाला मानचित्र चुनें"
 
-msgid "Select Region"
-msgstr "क्षेत्र का चयन करें"
-
 msgid "Select unit system"
 msgstr "इकाई प्रणाली का चयन करें"
 
 msgid "Select wind unit"
 msgstr "पवन इकाई का चयन करें"
 
+msgid "Select {} unit"
+msgstr "{} इकाई का चयन करें"
+
 msgid "Selected hour details"
 msgstr "चयनित घंटे का विवरण"
 
-msgid "Set azimuth: {:.0f}°"
-msgstr "अज़ीमुथ सेट करें: {:.0f}°"
-
 msgid "Set azimuth: N/A"
 msgstr "अज़ीमुथ सेट करें: एन/ए"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "अज़ीमुथ सेट करें: {:.0f}°"
 
 msgid "Sets"
 msgstr "सेट"
@@ -1206,6 +1234,9 @@ msgstr "जानकारी दिखाएँ"
 
 msgid "Showers"
 msgstr "वर्षा"
+
+msgid "Sky"
+msgstr "आकाश"
 
 msgid "Slovakia"
 msgstr "स्लोवाकिया"
@@ -1243,6 +1274,9 @@ msgstr "स्टेशन: {}"
 msgid "Strong (40-60 km/h)"
 msgstr "मजबूत (40-60 किमी/घंटा)"
 
+msgid "Sun"
+msgstr "रवि"
+
 msgid "Sunrise"
 msgstr "सूर्योदय"
 
@@ -1264,17 +1298,19 @@ msgstr "लक्ष्य भाषा"
 msgid "Temp"
 msgstr "अस्थायी"
 
+msgid "Temp."
+msgstr "तापमान"
+
 msgid "Temperature"
 msgstr "तापमान"
 
-msgid "Temperature: {}"
-msgstr "तापमान: {}"
+#, fuzzy
+msgid "Temperature Overlay"
+msgstr "तापमान"
 
-msgid "Temperature: {}{}"
-msgstr "तापमान: {}{}"
-
-msgid "Temperature: {}°C"
-msgstr "तापमान: {}°C"
+#, fuzzy
+msgid "Temperature overlay %s."
+msgstr "तापमान: %d%s"
 
 msgid "Temperature: %d%s"
 msgstr "तापमान: %d%s"
@@ -1285,14 +1321,29 @@ msgstr "तापमान: %s°C"
 msgid "Temperature: N/A"
 msgstr "तापमान: एन/ए"
 
+msgid "Temperature: {}"
+msgstr "तापमान: {}"
+
+msgid "Temperature: {}{}"
+msgstr "तापमान: {}{}"
+
+msgid "Temperature: {}°C"
+msgstr "तापमान: {}°C"
+
 msgid "Thanks {thanks} and other friends for suggestions"
 msgstr "सुझावों के लिए {thanks} और अन्य मित्रों को धन्यवाद"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "ओवरले सक्रिय नहीं है: इसे सक्षम करने के बाद GUI को पुनरारंभ करें।"
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr "दूरस्थ संस्करण ({remote}) वर्तमान संस्करण ({current}) से पुराना है।"
 
 msgid "Thin upper cloud"
 msgstr "पतला ऊपरी बादल"
+
+msgid "Thu"
+msgstr "गुरु"
 
 msgid "Thuringia"
 msgstr "थुरिंगिया"
@@ -1324,20 +1375,32 @@ msgstr "कल"
 msgid "Transit (culmination): {}"
 msgstr "पारगमन (परिणति): {}"
 
-msgid "Transit altitude: {:.0f}°"
-msgstr "पारगमन ऊंचाई: {:.0f}°"
-
 msgid "Transit altitude: N/A"
 msgstr "पारगमन ऊंचाई: एन/ए"
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "पारगमन ऊंचाई: {:.0f}°"
 
 msgid "Translation Settings"
 msgstr "अनुवाद सेटिंग्स"
 
+msgid "Transparency Settings"
+msgstr "पारदर्शिता सेटिंग्स"
+
 msgid "Transparency level"
 msgstr "पारदर्शिता का स्तर"
 
-msgid "Transparency Settings"
-msgstr "पारदर्शिता सेटिंग्स"
+msgid "Tue"
+msgstr "मंगल"
+
+msgid "UV"
+msgstr "यूवी"
+
+msgid "UV Index"
+msgstr "यूवी सूचकांक"
+
+msgid "UV N/A"
+msgstr "यूवी एन/ए"
 
 msgid "Unhealthy"
 msgstr "बीमार"
@@ -1372,14 +1435,20 @@ msgstr "अपडेट पूर्ण हो गया। कृपया Enig
 msgid "Updated {}"
 msgstr "अद्यतन किया गया {}"
 
-msgid "Updated: {}"
-msgstr "अपडेट किया गया: {}"
-
 msgid "Updated: N/A"
 msgstr "अपडेट किया गया: एन/ए"
 
+msgid "Updated: {}"
+msgstr "अपडेट किया गया: {}"
+
 msgid "Updating..."
 msgstr "अद्यतन किया जा रहा है..."
+
+msgid "Use Google Translate"
+msgstr "गोगोल अनुवाद का उपयोग"
+
+msgid "Use arrow keys to scroll"
+msgstr "स्क्रॉल करने के लिए तीर कुंजियों का उपयोग करें"
 
 msgid "Use ← → to change time | OK to exit"
 msgstr "समय बदलने के लिए ← → का प्रयोग करें | बाहर निकलना ठीक है"
@@ -1390,26 +1459,8 @@ msgstr "स्थानांतरित करने के लिए ←/→/
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "बदलने के लिए ▲/▼ का उपयोग करें, चयन करने के लिए ठीक है"
 
-msgid "Use arrow keys to scroll"
-msgstr "स्क्रॉल करने के लिए तीर कुंजियों का उपयोग करें"
-
-msgid "Use Google Translate"
-msgstr "गोगोल अनुवाद का उपयोग"
-
 msgid "Using current time"
 msgstr "वर्तमान समय का उपयोग करना"
-
-msgid "UV"
-msgstr "यूवी"
-
-msgid "UV Index"
-msgstr "यूवी सूचकांक"
-
-msgid "UV N/A"
-msgstr "यूवी एन/ए"
-
-msgid "v."
-msgstr "वी"
 
 msgid "Very heavy rain"
 msgstr "बहुत भारी बारिश"
@@ -1426,11 +1477,11 @@ msgstr "बहुत कम"
 msgid "Very unhealthy"
 msgstr "बहुत ही अस्वास्थ्यकर"
 
-msgid "Visibility: {} m"
-msgstr "दृश्यता: {} मी"
-
 msgid "Visibility: %s m"
 msgstr "दृश्यता: %s मी"
+
+msgid "Visibility: {} m"
+msgstr "दृश्यता: {} मी"
 
 msgid "W"
 msgstr "डब्ल्यू"
@@ -1459,11 +1510,11 @@ msgstr "मौसम मानचित्र"
 msgid "Weather Maps"
 msgstr "मौसम मानचित्र"
 
-msgid "Weather Maps (Wetterkontor)"
-msgstr "मौसम मानचित्र (वेटरकॉन्टोर)"
-
 msgid "Weather Maps & Satellite"
 msgstr "मौसम मानचित्र एवं उपग्रह"
+
+msgid "Weather Maps (Wetterkontor)"
+msgstr "मौसम मानचित्र (वेटरकॉन्टोर)"
 
 msgid "Weather Maps Slideshow"
 msgstr "मौसम मानचित्र स्लाइड शो"
@@ -1477,20 +1528,23 @@ msgstr "आज मौसम"
 msgid "Weather tomorrow"
 msgstr "कल मौसम"
 
+msgid "Wed"
+msgstr "बुध"
+
 msgid "Weekly Forecast"
 msgstr "साप्ताहिक पूर्वानुमान"
 
 msgid "Wind"
 msgstr "हवा"
 
-msgid "Wind direction"
-msgstr "हवा की दिशा"
-
 msgid "Wind Direction today"
 msgstr "आज हवा की दिशा"
 
 msgid "Wind Direction tomorrow"
 msgstr "कल हवा की दिशा"
+
+msgid "Wind direction"
+msgstr "हवा की दिशा"
 
 msgid "Wind speed"
 msgstr "हवा की गति"
@@ -1501,15 +1555,6 @@ msgstr "हवा की गति {}"
 msgid "Wind speed: {:.1f} {}"
 msgstr "हवा की गति: {:.1f} {}"
 
-msgid "Wind: {}"
-msgstr "हवा: {}"
-
-msgid "Wind: {} {} {}"
-msgstr "हवा: {} {} {}"
-
-msgid "Wind: {} km/h {}"
-msgstr "हवा: {} किमी/घंटा {}"
-
 msgid "Wind: %d %s %s"
 msgstr "हवा: %d %s %s"
 
@@ -1518,6 +1563,15 @@ msgstr "हवा: %s किमी/घंटा %s"
 
 msgid "Wind: N/A"
 msgstr "हवा: एन/ए"
+
+msgid "Wind: {}"
+msgstr "हवा: {}"
+
+msgid "Wind: {} km/h {}"
+msgstr "हवा: {} किमी/घंटा {}"
+
+msgid "Wind: {} {} {}"
+msgstr "हवा: {} {} {}"
 
 msgid "Window transparency"
 msgstr "विंडो पारदर्शिता"
@@ -1538,50 +1592,90 @@ msgstr "ज़ूम इन"
 msgid "Zoom Out"
 msgstr "ज़ूम आउट"
 
+msgid "Zoom+"
+msgstr "ज़ूम+"
+
 msgid "Zoom-"
 msgstr "ज़ूम"
 
 msgid "Zoom:"
 msgstr "ज़ूम करें:"
 
-msgid "Zoom+"
-msgstr "ज़ूम+"
+msgid "disable"
+msgstr "अक्षम करना"
 
-msgid "Mon"
-msgstr "सोम"
+msgid "disabled"
+msgstr "अक्षम"
 
-msgid "Tue"
-msgstr "मंगल"
+msgid "enable"
+msgstr "सक्षम"
 
-msgid "Wed"
-msgstr "बुध"
+msgid "enabled"
+msgstr "सक्रिय"
 
-msgid "Thu"
-msgstr "गुरु"
+msgid "v."
+msgstr "वी"
 
-msgid "Fri"
-msgstr "शुक्र"
+msgid "{hours} h {mins} min"
+msgstr "{hours} घंटा {mins} मिनट"
 
-msgid "Sat"
-msgstr "शनि"
+#, fuzzy
+msgid "• BLUE to save as Home"
+msgstr ""
+"• Home\n"
+" के रूप में सहेजने के लिए नीला\n"
 
-msgid "Sun"
-msgstr "रवि"
+#, fuzzy
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH- 500 शहरों की छलांग लगाने के लिए\n"
 
-msgid "Hour"
-msgstr "समय"
+#, fuzzy
+msgid "• GREEN to save as Favorite 1"
+msgstr ""
+"• पसंदीदा 1\n"
+" के रूप में सहेजने के लिए हरा\n"
 
-msgid "Sky"
-msgstr "आकाश"
+#, fuzzy
+msgid "• OK to select city"
+msgstr ""
+"• शहर\n"
+" का चयन करना ठीक है\n"
 
-msgid "Temp."
-msgstr "तापमान"
+#, fuzzy
+msgid "• RED to open search keyboard"
+msgstr ""
+"• खोज कीबोर्ड\n"
+" खोलने के लिए लाल\n"
 
-msgid "Feels"
-msgstr "महसूस"
+#, fuzzy
+msgid "• Use arrow keys to navigate"
+msgstr ""
+"•\n"
+" नेविगेट करने के लिए तीर कुंजियों का उपयोग करें\n"
 
-msgid "Precip."
-msgstr "वर्षा"
+#, fuzzy
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+"• VOL+/VOL- 100 शहरों की छलांग लगाने के लिए\n"
+"\n"
 
-msgid "Hum."
-msgstr "नमी"
+#, fuzzy
+msgid "• YELLOW to save as Favorite 2"
+msgstr ""
+"• पसंदीदा 2\n"
+" के रूप में सहेजने के लिए पीला\n"
+
+msgid "← Frame"
+msgstr "← फ़्रेम"
+
+#~ msgid "City list file not found!"
+#~ msgstr "शहर सूची फ़ाइल नहीं मिली!"
+
+#~ msgid "Configure Foreca API credentials"
+#~ msgstr "फ़ोरेका एपीआई क्रेडेंशियल कॉन्फ़िगर करें"
+
+#~ msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+#~ msgstr "फोर्का एपीआई क्रेडेंशियल अभी तक कॉन्फ़िगर नहीं किए गए हैं। कृपया उन्हें सेटअप स्क्रीन में दर्ज करें।"
+
+#~ msgid "Foreca One Setup"
+#~ msgstr "फोर्का वन सेटअप"

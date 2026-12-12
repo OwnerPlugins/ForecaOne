@@ -13,40 +13,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr ""
-
-msgid "• BLUE to save as Home\n"
-msgstr ""
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr ""
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr ""
-
-msgid "• OK to select city\n"
-msgstr ""
-
-msgid "• RED to open search keyboard\n"
-msgstr ""
-
-msgid "• Use arrow keys to navigate\n"
-msgstr ""
-
-msgid "• VOL+/VOL- to jump 100 cities\n\n"
-msgstr ""
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr ""
-
-msgid "← Frame"
-msgstr ""
-
 msgid "0 - Today"
 msgstr ""
 
 msgid "1 - Today + 1 day"
+msgstr ""
+
+msgid "1-9: quick position   Arrows: move"
 msgstr ""
 
 msgid "2 - Today + 2 days"
@@ -76,25 +49,7 @@ msgstr ""
 msgid "9 - Today + 9 days"
 msgstr ""
 
-msgid "Advanced"
-msgstr ""
-
-msgid "Advanced Unit Settings"
-msgstr ""
-
-msgid "Afternoon"
-msgstr ""
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr ""
-
-msgid "Age: N/A"
-msgstr ""
-
-msgid "Angular diameter: {:.0f}″"
-msgstr ""
-
-msgid "Angular diameter: N/A"
+msgid "API Settings"
 msgstr ""
 
 msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
@@ -112,13 +67,34 @@ msgstr ""
 msgid "API user"
 msgstr ""
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr ""
-
 msgid "AQI {}"
 msgstr ""
 
 msgid "AQI: N/A"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Advanced Unit Settings"
+msgstr ""
+
+msgid "Afternoon"
+msgstr ""
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr ""
+
+msgid "Age: N/A"
+msgstr ""
+
+msgid "Angular diameter: N/A"
+msgstr ""
+
+msgid "Angular diameter: {:.0f}″"
+msgstr ""
+
+msgid "Apparent magnitude: {:.2f}"
 msgstr ""
 
 msgid "Assign to Favorite 1"
@@ -193,13 +169,13 @@ msgstr ""
 msgid "Choose detail view"
 msgstr ""
 
-msgid "City list file not found!"
-msgstr ""
-
 msgid "City Selection"
 msgstr ""
 
-msgid "City Selection Help:\n\n"
+msgid "City Selection Help:"
+msgstr ""
+
+msgid "City list file not found! Press RED to search for your city online."
 msgstr ""
 
 msgid "Cleanup Foreca One Temp Files?"
@@ -247,13 +223,16 @@ msgstr ""
 msgid "Cold (< 0°C)"
 msgstr ""
 
+msgid "Color Legend"
+msgstr ""
+
+msgid "Color Selector"
+msgstr ""
+
 msgid "Color data"
 msgstr ""
 
 msgid "Color legend"
-msgstr ""
-
-msgid "Color Legend"
 msgstr ""
 
 msgid "Color name"
@@ -262,19 +241,19 @@ msgstr ""
 msgid "Color select"
 msgstr ""
 
-msgid "Color Selector"
-msgstr ""
-
 msgid "Condition: {}"
-msgstr ""
-
-msgid "Configure Foreca API credentials"
 msgstr ""
 
 msgid "Continents Weather Maps"
 msgstr ""
 
 msgid "Cool (0-10°C)"
+msgstr ""
+
+msgid "Could not create temporary update file: %s"
+msgstr ""
+
+msgid "Could not download the installer: %s"
 msgstr ""
 
 msgid "Could not fetch update information."
@@ -287,6 +266,9 @@ msgid "Could not load forecast data"
 msgstr ""
 
 msgid "Could not parse version information."
+msgstr ""
+
+msgid "Could not validate installer: %s"
 msgstr ""
 
 msgid "Current weather and forecast"
@@ -343,13 +325,13 @@ msgstr ""
 msgid "Distance {} km"
 msgstr ""
 
+msgid "Distance: %s"
+msgstr ""
+
 msgid "Distance: {}"
 msgstr ""
 
 msgid "Distance: {} km"
-msgstr ""
-
-msgid "Distance: %s"
 msgstr ""
 
 msgid "Do you want to install it now?"
@@ -430,10 +412,13 @@ msgstr ""
 msgid "Favorite 2"
 msgstr ""
 
+msgid "Favorites Details"
+msgstr ""
+
 msgid "Favorites details"
 msgstr ""
 
-msgid "Favorites Details"
+msgid "Feels"
 msgstr ""
 
 msgid "Feels like"
@@ -445,15 +430,6 @@ msgstr ""
 msgid "Feels like {}{}"
 msgstr ""
 
-msgid "Feels like: {}"
-msgstr ""
-
-msgid "Feels like: {}{}"
-msgstr ""
-
-msgid "Feels like: {}°C"
-msgstr ""
-
 msgid "Feels like: %d%s"
 msgstr ""
 
@@ -461,6 +437,15 @@ msgid "Feels like: %s°C"
 msgstr ""
 
 msgid "Feels like: N/A"
+msgstr ""
+
+msgid "Feels like: {}"
+msgstr ""
+
+msgid "Feels like: {}{}"
+msgstr ""
+
+msgid "Feels like: {}°C"
 msgstr ""
 
 msgid "Finland"
@@ -472,19 +457,16 @@ msgstr ""
 msgid "Fog"
 msgstr ""
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+msgid "Foreca API Setup"
+msgstr ""
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
 msgstr ""
 
 msgid "Foreca API settings saved successfully."
 msgstr ""
 
-msgid "Foreca API Setup"
-msgstr ""
-
 msgid "Foreca One"
-msgstr ""
-
-msgid "Foreca One | Map {}"
 msgstr ""
 
 msgid "Foreca One Live Maps (API)"
@@ -496,16 +478,25 @@ msgstr ""
 msgid "Foreca One No stations found"
 msgstr ""
 
-msgid "Foreca One Setup"
+msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr ""
 
-msgid "Foreca One Stations: {} stations nearby ({})"
+msgid "Foreca One Weather Forecast"
 msgstr ""
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr ""
 
-msgid "Foreca One Weather Forecast"
+msgid "Foreca One | Map {}"
+msgstr ""
+
+msgid "Forecast for {}"
+msgstr ""
+
+msgid "Found %d cities locally for '%s'"
+msgstr ""
+
+msgid "Found %d cities online for '%s'"
 msgstr ""
 
 msgid "Frame →"
@@ -515,6 +506,9 @@ msgid "Frame: {}"
 msgstr ""
 
 msgid "France"
+msgstr ""
+
+msgid "Fri"
 msgstr ""
 
 msgid "Full Moon"
@@ -550,6 +544,9 @@ msgstr ""
 msgid "Gust: {:.1f} {}"
 msgstr ""
 
+msgid "HTML"
+msgstr ""
+
 msgid "Hamburg"
 msgstr ""
 
@@ -577,19 +574,22 @@ msgstr ""
 msgid "Hot (30-40°C)"
 msgstr ""
 
+msgid "Hour"
+msgstr ""
+
 msgid "Hour Details"
 msgstr ""
 
-msgid "HTML"
+msgid "Hum."
 msgstr ""
 
 msgid "Humidity"
 msgstr ""
 
-msgid "Humidity: {}%"
+msgid "Humidity: %s%%"
 msgstr ""
 
-msgid "Humidity: %s%%"
+msgid "Humidity: {}%"
 msgstr ""
 
 msgid "Hungary"
@@ -623,6 +623,12 @@ msgid "Info"
 msgstr ""
 
 msgid "Info - About"
+msgstr ""
+
+msgid "Installer has a syntax error:\n%s"
+msgstr ""
+
+msgid "Invalid installer file: %s"
 msgstr ""
 
 msgid "Ireland"
@@ -673,6 +679,9 @@ msgstr ""
 msgid "Loading available maps..."
 msgstr ""
 
+msgid "Loading legend..."
+msgstr ""
+
 msgid "Loading lunar phases..."
 msgstr ""
 
@@ -706,9 +715,6 @@ msgstr ""
 msgid "Magnitude: N/A"
 msgstr ""
 
-msgid "Map {} selected"
-msgstr ""
-
 msgid "Map & Tiles Loaded"
 msgstr ""
 
@@ -716,6 +722,9 @@ msgid "Map loaded"
 msgstr ""
 
 msgid "Map server"
+msgstr ""
+
+msgid "Map {} selected"
 msgstr ""
 
 msgid "Mecklenburg-Vorpommern"
@@ -748,6 +757,9 @@ msgstr ""
 msgid "Mild (10-20°C)"
 msgstr ""
 
+msgid "Min {} / Max {}"
+msgstr ""
+
 msgid "Moderate"
 msgstr ""
 
@@ -757,13 +769,16 @@ msgstr ""
 msgid "Moderate rain"
 msgstr ""
 
+msgid "Mon"
+msgstr ""
+
 msgid "Month"
 msgstr ""
 
-msgid "Moon details"
+msgid "Moon Details"
 msgstr ""
 
-msgid "Moon Details"
+msgid "Moon details"
 msgstr ""
 
 msgid "Moonrise: {}"
@@ -778,16 +793,19 @@ msgstr ""
 msgid "Mostly clear"
 msgstr ""
 
-msgid "Move down"
-msgstr ""
-
 msgid "Move Down"
 msgstr ""
 
-msgid "Move up"
+msgid "Move Up"
 msgstr ""
 
-msgid "Move Up"
+msgid "Move down"
+msgstr ""
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr ""
+
+msgid "Move up"
 msgstr ""
 
 msgid "N"
@@ -808,16 +826,25 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-msgid "Next frame"
+msgid "Next Image"
 msgstr ""
 
-msgid "Next Image"
+msgid "Next frame"
 msgstr ""
 
 msgid "Next page"
 msgstr ""
 
 msgid "Next time"
+msgstr ""
+
+msgid "No Internet connection detected."
+msgstr ""
+
+msgid "No OSM tiles"
+msgstr ""
+
+msgid "No cities found locally for '%s'"
 msgstr ""
 
 msgid "No city selected"
@@ -829,13 +856,7 @@ msgstr ""
 msgid "No date available"
 msgstr ""
 
-msgid "No Internet connection detected."
-msgstr ""
-
 msgid "No location selected"
-msgstr ""
-
-msgid "No OSM tiles"
 msgstr ""
 
 msgid "No specific legend available."
@@ -865,9 +886,6 @@ msgstr ""
 msgid "Norway"
 msgstr ""
 
-msgid "Ok - Details"
-msgstr ""
-
 msgid "OK - Ext Info"
 msgstr ""
 
@@ -875,6 +893,12 @@ msgid "OK - Forecast"
 msgstr ""
 
 msgid "OK - Open Map"
+msgstr ""
+
+msgid "OK: save   EXIT: cancel"
+msgstr ""
+
+msgid "Ok - Details"
 msgstr ""
 
 msgid "Open Keyboard"
@@ -919,19 +943,25 @@ msgstr ""
 msgid "Overcast, thunderstorms with rain"
 msgstr ""
 
-msgid "Overnight"
+msgid "Overlay position"
 msgstr ""
 
-msgid "Page down"
+msgid "Overlay: %s"
+msgstr ""
+
+msgid "Overnight"
 msgstr ""
 
 msgid "Page Down"
 msgstr ""
 
-msgid "Page up"
+msgid "Page Up"
 msgstr ""
 
-msgid "Page Up"
+msgid "Page down"
+msgstr ""
+
+msgid "Page up"
 msgstr ""
 
 msgid "Pan down"
@@ -994,6 +1024,9 @@ msgstr ""
 msgid "Portugal"
 msgstr ""
 
+msgid "Precip."
+msgstr ""
+
 msgid "Precipitation"
 msgstr ""
 
@@ -1012,12 +1045,6 @@ msgstr ""
 msgid "Pressure"
 msgstr ""
 
-msgid "Pressure: {}"
-msgstr ""
-
-msgid "Pressure: {} hPa"
-msgstr ""
-
 msgid "Pressure: %s"
 msgstr ""
 
@@ -1027,16 +1054,22 @@ msgstr ""
 msgid "Pressure: N/A"
 msgstr ""
 
+msgid "Pressure: {}"
+msgstr ""
+
+msgid "Pressure: {} hPa"
+msgstr ""
+
 msgid "Prev"
 msgstr ""
 
 msgid "Previous"
 msgstr ""
 
-msgid "Previous frame"
+msgid "Previous Image"
 msgstr ""
 
-msgid "Previous Image"
+msgid "Previous frame"
 msgstr ""
 
 msgid "Previous page"
@@ -1084,10 +1117,10 @@ msgstr ""
 msgid "Rise"
 msgstr ""
 
-msgid "Rise azimuth: {:.0f}°"
+msgid "Rise azimuth: N/A"
 msgstr ""
 
-msgid "Rise azimuth: N/A"
+msgid "Rise azimuth: {:.0f}°"
 msgstr ""
 
 msgid "Russia"
@@ -1097,6 +1130,9 @@ msgid "S"
 msgstr ""
 
 msgid "Saarland"
+msgstr ""
+
+msgid "Sat"
 msgstr ""
 
 msgid "Satellite Photos"
@@ -1132,10 +1168,13 @@ msgstr ""
 msgid "Search your City"
 msgstr ""
 
+msgid "Searching for '%s'..."
+msgstr ""
+
 msgid "Select"
 msgstr ""
 
-msgid "Select {} unit"
+msgid "Select Region"
 msgstr ""
 
 msgid "Select a city"
@@ -1144,22 +1183,22 @@ msgstr ""
 msgid "Select a map with OK"
 msgstr ""
 
-msgid "Select Region"
-msgstr ""
-
 msgid "Select unit system"
 msgstr ""
 
 msgid "Select wind unit"
 msgstr ""
 
+msgid "Select {} unit"
+msgstr ""
+
 msgid "Selected hour details"
 msgstr ""
 
-msgid "Set azimuth: {:.0f}°"
+msgid "Set azimuth: N/A"
 msgstr ""
 
-msgid "Set azimuth: N/A"
+msgid "Set azimuth: {:.0f}°"
 msgstr ""
 
 msgid "Sets"
@@ -1169,6 +1208,9 @@ msgid "Show info"
 msgstr ""
 
 msgid "Showers"
+msgstr ""
+
+msgid "Sky"
 msgstr ""
 
 msgid "Slovakia"
@@ -1207,6 +1249,9 @@ msgstr ""
 msgid "Strong (40-60 km/h)"
 msgstr ""
 
+msgid "Sun"
+msgstr ""
+
 msgid "Sunrise"
 msgstr ""
 
@@ -1228,16 +1273,16 @@ msgstr ""
 msgid "Temp"
 msgstr ""
 
+msgid "Temp."
+msgstr ""
+
 msgid "Temperature"
 msgstr ""
 
-msgid "Temperature: {}"
+msgid "Temperature Overlay"
 msgstr ""
 
-msgid "Temperature: {}{}"
-msgstr ""
-
-msgid "Temperature: {}°C"
+msgid "Temperature overlay %s."
 msgstr ""
 
 msgid "Temperature: %d%s"
@@ -1249,13 +1294,28 @@ msgstr ""
 msgid "Temperature: N/A"
 msgstr ""
 
+msgid "Temperature: {}"
+msgstr ""
+
+msgid "Temperature: {}{}"
+msgstr ""
+
+msgid "Temperature: {}°C"
+msgstr ""
+
 msgid "Thanks {thanks} and other friends for suggestions"
+msgstr ""
+
+msgid "The overlay is not active: restart the GUI after enabling it."
 msgstr ""
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr ""
 
 msgid "Thin upper cloud"
+msgstr ""
+
+msgid "Thu"
 msgstr ""
 
 msgid "Thuringia"
@@ -1288,19 +1348,31 @@ msgstr ""
 msgid "Transit (culmination): {}"
 msgstr ""
 
-msgid "Transit altitude: {:.0f}°"
+msgid "Transit altitude: N/A"
 msgstr ""
 
-msgid "Transit altitude: N/A"
+msgid "Transit altitude: {:.0f}°"
 msgstr ""
 
 msgid "Translation Settings"
 msgstr ""
 
+msgid "Transparency Settings"
+msgstr ""
+
 msgid "Transparency level"
 msgstr ""
 
-msgid "Transparency Settings"
+msgid "Tue"
+msgstr ""
+
+msgid "UV"
+msgstr ""
+
+msgid "UV Index"
+msgstr ""
+
+msgid "UV N/A"
 msgstr ""
 
 msgid "Unhealthy"
@@ -1336,13 +1408,19 @@ msgstr ""
 msgid "Updated {}"
 msgstr ""
 
-msgid "Updated: {}"
-msgstr ""
-
 msgid "Updated: N/A"
 msgstr ""
 
+msgid "Updated: {}"
+msgstr ""
+
 msgid "Updating..."
+msgstr ""
+
+msgid "Use Google Translate"
+msgstr ""
+
+msgid "Use arrow keys to scroll"
 msgstr ""
 
 msgid "Use ← → to change time | OK to exit"
@@ -1354,25 +1432,7 @@ msgstr ""
 msgid "Use ▲/▼ to change, OK to select"
 msgstr ""
 
-msgid "Use arrow keys to scroll"
-msgstr ""
-
-msgid "Use Google Translate"
-msgstr ""
-
 msgid "Using current time"
-msgstr ""
-
-msgid "UV"
-msgstr ""
-
-msgid "UV Index"
-msgstr ""
-
-msgid "UV N/A"
-msgstr ""
-
-msgid "v."
 msgstr ""
 
 msgid "Very heavy rain"
@@ -1390,10 +1450,10 @@ msgstr ""
 msgid "Very unhealthy"
 msgstr ""
 
-msgid "Visibility: {} m"
+msgid "Visibility: %s m"
 msgstr ""
 
-msgid "Visibility: %s m"
+msgid "Visibility: {} m"
 msgstr ""
 
 msgid "W"
@@ -1423,10 +1483,10 @@ msgstr ""
 msgid "Weather Maps"
 msgstr ""
 
-msgid "Weather Maps (Wetterkontor)"
+msgid "Weather Maps & Satellite"
 msgstr ""
 
-msgid "Weather Maps & Satellite"
+msgid "Weather Maps (Wetterkontor)"
 msgstr ""
 
 msgid "Weather Maps Slideshow"
@@ -1441,19 +1501,22 @@ msgstr ""
 msgid "Weather tomorrow"
 msgstr ""
 
+msgid "Wed"
+msgstr ""
+
 msgid "Weekly Forecast"
 msgstr ""
 
 msgid "Wind"
 msgstr ""
 
-msgid "Wind direction"
-msgstr ""
-
 msgid "Wind Direction today"
 msgstr ""
 
 msgid "Wind Direction tomorrow"
+msgstr ""
+
+msgid "Wind direction"
 msgstr ""
 
 msgid "Wind speed"
@@ -1465,15 +1528,6 @@ msgstr ""
 msgid "Wind speed: {:.1f} {}"
 msgstr ""
 
-msgid "Wind: {}"
-msgstr ""
-
-msgid "Wind: {} {} {}"
-msgstr ""
-
-msgid "Wind: {} km/h {}"
-msgstr ""
-
 msgid "Wind: %d %s %s"
 msgstr ""
 
@@ -1481,6 +1535,15 @@ msgid "Wind: %s km/h %s"
 msgstr ""
 
 msgid "Wind: N/A"
+msgstr ""
+
+msgid "Wind: {}"
+msgstr ""
+
+msgid "Wind: {} km/h {}"
+msgstr ""
+
+msgid "Wind: {} {} {}"
 msgstr ""
 
 msgid "Window transparency"
@@ -1498,12 +1561,57 @@ msgstr ""
 msgid "Zoom Out"
 msgstr ""
 
+msgid "Zoom+"
+msgstr ""
+
 msgid "Zoom-"
 msgstr ""
 
 msgid "Zoom:"
 msgstr ""
 
-msgid "Zoom+"
+msgid "disable"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "enable"
+msgstr ""
+
+msgid "enabled"
+msgstr ""
+
+msgid "v."
+msgstr ""
+
+msgid "{hours} h {mins} min"
+msgstr ""
+
+msgid "• BLUE to save as Home"
+msgstr ""
+
+msgid "• CH+/CH- to jump 500 cities"
+msgstr ""
+
+msgid "• GREEN to save as Favorite 1"
+msgstr ""
+
+msgid "• OK to select city"
+msgstr ""
+
+msgid "• RED to open search keyboard"
+msgstr ""
+
+msgid "• Use arrow keys to navigate"
+msgstr ""
+
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+
+msgid "• YELLOW to save as Favorite 2"
+msgstr ""
+
+msgid "← Frame"
 msgstr ""
 

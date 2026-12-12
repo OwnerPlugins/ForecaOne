@@ -13,49 +13,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr "{hours} giờ {mins} phút"
-
-msgid "• BLUE to save as Home\n"
-msgstr "• BLUE để lưu dưới dạng Home\n"
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr "• CH+/CH- để nhảy 500 thành phố\n"
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr ""
-"• XANH để lưu làm 1\n"
-" yêu thích\n"
-
-msgid "• OK to select city\n"
-msgstr "• OK để chọn thành phố\n"
-
-msgid "• RED to open search keyboard\n"
-msgstr "• ĐỎ để mở bàn phím tìm kiếm\n"
-
-msgid "• Use arrow keys to navigate\n"
-msgstr "• Sử dụng các phím mũi tên để điều hướng\n"
-
-msgid ""
-"• VOL+/VOL- to jump 100 cities\n"
-"\n"
-msgstr ""
-"• VOL+/VOL- để nhảy 100 thành phố\n"
-"\n"
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr ""
-"• VÀNG để lưu làm 2\n"
-" yêu thích\n"
-
-msgid "← Frame"
-msgstr "← Khung"
-
 msgid "0 - Today"
 msgstr "0 - Hôm nay"
 
 msgid "1 - Today + 1 day"
 msgstr "1 - Hôm nay + 1 ngày"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: định vị nhanh Mũi tên: di chuyển"
 
 msgid "2 - Today + 2 days"
 msgstr "2 - Hôm nay + 2 ngày"
@@ -84,26 +49,9 @@ msgstr "8 - Hôm nay + 8 ngày"
 msgid "9 - Today + 9 days"
 msgstr "9 - Hôm nay + 9 ngày"
 
-msgid "Advanced"
-msgstr "Trình độ cao"
-
-msgid "Advanced Unit Settings"
-msgstr "Cài đặt đơn vị nâng cao"
-
-msgid "Afternoon"
-msgstr "Buổi chiều"
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr "Tuổi kể từ Trăng non: {:.1f} ngày"
-
-msgid "Age: N/A"
-msgstr "Tuổi: Không áp dụng"
-
-msgid "Angular diameter: {:.0f}″"
-msgstr "Đường kính góc: {:.0f}″"
-
-msgid "Angular diameter: N/A"
-msgstr "Đường kính góc: Không áp dụng"
+#, fuzzy
+msgid "API Settings"
+msgstr "Lưu cài đặt API"
 
 msgid ""
 "API configuration file not found!\n"
@@ -132,14 +80,35 @@ msgstr "mật khẩu API"
 msgid "API user"
 msgstr "người dùng API"
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr "Độ lớn biểu kiến: {:.2f}"
-
 msgid "AQI {}"
 msgstr "AQI {}"
 
 msgid "AQI: N/A"
 msgstr "Chỉ số AQI: Không áp dụng"
+
+msgid "Advanced"
+msgstr "Trình độ cao"
+
+msgid "Advanced Unit Settings"
+msgstr "Cài đặt đơn vị nâng cao"
+
+msgid "Afternoon"
+msgstr "Buổi chiều"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "Tuổi kể từ Trăng non: {:.1f} ngày"
+
+msgid "Age: N/A"
+msgstr "Tuổi: Không áp dụng"
+
+msgid "Angular diameter: N/A"
+msgstr "Đường kính góc: Không áp dụng"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "Đường kính góc: {:.0f}″"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "Độ lớn biểu kiến: {:.2f}"
 
 msgid "Assign to Favorite 1"
 msgstr "Gán vào mục yêu thích 1"
@@ -213,18 +182,17 @@ msgstr "Kiểm tra các bản cập nhật"
 msgid "Choose detail view"
 msgstr "Chọn chế độ xem chi tiết"
 
-msgid "City list file not found!"
-msgstr "Không tìm thấy tập tin danh sách thành phố!"
-
 msgid "City Selection"
 msgstr "Lựa chọn thành phố"
 
-msgid ""
-"City Selection Help:\n"
-"\n"
+#, fuzzy
+msgid "City Selection Help:"
 msgstr ""
 "Trợ giúp chọn thành phố:\n"
 "\n"
+
+msgid "City list file not found! Press RED to search for your city online."
+msgstr "Không tìm thấy tập tin danh sách thành phố! Nhấn RED để tìm kiếm trực tuyến thành phố của bạn."
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "Dọn dẹp tập tin tạm thời Foreca One?"
@@ -271,13 +239,16 @@ msgstr "Nhiều mây, giông có mưa"
 msgid "Cold (< 0°C)"
 msgstr "Lạnh (< 0°C)"
 
+msgid "Color Legend"
+msgstr "Huyền thoại màu sắc"
+
+msgid "Color Selector"
+msgstr "Bộ chọn màu"
+
 msgid "Color data"
 msgstr "Dữ liệu màu"
 
 msgid "Color legend"
-msgstr "Huyền thoại màu sắc"
-
-msgid "Color Legend"
 msgstr "Huyền thoại màu sắc"
 
 msgid "Color name"
@@ -286,20 +257,20 @@ msgstr "Tên màu"
 msgid "Color select"
 msgstr "Chọn màu"
 
-msgid "Color Selector"
-msgstr "Bộ chọn màu"
-
 msgid "Condition: {}"
 msgstr "Tình trạng: {}"
-
-msgid "Configure Foreca API credentials"
-msgstr "Định cấu hình thông tin xác thực API Foreca"
 
 msgid "Continents Weather Maps"
 msgstr "Bản đồ thời tiết châu lục"
 
 msgid "Cool (0-10°C)"
 msgstr "Mát mẻ (0-10°C)"
+
+msgid "Could not create temporary update file: %s"
+msgstr "Không thể tạo tập tin cập nhật tạm thời: %s"
+
+msgid "Could not download the installer: %s"
+msgstr "Không thể tải xuống trình cài đặt: %s"
 
 msgid "Could not fetch update information."
 msgstr "Không thể tìm nạp thông tin cập nhật."
@@ -312,6 +283,9 @@ msgstr "Không thể tải dữ liệu dự báo"
 
 msgid "Could not parse version information."
 msgstr "Không thể phân tích thông tin phiên bản."
+
+msgid "Could not validate installer: %s"
+msgstr "Không thể xác thực trình cài đặt: %s"
 
 msgid "Current weather and forecast"
 msgstr "Thời tiết hiện tại và dự báo"
@@ -367,14 +341,14 @@ msgstr "Khoảng cách"
 msgid "Distance {} km"
 msgstr "Khoảng cách {} km"
 
+msgid "Distance: %s"
+msgstr "Khoảng cách: %s"
+
 msgid "Distance: {}"
 msgstr "Khoảng cách: {}"
 
 msgid "Distance: {} km"
 msgstr "Khoảng cách: {} km"
-
-msgid "Distance: %s"
-msgstr "Khoảng cách: %s"
 
 msgid "Do you want to install it now?"
 msgstr "Bạn có muốn cài đặt nó ngay bây giờ không?"
@@ -458,11 +432,14 @@ msgstr "Yêu thích 1"
 msgid "Favorite 2"
 msgstr "Yêu thích 2"
 
+msgid "Favorites Details"
+msgstr "Chi tiết yêu thích"
+
 msgid "Favorites details"
 msgstr "Chi tiết yêu thích"
 
-msgid "Favorites Details"
-msgstr "Chi tiết yêu thích"
+msgid "Feels"
+msgstr "Cảm giác"
 
 msgid "Feels like"
 msgstr "Cảm thấy như"
@@ -473,15 +450,6 @@ msgstr "Cảm giác như {}"
 msgid "Feels like {}{}"
 msgstr "Cảm giác như {}{}"
 
-msgid "Feels like: {}"
-msgstr "Cảm giác như: {}"
-
-msgid "Feels like: {}{}"
-msgstr "Cảm giác như: {}{}"
-
-msgid "Feels like: {}°C"
-msgstr "Cảm giác như: {}°C"
-
 msgid "Feels like: %d%s"
 msgstr "Có cảm giác như: %d%s"
 
@@ -490,6 +458,15 @@ msgstr "Cảm giác như: %s°C"
 
 msgid "Feels like: N/A"
 msgstr "Cảm giác như: Không có"
+
+msgid "Feels like: {}"
+msgstr "Cảm giác như: {}"
+
+msgid "Feels like: {}{}"
+msgstr "Cảm giác như: {}{}"
+
+msgid "Feels like: {}°C"
+msgstr "Cảm giác như: {}°C"
 
 msgid "Finland"
 msgstr "Phần Lan"
@@ -500,20 +477,17 @@ msgstr "Quý I"
 msgid "Fog"
 msgstr "Sương mù"
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
-msgstr "Thông tin đăng nhập API Foreca chưa được định cấu hình. Vui lòng nhập chúng vào màn hình thiết lập."
+msgid "Foreca API Setup"
+msgstr "Thiết lập API Foreca"
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
+msgstr "Thông tin xác thực API Foreca chưa được định cấu hình. Plugin sẽ chạy ở chế độ miễn phí. Bạn có thể thêm thông tin đăng nhập sau từ Menu -> Cài đặt API."
 
 msgid "Foreca API settings saved successfully."
 msgstr "Cài đặt API Foreca đã được lưu thành công."
 
-msgid "Foreca API Setup"
-msgstr "Thiết lập API Foreca"
-
 msgid "Foreca One"
 msgstr "Dự báo một"
-
-msgid "Foreca One | Map {}"
-msgstr "Foreca Một | Bản đồ {}"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Bản đồ trực tiếp của Foreca One (API)"
@@ -524,17 +498,26 @@ msgstr "Foreca Một Menu"
 msgid "Foreca One No stations found"
 msgstr "Foreca One Không tìm thấy trạm nào"
 
-msgid "Foreca One Setup"
-msgstr "Thiết lập Foreca One"
-
 msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Trạm Foreca One: {} trạm lân cận ({})"
+
+msgid "Foreca One Weather Forecast"
+msgstr "Dự báo thời tiết Foreca One"
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr "Foreca One Thời tiết và Dự báo ver. %S"
 
-msgid "Foreca One Weather Forecast"
-msgstr "Dự báo thời tiết Foreca One"
+msgid "Foreca One | Map {}"
+msgstr "Foreca Một | Bản đồ {}"
+
+msgid "Forecast for {}"
+msgstr "Dự báo cho {}"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "Đã tìm thấy %d thành phố tại địa phương cho '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "Đã tìm thấy %d thành phố trực tuyến cho '%s'"
 
 msgid "Frame →"
 msgstr "Khung →"
@@ -544,6 +527,9 @@ msgstr "Khung: {}"
 
 msgid "France"
 msgstr "Pháp"
+
+msgid "Fri"
+msgstr "T6"
 
 msgid "Full Moon"
 msgstr "Trăng tròn"
@@ -578,6 +564,9 @@ msgstr "cơn gió mạnh {}"
 msgid "Gust: {:.1f} {}"
 msgstr "Gió giật: {:.1f} {}"
 
+msgid "HTML"
+msgstr "HTML"
+
 msgid "Hamburg"
 msgstr "Hamburg"
 
@@ -605,20 +594,23 @@ msgstr "Trang chủ"
 msgid "Hot (30-40°C)"
 msgstr "Nóng (30-40°C)"
 
+msgid "Hour"
+msgstr "Giờ"
+
 msgid "Hour Details"
 msgstr "Chi tiết giờ"
 
-msgid "HTML"
-msgstr "HTML"
+msgid "Hum."
+msgstr "Độ ẩm"
 
 msgid "Humidity"
 msgstr "Độ ẩm"
 
-msgid "Humidity: {}%"
-msgstr "Độ ẩm: {}%"
-
 msgid "Humidity: %s%%"
 msgstr "Độ ẩm: %s%%"
+
+msgid "Humidity: {}%"
+msgstr "Độ ẩm: {}%"
 
 msgid "Hungary"
 msgstr "Hungary"
@@ -652,6 +644,14 @@ msgstr "Thông tin"
 
 msgid "Info - About"
 msgstr "Thông tin - Giới thiệu"
+
+msgid ""
+"Installer has a syntax error:\n"
+"%s"
+msgstr "Trình cài đặt có lỗi cú pháp:\n%s"
+
+msgid "Invalid installer file: %s"
+msgstr "Tệp cài đặt không hợp lệ: %s"
 
 msgid "Ireland"
 msgstr "Ireland"
@@ -701,6 +701,10 @@ msgstr "Nhẹ đến trung bình"
 msgid "Loading available maps..."
 msgstr "Đang tải bản đồ có sẵn..."
 
+#, fuzzy
+msgid "Loading legend..."
+msgstr "Đang tải ô..."
+
 msgid "Loading lunar phases..."
 msgstr "Đang tải các giai đoạn của mặt trăng..."
 
@@ -734,9 +738,6 @@ msgstr "Luxembourg"
 msgid "Magnitude: N/A"
 msgstr "Độ lớn: Không áp dụng"
 
-msgid "Map {} selected"
-msgstr "Bản đồ {} đã được chọn"
-
 msgid "Map & Tiles Loaded"
 msgstr "Đã tải bản đồ & ô"
 
@@ -745,6 +746,9 @@ msgstr "Đã tải bản đồ"
 
 msgid "Map server"
 msgstr "Máy chủ bản đồ"
+
+msgid "Map {} selected"
+msgstr "Bản đồ {} đã được chọn"
 
 msgid "Mecklenburg-Vorpommern"
 msgstr "Mecklenburg-Vorpommern"
@@ -776,6 +780,10 @@ msgstr "Trung Đông"
 msgid "Mild (10-20°C)"
 msgstr "Nhẹ (10-20°C)"
 
+#, fuzzy
+msgid "Min {} / Max {}"
+msgstr "Gió: {} km/h {}"
+
 msgid "Moderate"
 msgstr "Vừa phải"
 
@@ -785,14 +793,17 @@ msgstr "Trung bình (20-40 km/h)"
 msgid "Moderate rain"
 msgstr "Mưa vừa"
 
+msgid "Mon"
+msgstr "T2"
+
 msgid "Month"
 msgstr "Tháng"
 
-msgid "Moon details"
-msgstr "chi tiết mặt trăng"
-
 msgid "Moon Details"
 msgstr "Chi tiết mặt trăng"
+
+msgid "Moon details"
+msgstr "chi tiết mặt trăng"
 
 msgid "Moonrise: {}"
 msgstr "Trăng mọc: {}"
@@ -806,16 +817,19 @@ msgstr "Buổi sáng"
 msgid "Mostly clear"
 msgstr "Chủ yếu là rõ ràng"
 
-msgid "Move down"
-msgstr "Di chuyển xuống"
-
 msgid "Move Down"
 msgstr "Di chuyển xuống"
 
-msgid "Move up"
+msgid "Move Up"
 msgstr "Di chuyển lên"
 
-msgid "Move Up"
+msgid "Move down"
+msgstr "Di chuyển xuống"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Di chuyển lớp phủ (1-9/mũi tên)"
+
+msgid "Move up"
 msgstr "Di chuyển lên"
 
 msgid "N"
@@ -836,17 +850,26 @@ msgstr "Đã có phiên bản mới {version}."
 msgid "Next"
 msgstr "Kế tiếp"
 
-msgid "Next frame"
-msgstr "Khung tiếp theo"
-
 msgid "Next Image"
 msgstr "Hình ảnh tiếp theo"
+
+msgid "Next frame"
+msgstr "Khung tiếp theo"
 
 msgid "Next page"
 msgstr "Trang tiếp theo"
 
 msgid "Next time"
 msgstr "Lần sau"
+
+msgid "No Internet connection detected."
+msgstr "Không có kết nối Internet được phát hiện."
+
+msgid "No OSM tiles"
+msgstr "Không có ô OSM"
+
+msgid "No cities found locally for '%s'"
+msgstr "Không tìm thấy thành phố nào tại địa phương cho '%s'"
 
 msgid "No city selected"
 msgstr "Không có thành phố nào được chọn"
@@ -857,14 +880,8 @@ msgstr "Không có dữ liệu"
 msgid "No date available"
 msgstr "Không có ngày nào"
 
-msgid "No Internet connection detected."
-msgstr "Không có kết nối Internet được phát hiện."
-
 msgid "No location selected"
 msgstr "Không có vị trí nào được chọn"
-
-msgid "No OSM tiles"
-msgstr "Không có ô OSM"
 
 msgid "No specific legend available."
 msgstr "Không có truyền thuyết cụ thể có sẵn."
@@ -893,9 +910,6 @@ msgstr "Bắc Rhine-Westphalia"
 msgid "Norway"
 msgstr "Na Uy"
 
-msgid "Ok - Details"
-msgstr "Được - Chi tiết"
-
 msgid "OK - Ext Info"
 msgstr "OK - Thông tin mở rộng"
 
@@ -904,6 +918,12 @@ msgstr "Được rồi - Dự báo"
 
 msgid "OK - Open Map"
 msgstr "Được - Mở bản đồ"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: lưu EXIT: hủy"
+
+msgid "Ok - Details"
+msgstr "Được - Chi tiết"
 
 msgid "Open Keyboard"
 msgstr "Mở bàn phím"
@@ -947,19 +967,26 @@ msgstr "Mưa tuyết u ám và ẩm ướt"
 msgid "Overcast, thunderstorms with rain"
 msgstr "Trời u ám, có giông và mưa"
 
+msgid "Overlay position"
+msgstr "Vị trí lớp phủ"
+
+#, fuzzy
+msgid "Overlay: %s"
+msgstr "U ám"
+
 msgid "Overnight"
 msgstr "Qua đêm"
-
-msgid "Page down"
-msgstr "Trang xuống"
 
 msgid "Page Down"
 msgstr "Trang xuống"
 
-msgid "Page up"
+msgid "Page Up"
 msgstr "Trang lên"
 
-msgid "Page Up"
+msgid "Page down"
+msgstr "Trang xuống"
+
+msgid "Page up"
 msgstr "Trang lên"
 
 msgid "Pan down"
@@ -1022,6 +1049,9 @@ msgstr "Ba Lan"
 msgid "Portugal"
 msgstr "Bồ Đào Nha"
 
+msgid "Precip."
+msgstr "Mưa"
+
 msgid "Precipitation"
 msgstr "Sự kết tủa"
 
@@ -1040,12 +1070,6 @@ msgstr "Nhấn ĐỎ để tìm kiếm lại"
 msgid "Pressure"
 msgstr "Áp lực"
 
-msgid "Pressure: {}"
-msgstr "Áp lực: {}"
-
-msgid "Pressure: {} hPa"
-msgstr "Áp suất: {} hPa"
-
 msgid "Pressure: %s"
 msgstr "Áp suất: %s"
 
@@ -1055,17 +1079,23 @@ msgstr "Áp suất: %s hPa"
 msgid "Pressure: N/A"
 msgstr "Áp lực: Không áp dụng"
 
+msgid "Pressure: {}"
+msgstr "Áp lực: {}"
+
+msgid "Pressure: {} hPa"
+msgstr "Áp suất: {} hPa"
+
 msgid "Prev"
 msgstr "Trước đó"
 
 msgid "Previous"
 msgstr "Trước"
 
-msgid "Previous frame"
-msgstr "Khung trước"
-
 msgid "Previous Image"
 msgstr "Hình ảnh trước đó"
+
+msgid "Previous frame"
+msgstr "Khung trước"
 
 msgid "Previous page"
 msgstr "Trang trước"
@@ -1112,11 +1142,11 @@ msgstr "Mũi tên phải - Ngày hôm sau"
 msgid "Rise"
 msgstr "Tăng lên"
 
-msgid "Rise azimuth: {:.0f}°"
-msgstr "Góc phương vị tăng: {:.0f}°"
-
 msgid "Rise azimuth: N/A"
 msgstr "Tăng góc phương vị: N/A"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Góc phương vị tăng: {:.0f}°"
 
 msgid "Russia"
 msgstr "Nga"
@@ -1126,6 +1156,9 @@ msgstr "S"
 
 msgid "Saarland"
 msgstr "Saarland"
+
+msgid "Sat"
+msgstr "T7"
 
 msgid "Satellite Photos"
 msgstr "Ảnh vệ tinh"
@@ -1160,11 +1193,14 @@ msgstr "Tìm kiếm lần đầu tiên trực tuyến, nếu thất bại hãy s
 msgid "Search your City"
 msgstr "Tìm kiếm thành phố của bạn"
 
+msgid "Searching for '%s'..."
+msgstr "Đang tìm kiếm '%s'..."
+
 msgid "Select"
 msgstr "Lựa chọn"
 
-msgid "Select {} unit"
-msgstr "Chọn đơn vị {}"
+msgid "Select Region"
+msgstr "Chọn khu vực"
 
 msgid "Select a city"
 msgstr "Chọn một thành phố"
@@ -1172,23 +1208,23 @@ msgstr "Chọn một thành phố"
 msgid "Select a map with OK"
 msgstr "Chọn bản đồ bằng OK"
 
-msgid "Select Region"
-msgstr "Chọn khu vực"
-
 msgid "Select unit system"
 msgstr "Chọn hệ thống đơn vị"
 
 msgid "Select wind unit"
 msgstr "Chọn đơn vị gió"
 
+msgid "Select {} unit"
+msgstr "Chọn đơn vị {}"
+
 msgid "Selected hour details"
 msgstr "Chi tiết giờ đã chọn"
 
-msgid "Set azimuth: {:.0f}°"
-msgstr "Đặt góc phương vị: {:.0f}°"
-
 msgid "Set azimuth: N/A"
 msgstr "Đặt góc phương vị: N/A"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Đặt góc phương vị: {:.0f}°"
 
 msgid "Sets"
 msgstr "bộ"
@@ -1198,6 +1234,9 @@ msgstr "Hiển thị thông tin"
 
 msgid "Showers"
 msgstr "Mưa rào"
+
+msgid "Sky"
+msgstr "Bầu trời"
 
 msgid "Slovakia"
 msgstr "Slovakia"
@@ -1235,6 +1274,9 @@ msgstr "Ga tàu: {}"
 msgid "Strong (40-60 km/h)"
 msgstr "Mạnh (40-60 km/h)"
 
+msgid "Sun"
+msgstr "CN"
+
 msgid "Sunrise"
 msgstr "Bình minh"
 
@@ -1256,17 +1298,19 @@ msgstr "Ngôn ngữ mục tiêu"
 msgid "Temp"
 msgstr "Nhiệt độ"
 
+msgid "Temp."
+msgstr "Nhiệt độ"
+
 msgid "Temperature"
 msgstr "Nhiệt độ"
 
-msgid "Temperature: {}"
-msgstr "Nhiệt độ: {}"
+#, fuzzy
+msgid "Temperature Overlay"
+msgstr "Nhiệt độ"
 
-msgid "Temperature: {}{}"
-msgstr "Nhiệt độ: {}{}"
-
-msgid "Temperature: {}°C"
-msgstr "Nhiệt độ: {}°C"
+#, fuzzy
+msgid "Temperature overlay %s."
+msgstr "Nhiệt độ: %d%s"
 
 msgid "Temperature: %d%s"
 msgstr "Nhiệt độ: %d%s"
@@ -1277,14 +1321,29 @@ msgstr "Nhiệt độ: %s°C"
 msgid "Temperature: N/A"
 msgstr "Nhiệt độ: Không áp dụng"
 
+msgid "Temperature: {}"
+msgstr "Nhiệt độ: {}"
+
+msgid "Temperature: {}{}"
+msgstr "Nhiệt độ: {}{}"
+
+msgid "Temperature: {}°C"
+msgstr "Nhiệt độ: {}°C"
+
 msgid "Thanks {thanks} and other friends for suggestions"
 msgstr "Cảm ơn {thanks} và những người bạn khác đã gợi ý"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "Lớp phủ không hoạt động: khởi động lại GUI sau khi bật nó."
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr "Phiên bản từ xa ({remote}) cũ hơn phiên bản hiện tại ({current})."
 
 msgid "Thin upper cloud"
 msgstr "Đám mây phía trên mỏng"
+
+msgid "Thu"
+msgstr "T5"
 
 msgid "Thuringia"
 msgstr "Thuringia"
@@ -1316,20 +1375,32 @@ msgstr "Ngày mai"
 msgid "Transit (culmination): {}"
 msgstr "Quá cảnh (đỉnh cao): {}"
 
-msgid "Transit altitude: {:.0f}°"
-msgstr "Độ cao chuyển tuyến: {:.0f}°"
-
 msgid "Transit altitude: N/A"
 msgstr "Độ cao quá cảnh: Không áp dụng"
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "Độ cao chuyển tuyến: {:.0f}°"
 
 msgid "Translation Settings"
 msgstr "Cài đặt dịch"
 
+msgid "Transparency Settings"
+msgstr "Cài đặt minh bạch"
+
 msgid "Transparency level"
 msgstr "Mức độ minh bạch"
 
-msgid "Transparency Settings"
-msgstr "Cài đặt minh bạch"
+msgid "Tue"
+msgstr "T3"
+
+msgid "UV"
+msgstr "tia cực tím"
+
+msgid "UV Index"
+msgstr "Chỉ số UV"
+
+msgid "UV N/A"
+msgstr "UVN/A"
 
 msgid "Unhealthy"
 msgstr "Không tốt cho sức khỏe"
@@ -1364,14 +1435,20 @@ msgstr "Cập nhật hoàn tất. Vui lòng khởi động lại Enigma2."
 msgid "Updated {}"
 msgstr "Đã cập nhật {}"
 
-msgid "Updated: {}"
-msgstr "Đã cập nhật: {}"
-
 msgid "Updated: N/A"
 msgstr "Đã cập nhật: Không áp dụng"
 
+msgid "Updated: {}"
+msgstr "Đã cập nhật: {}"
+
 msgid "Updating..."
 msgstr "Đang cập nhật..."
+
+msgid "Use Google Translate"
+msgstr "Sử dụng Google Dịch"
+
+msgid "Use arrow keys to scroll"
+msgstr "Sử dụng các phím mũi tên để cuộn"
 
 msgid "Use ← → to change time | OK to exit"
 msgstr "Sử dụng ← → để thay đổi thời gian | Được rồi để thoát"
@@ -1382,26 +1459,8 @@ msgstr "Sử dụng ←/→/↑/↓ để di chuyển | Được rồi để tho
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "Sử dụng ▲/▼ để thay đổi, OK để chọn"
 
-msgid "Use arrow keys to scroll"
-msgstr "Sử dụng các phím mũi tên để cuộn"
-
-msgid "Use Google Translate"
-msgstr "Sử dụng Google Dịch"
-
 msgid "Using current time"
 msgstr "Sử dụng thời gian hiện tại"
-
-msgid "UV"
-msgstr "tia cực tím"
-
-msgid "UV Index"
-msgstr "Chỉ số UV"
-
-msgid "UV N/A"
-msgstr "UVN/A"
-
-msgid "v."
-msgstr "v."
 
 msgid "Very heavy rain"
 msgstr "Mưa rất to"
@@ -1418,11 +1477,11 @@ msgstr "Rất thấp"
 msgid "Very unhealthy"
 msgstr "Rất không tốt cho sức khỏe"
 
-msgid "Visibility: {} m"
-msgstr "Tầm nhìn: {} m"
-
 msgid "Visibility: %s m"
 msgstr "Mức độ hiển thị: %s m"
+
+msgid "Visibility: {} m"
+msgstr "Tầm nhìn: {} m"
 
 msgid "W"
 msgstr "W"
@@ -1451,11 +1510,11 @@ msgstr "Bản đồ thời tiết"
 msgid "Weather Maps"
 msgstr "Bản đồ thời tiết"
 
-msgid "Weather Maps (Wetterkontor)"
-msgstr "Bản đồ thời tiết (Wetterkontor)"
-
 msgid "Weather Maps & Satellite"
 msgstr "Bản đồ thời tiết & vệ tinh"
+
+msgid "Weather Maps (Wetterkontor)"
+msgstr "Bản đồ thời tiết (Wetterkontor)"
 
 msgid "Weather Maps Slideshow"
 msgstr "Trình chiếu bản đồ thời tiết"
@@ -1469,20 +1528,23 @@ msgstr "Thời tiết hôm nay"
 msgid "Weather tomorrow"
 msgstr "Thời tiết ngày mai"
 
+msgid "Wed"
+msgstr "T4"
+
 msgid "Weekly Forecast"
 msgstr "Dự báo hàng tuần"
 
 msgid "Wind"
 msgstr "Gió"
 
-msgid "Wind direction"
-msgstr "Hướng gió"
-
 msgid "Wind Direction today"
 msgstr "Hướng gió hôm nay"
 
 msgid "Wind Direction tomorrow"
 msgstr "Hướng gió ngày mai"
+
+msgid "Wind direction"
+msgstr "Hướng gió"
 
 msgid "Wind speed"
 msgstr "Tốc độ gió"
@@ -1493,15 +1555,6 @@ msgstr "Tốc độ gió {}"
 msgid "Wind speed: {:.1f} {}"
 msgstr "Tốc độ gió: {:.1f} {}"
 
-msgid "Wind: {}"
-msgstr "Gió: {}"
-
-msgid "Wind: {} {} {}"
-msgstr "Gió: {} {} {}"
-
-msgid "Wind: {} km/h {}"
-msgstr "Gió: {} km/h {}"
-
 msgid "Wind: %d %s %s"
 msgstr "Gió: %d %s %s"
 
@@ -1510,6 +1563,15 @@ msgstr "Gió: %s km/h %s"
 
 msgid "Wind: N/A"
 msgstr "Gió: Không áp dụng"
+
+msgid "Wind: {}"
+msgstr "Gió: {}"
+
+msgid "Wind: {} km/h {}"
+msgstr "Gió: {} km/h {}"
+
+msgid "Wind: {} {} {}"
+msgstr "Gió: {} {} {}"
 
 msgid "Window transparency"
 msgstr "Độ trong suốt của cửa sổ"
@@ -1530,50 +1592,82 @@ msgstr "Phóng to"
 msgid "Zoom Out"
 msgstr "Thu nhỏ"
 
+msgid "Zoom+"
+msgstr "Thu phóng+"
+
 msgid "Zoom-"
 msgstr "Phóng-"
 
 msgid "Zoom:"
 msgstr "Phóng:"
 
-msgid "Zoom+"
-msgstr "Thu phóng+"
+msgid "disable"
+msgstr "vô hiệu hóa"
 
-msgid "Mon"
-msgstr "T2"
+msgid "disabled"
+msgstr "tàn tật"
 
-msgid "Tue"
-msgstr "T3"
+msgid "enable"
+msgstr "cho phép"
 
-msgid "Wed"
-msgstr "T4"
+msgid "enabled"
+msgstr "đã bật"
 
-msgid "Thu"
-msgstr "T5"
+msgid "v."
+msgstr "v."
 
-msgid "Fri"
-msgstr "T6"
+msgid "{hours} h {mins} min"
+msgstr "{hours} giờ {mins} phút"
 
-msgid "Sat"
-msgstr "T7"
+#, fuzzy
+msgid "• BLUE to save as Home"
+msgstr "• BLUE để lưu dưới dạng Home\n"
 
-msgid "Sun"
-msgstr "CN"
+#, fuzzy
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH- để nhảy 500 thành phố\n"
 
-msgid "Hour"
-msgstr "Giờ"
+#, fuzzy
+msgid "• GREEN to save as Favorite 1"
+msgstr ""
+"• XANH để lưu làm 1\n"
+" yêu thích\n"
 
-msgid "Sky"
-msgstr "Bầu trời"
+#, fuzzy
+msgid "• OK to select city"
+msgstr "• OK để chọn thành phố\n"
 
-msgid "Temp."
-msgstr "Nhiệt độ"
+#, fuzzy
+msgid "• RED to open search keyboard"
+msgstr "• ĐỎ để mở bàn phím tìm kiếm\n"
 
-msgid "Feels"
-msgstr "Cảm giác"
+#, fuzzy
+msgid "• Use arrow keys to navigate"
+msgstr "• Sử dụng các phím mũi tên để điều hướng\n"
 
-msgid "Precip."
-msgstr "Mưa"
+#, fuzzy
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+"• VOL+/VOL- để nhảy 100 thành phố\n"
+"\n"
 
-msgid "Hum."
-msgstr "Độ ẩm"
+#, fuzzy
+msgid "• YELLOW to save as Favorite 2"
+msgstr ""
+"• VÀNG để lưu làm 2\n"
+" yêu thích\n"
+
+msgid "← Frame"
+msgstr "← Khung"
+
+#~ msgid "City list file not found!"
+#~ msgstr "Không tìm thấy tập tin danh sách thành phố!"
+
+#~ msgid "Configure Foreca API credentials"
+#~ msgstr "Định cấu hình thông tin xác thực API Foreca"
+
+#~ msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+#~ msgstr "Thông tin đăng nhập API Foreca chưa được định cấu hình. Vui lòng nhập chúng vào màn hình thiết lập."
+
+#~ msgid "Foreca One Setup"
+#~ msgstr "Thiết lập Foreca One"

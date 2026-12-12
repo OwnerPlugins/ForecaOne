@@ -13,53 +13,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "{hours} h {mins} min"
-msgstr "{hours} sa {mins} dk"
-
-msgid "• BLUE to save as Home\n"
-msgstr ""
-"• Home\n"
-" olarak kaydetmek için MAVİ\n"
-
-msgid "• CH+/CH- to jump 500 cities\n"
-msgstr "• 500 şehri atlamak için CH+/CH-\n"
-
-msgid "• GREEN to save as Favorite 1\n"
-msgstr ""
-"• Favori 1\n"
-" olarak kaydetmek için YEŞİL\n"
-
-msgid "• OK to select city\n"
-msgstr ""
-"• \n"
-" şehrini seçmek için Tamam\n"
-
-msgid "• RED to open search keyboard\n"
-msgstr "• Arama klavyesini açmak için KIRMIZI\n"
-
-msgid "• Use arrow keys to navigate\n"
-msgstr ""
-"• \n"
-"'de gezinmek için ok tuşlarını kullanın\n"
-
-msgid ""
-"• VOL+/VOL- to jump 100 cities\n"
-"\n"
-msgstr ""
-"• 100 şehir atlamak için VOL+/VOL-\n"
-"\n"
-
-msgid "• YELLOW to save as Favorite 2\n"
-msgstr "• Favori olarak kaydetmek için SARI 2\n"
-
-msgid "← Frame"
-msgstr "← Çerçeve"
-
 msgid "0 - Today"
 msgstr "0 - Bugün"
 
 msgid "1 - Today + 1 day"
 msgstr "1 - Bugün + 1 gün"
+
+msgid "1-9: quick position   Arrows: move"
+msgstr "1-9: hızlı konum Oklar: hareket ettir"
 
 msgid "2 - Today + 2 days"
 msgstr "2 - Bugün + 2 gün"
@@ -88,26 +49,9 @@ msgstr "8 - Bugün + 8 gün"
 msgid "9 - Today + 9 days"
 msgstr "9 - Bugün + 9 gün"
 
-msgid "Advanced"
-msgstr "Gelişmiş"
-
-msgid "Advanced Unit Settings"
-msgstr "Gelişmiş Birim Ayarları"
-
-msgid "Afternoon"
-msgstr "Öğleden sonra"
-
-msgid "Age since New Moon: {:.1f} days"
-msgstr "Yeni Ay'dan beri yaş: {:.1f} gün"
-
-msgid "Age: N/A"
-msgstr "Yaş: Yok"
-
-msgid "Angular diameter: {:.0f}″"
-msgstr "Açısal çap: {:.0f}″"
-
-msgid "Angular diameter: N/A"
-msgstr "Açısal çap: Yok"
+#, fuzzy
+msgid "API Settings"
+msgstr "API ayarlarını kaydet"
 
 msgid ""
 "API configuration file not found!\n"
@@ -136,14 +80,35 @@ msgstr "API şifresi"
 msgid "API user"
 msgstr "API kullanıcısı"
 
-msgid "Apparent magnitude: {:.2f}"
-msgstr "Görünen büyüklük: {:.2f}"
-
 msgid "AQI {}"
 msgstr "AQI {}"
 
 msgid "AQI: N/A"
 msgstr "AQI: Yok"
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+msgid "Advanced Unit Settings"
+msgstr "Gelişmiş Birim Ayarları"
+
+msgid "Afternoon"
+msgstr "Öğleden sonra"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "Yeni Ay'dan beri yaş: {:.1f} gün"
+
+msgid "Age: N/A"
+msgstr "Yaş: Yok"
+
+msgid "Angular diameter: N/A"
+msgstr "Açısal çap: Yok"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "Açısal çap: {:.0f}″"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "Görünen büyüklük: {:.2f}"
 
 msgid "Assign to Favorite 1"
 msgstr "Favori 1'e Ata"
@@ -217,18 +182,17 @@ msgstr "Güncellemeleri kontrol edin"
 msgid "Choose detail view"
 msgstr "Ayrıntı görünümünü seçin"
 
-msgid "City list file not found!"
-msgstr "Şehir listesi dosyası bulunamadı!"
-
 msgid "City Selection"
 msgstr "Şehir Seçimi"
 
-msgid ""
-"City Selection Help:\n"
-"\n"
+#, fuzzy
+msgid "City Selection Help:"
 msgstr ""
 "Şehir Seçimi Yardımı:\n"
 "\n"
+
+msgid "City list file not found! Press RED to search for your city online."
+msgstr "Şehir listesi dosyası bulunamadı! Şehrinizi çevrimiçi aramak için KIRMIZI tuşa basın."
 
 msgid "Cleanup Foreca One Temp Files?"
 msgstr "Foreca One Temp Dosyaları Temizlensin mi?"
@@ -275,14 +239,17 @@ msgstr "Bulutlu, gök gürültülü sağanak yağışlı"
 msgid "Cold (< 0°C)"
 msgstr "Soğuk (< 0°C)"
 
+msgid "Color Legend"
+msgstr "Renk Efsanesi"
+
+msgid "Color Selector"
+msgstr "Renk Seçici"
+
 msgid "Color data"
 msgstr "Renk verileri"
 
 msgid "Color legend"
 msgstr "Renk efsanesi"
-
-msgid "Color Legend"
-msgstr "Renk Efsanesi"
 
 msgid "Color name"
 msgstr "Renk adı"
@@ -290,20 +257,20 @@ msgstr "Renk adı"
 msgid "Color select"
 msgstr "Renk seçimi"
 
-msgid "Color Selector"
-msgstr "Renk Seçici"
-
 msgid "Condition: {}"
 msgstr "Durum: {}"
-
-msgid "Configure Foreca API credentials"
-msgstr "Foreca API kimlik bilgilerini yapılandırma"
 
 msgid "Continents Weather Maps"
 msgstr "Kıtalar Hava Haritaları"
 
 msgid "Cool (0-10°C)"
 msgstr "Soğuk (0-10°C)"
+
+msgid "Could not create temporary update file: %s"
+msgstr "Geçici güncelleme dosyası oluşturulamadı: %s"
+
+msgid "Could not download the installer: %s"
+msgstr "Yükleyici indirilemedi: %s"
 
 msgid "Could not fetch update information."
 msgstr "Güncelleme bilgileri getirilemedi."
@@ -316,6 +283,9 @@ msgstr "Tahmin verileri yüklenemedi"
 
 msgid "Could not parse version information."
 msgstr "Sürüm bilgileri ayrıştırılamadı."
+
+msgid "Could not validate installer: %s"
+msgstr "Yükleyici doğrulanamadı: %s"
 
 msgid "Current weather and forecast"
 msgstr "Güncel hava durumu ve tahmin"
@@ -371,14 +341,14 @@ msgstr "Mesafe"
 msgid "Distance {} km"
 msgstr "Mesafe {} km"
 
+msgid "Distance: %s"
+msgstr "Mesafe: %s"
+
 msgid "Distance: {}"
 msgstr "Mesafe: {}"
 
 msgid "Distance: {} km"
 msgstr "Mesafe: {} km"
-
-msgid "Distance: %s"
-msgstr "Mesafe: %s"
 
 msgid "Do you want to install it now?"
 msgstr "Şimdi yüklemek istiyor musunuz?"
@@ -462,11 +432,14 @@ msgstr "Favori 1"
 msgid "Favorite 2"
 msgstr "Favori 2"
 
+msgid "Favorites Details"
+msgstr "Favoriler Ayrıntıları"
+
 msgid "Favorites details"
 msgstr "Favori ayrıntıları"
 
-msgid "Favorites Details"
-msgstr "Favoriler Ayrıntıları"
+msgid "Feels"
+msgstr "Hissedilen"
 
 msgid "Feels like"
 msgstr "Gibi hissettiriyor"
@@ -477,15 +450,6 @@ msgstr "{} gibi geliyor"
 msgid "Feels like {}{}"
 msgstr "{}{} gibi geliyor"
 
-msgid "Feels like: {}"
-msgstr "Şöyle hissettiriyor: {}"
-
-msgid "Feels like: {}{}"
-msgstr "Şöyle hissettiriyor: {}{}"
-
-msgid "Feels like: {}°C"
-msgstr "Şuna benziyor: {}°C"
-
 msgid "Feels like: %d%s"
 msgstr "Şuna benziyor: %d%s"
 
@@ -494,6 +458,15 @@ msgstr "Şuna benziyor: %s°C"
 
 msgid "Feels like: N/A"
 msgstr "Şöyle hissettiriyor: Yok"
+
+msgid "Feels like: {}"
+msgstr "Şöyle hissettiriyor: {}"
+
+msgid "Feels like: {}{}"
+msgstr "Şöyle hissettiriyor: {}{}"
+
+msgid "Feels like: {}°C"
+msgstr "Şuna benziyor: {}°C"
 
 msgid "Finland"
 msgstr "Finlandiya"
@@ -504,20 +477,17 @@ msgstr "İlk Çeyrek"
 msgid "Fog"
 msgstr "Sis"
 
-msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
-msgstr "Foreca API kimlik bilgileri henüz yapılandırılmadı. Lütfen bunları kurulum ekranına girin."
+msgid "Foreca API Setup"
+msgstr "Foreca API Kurulumu"
+
+msgid "Foreca API credentials are not configured. The plugin will run in free mode. You can add credentials later from Menu -> API Settings."
+msgstr "Foreca API kimlik bilgileri yapılandırılmamış. Eklenti serbest modda çalışacaktır. Kimlik bilgilerini daha sonra Menü -> API Ayarları'ndan ekleyebilirsiniz."
 
 msgid "Foreca API settings saved successfully."
 msgstr "Foreca API ayarları başarıyla kaydedildi."
 
-msgid "Foreca API Setup"
-msgstr "Foreca API Kurulumu"
-
 msgid "Foreca One"
 msgstr "Foreca Bir"
-
-msgid "Foreca One | Map {}"
-msgstr "Foreca Bir | Harita {}"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Foreca One Canlı Haritalar (API)"
@@ -528,17 +498,26 @@ msgstr "Foreca One Menü"
 msgid "Foreca One No stations found"
 msgstr "Foreca One İstasyon bulunamadı"
 
-msgid "Foreca One Setup"
-msgstr "Foreca One Kurulumu"
-
 msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Foreca One İstasyonları: Yakınlarda {} istasyon ({})"
+
+msgid "Foreca One Weather Forecast"
+msgstr "Foreca One Hava Durumu Tahmini"
 
 msgid "Foreca One Weather and Forecast ver. %s"
 msgstr "Foreca One Hava Durumu ve Tahmin ver. %S"
 
-msgid "Foreca One Weather Forecast"
-msgstr "Foreca One Hava Durumu Tahmini"
+msgid "Foreca One | Map {}"
+msgstr "Foreca Bir | Harita {}"
+
+msgid "Forecast for {}"
+msgstr "{} için tahmin"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "'%s' için yerel olarak %d şehir bulundu"
+
+msgid "Found %d cities online for '%s'"
+msgstr "'%s' için çevrimiçi %d şehir bulundu"
 
 msgid "Frame →"
 msgstr "Çerçeve →"
@@ -548,6 +527,9 @@ msgstr "Çerçeve: {}"
 
 msgid "France"
 msgstr "Fransa"
+
+msgid "Fri"
+msgstr "Cum"
 
 msgid "Full Moon"
 msgstr "Dolunay"
@@ -582,6 +564,9 @@ msgstr "Rüzgar {}"
 msgid "Gust: {:.1f} {}"
 msgstr "Rüzgar: {:.1f} {}"
 
+msgid "HTML"
+msgstr "HTML"
+
 msgid "Hamburg"
 msgstr "Hamburg"
 
@@ -609,20 +594,23 @@ msgstr "Ev"
 msgid "Hot (30-40°C)"
 msgstr "Sıcak (30-40°C)"
 
+msgid "Hour"
+msgstr "Saat"
+
 msgid "Hour Details"
 msgstr "Saat Detayları"
 
-msgid "HTML"
-msgstr "HTML"
+msgid "Hum."
+msgstr "Nem"
 
 msgid "Humidity"
 msgstr "Nem"
 
-msgid "Humidity: {}%"
-msgstr "Nem: %{}"
-
 msgid "Humidity: %s%%"
 msgstr "Nem: %s%%"
+
+msgid "Humidity: {}%"
+msgstr "Nem: %{}"
 
 msgid "Hungary"
 msgstr "Macaristan"
@@ -656,6 +644,14 @@ msgstr "Bilgi"
 
 msgid "Info - About"
 msgstr "Bilgi - Hakkında"
+
+msgid ""
+"Installer has a syntax error:\n"
+"%s"
+msgstr "Yükleyicide bir sözdizimi hatası var:\n%s"
+
+msgid "Invalid installer file: %s"
+msgstr "Geçersiz yükleyici dosyası: %s"
 
 msgid "Ireland"
 msgstr "İrlanda"
@@ -705,6 +701,10 @@ msgstr "Hafif ila orta"
 msgid "Loading available maps..."
 msgstr "Mevcut haritalar yükleniyor..."
 
+#, fuzzy
+msgid "Loading legend..."
+msgstr "Döşemeler yükleniyor..."
+
 msgid "Loading lunar phases..."
 msgstr "Ay evreleri yükleniyor..."
 
@@ -738,9 +738,6 @@ msgstr "Lüksemburg"
 msgid "Magnitude: N/A"
 msgstr "Büyüklük: Yok"
 
-msgid "Map {} selected"
-msgstr "{} haritası seçildi"
-
 msgid "Map & Tiles Loaded"
 msgstr "Harita ve Parçalar Yüklendi"
 
@@ -749,6 +746,9 @@ msgstr "Harita yüklendi"
 
 msgid "Map server"
 msgstr "Harita sunucusu"
+
+msgid "Map {} selected"
+msgstr "{} haritası seçildi"
 
 msgid "Mecklenburg-Vorpommern"
 msgstr "Mecklenburg-Vorpommern"
@@ -780,6 +780,10 @@ msgstr "Orta Doğu"
 msgid "Mild (10-20°C)"
 msgstr "Hafif (10-20°C)"
 
+#, fuzzy
+msgid "Min {} / Max {}"
+msgstr "Rüzgar: {} km/sa {}"
+
 msgid "Moderate"
 msgstr "Ilıman"
 
@@ -789,14 +793,17 @@ msgstr "Orta (20-40 km/saat)"
 msgid "Moderate rain"
 msgstr "Orta şiddette yağmur"
 
+msgid "Mon"
+msgstr "Pzt"
+
 msgid "Month"
 msgstr "Ay"
 
-msgid "Moon details"
-msgstr "Ay ayrıntıları"
-
 msgid "Moon Details"
 msgstr "Ay Detayları"
+
+msgid "Moon details"
+msgstr "Ay ayrıntıları"
 
 msgid "Moonrise: {}"
 msgstr "Ayın doğuşu: {}"
@@ -810,17 +817,20 @@ msgstr "Sabah"
 msgid "Mostly clear"
 msgstr "Çoğunlukla açık"
 
-msgid "Move down"
-msgstr "Aşağı taşı"
-
 msgid "Move Down"
 msgstr "Aşağı Taşı"
 
-msgid "Move up"
-msgstr "Yukarı taşı"
-
 msgid "Move Up"
 msgstr "Yukarı Taşı"
+
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+msgid "Move the overlay (1-9 / arrows)"
+msgstr "Kaplamayı hareket ettirin (1-9 / oklar)"
+
+msgid "Move up"
+msgstr "Yukarı taşı"
 
 msgid "N"
 msgstr "N"
@@ -840,17 +850,26 @@ msgstr "Yeni sürüm {version} mevcut."
 msgid "Next"
 msgstr "Sonraki"
 
-msgid "Next frame"
-msgstr "Sonraki kare"
-
 msgid "Next Image"
 msgstr "Sonraki Resim"
+
+msgid "Next frame"
+msgstr "Sonraki kare"
 
 msgid "Next page"
 msgstr "Sonraki sayfa"
 
 msgid "Next time"
 msgstr "Bir dahaki sefer"
+
+msgid "No Internet connection detected."
+msgstr "İnternet bağlantısı algılanmadı."
+
+msgid "No OSM tiles"
+msgstr "OSM döşemesi yok"
+
+msgid "No cities found locally for '%s'"
+msgstr "'%s' için yerel olarak şehir bulunamadı"
 
 msgid "No city selected"
 msgstr "Şehir seçilmedi"
@@ -861,14 +880,8 @@ msgstr "Veri yok"
 msgid "No date available"
 msgstr "Tarih mevcut değil"
 
-msgid "No Internet connection detected."
-msgstr "İnternet bağlantısı algılanmadı."
-
 msgid "No location selected"
 msgstr "Konum seçilmedi"
-
-msgid "No OSM tiles"
-msgstr "OSM döşemesi yok"
 
 msgid "No specific legend available."
 msgstr "Belirli bir efsane mevcut değildir."
@@ -897,9 +910,6 @@ msgstr "Kuzey Ren-Vestfalya"
 msgid "Norway"
 msgstr "Norveç"
 
-msgid "Ok - Details"
-msgstr "Tamam - Ayrıntılar"
-
 msgid "OK - Ext Info"
 msgstr "Tamam - Dahili Bilgi"
 
@@ -908,6 +918,12 @@ msgstr "Tamam - Tahmin"
 
 msgid "OK - Open Map"
 msgstr "Tamam - Haritayı Aç"
+
+msgid "OK: save   EXIT: cancel"
+msgstr "OK: kaydet EXIT: iptal et"
+
+msgid "Ok - Details"
+msgstr "Tamam - Ayrıntılar"
 
 msgid "Open Keyboard"
 msgstr "Klavyeyi Aç"
@@ -951,20 +967,27 @@ msgstr "Bulutlu ve ıslak kar yağışı"
 msgid "Overcast, thunderstorms with rain"
 msgstr "Çok bulutlu, gök gürültülü sağanak yağışlı"
 
+msgid "Overlay position"
+msgstr "Kaplama konumu"
+
+#, fuzzy
+msgid "Overlay: %s"
+msgstr "Bulutlu"
+
 msgid "Overnight"
 msgstr "Gecelik"
-
-msgid "Page down"
-msgstr "Sayfa aşağı"
 
 msgid "Page Down"
 msgstr "Sayfa Aşağı"
 
-msgid "Page up"
-msgstr "Sayfa yukarı"
-
 msgid "Page Up"
 msgstr "Sayfa Yukarı"
+
+msgid "Page down"
+msgstr "Sayfa aşağı"
+
+msgid "Page up"
+msgstr "Sayfa yukarı"
 
 msgid "Pan down"
 msgstr "Aşağı kaydır"
@@ -1026,6 +1049,9 @@ msgstr "Polonya"
 msgid "Portugal"
 msgstr "Portekiz"
 
+msgid "Precip."
+msgstr "Yağış"
+
 msgid "Precipitation"
 msgstr "Yağış"
 
@@ -1044,12 +1070,6 @@ msgstr "Tekrar aramak için KIRMIZI'ya basın"
 msgid "Pressure"
 msgstr "Basınç"
 
-msgid "Pressure: {}"
-msgstr "Basınç: {}"
-
-msgid "Pressure: {} hPa"
-msgstr "Basınç: {} hPa"
-
 msgid "Pressure: %s"
 msgstr "Basınç: %s"
 
@@ -1059,17 +1079,23 @@ msgstr "Basınç: %s hPa"
 msgid "Pressure: N/A"
 msgstr "Basınç: Yok"
 
+msgid "Pressure: {}"
+msgstr "Basınç: {}"
+
+msgid "Pressure: {} hPa"
+msgstr "Basınç: {} hPa"
+
 msgid "Prev"
 msgstr "Önceki"
 
 msgid "Previous"
 msgstr "Öncesi"
 
-msgid "Previous frame"
-msgstr "Önceki çerçeve"
-
 msgid "Previous Image"
 msgstr "Önceki Resim"
+
+msgid "Previous frame"
+msgstr "Önceki çerçeve"
 
 msgid "Previous page"
 msgstr "Önceki sayfa"
@@ -1116,11 +1142,11 @@ msgstr "Sağ ok - Ertesi gün"
 msgid "Rise"
 msgstr "Yükselmek"
 
-msgid "Rise azimuth: {:.0f}°"
-msgstr "Azimut yükselişi: {:.0f}°"
-
 msgid "Rise azimuth: N/A"
 msgstr "Azimut yükselişi: Yok"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Azimut yükselişi: {:.0f}°"
 
 msgid "Russia"
 msgstr "Rusya"
@@ -1130,6 +1156,9 @@ msgstr "S"
 
 msgid "Saarland"
 msgstr "Saarland"
+
+msgid "Sat"
+msgstr "Cmt"
 
 msgid "Satellite Photos"
 msgstr "Uydu Fotoğrafları"
@@ -1164,11 +1193,14 @@ msgstr "Arama ilk önce çevrimiçi olarak dener, başarısız olursa yerel list
 msgid "Search your City"
 msgstr "Şehrinizi arayın"
 
+msgid "Searching for '%s'..."
+msgstr "'%s' aranıyor..."
+
 msgid "Select"
 msgstr "Seçme"
 
-msgid "Select {} unit"
-msgstr "{} birimi seç"
+msgid "Select Region"
+msgstr "Bölge Seçin"
 
 msgid "Select a city"
 msgstr "Bir şehir seçin"
@@ -1176,23 +1208,23 @@ msgstr "Bir şehir seçin"
 msgid "Select a map with OK"
 msgstr "OK ile bir harita seçin"
 
-msgid "Select Region"
-msgstr "Bölge Seçin"
-
 msgid "Select unit system"
 msgstr "Birim sistemini seçin"
 
 msgid "Select wind unit"
 msgstr "Rüzgar ünitesini seçin"
 
+msgid "Select {} unit"
+msgstr "{} birimi seç"
+
 msgid "Selected hour details"
 msgstr "Seçilen saat ayrıntıları"
 
-msgid "Set azimuth: {:.0f}°"
-msgstr "Azimutu ayarlayın: {:.0f}°"
-
 msgid "Set azimuth: N/A"
 msgstr "Azimutu ayarla: Yok"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Azimutu ayarlayın: {:.0f}°"
 
 msgid "Sets"
 msgstr "Setler"
@@ -1202,6 +1234,9 @@ msgstr "Bilgileri göster"
 
 msgid "Showers"
 msgstr "Duşlar"
+
+msgid "Sky"
+msgstr "Gökyüzü"
 
 msgid "Slovakia"
 msgstr "Slovakya"
@@ -1239,6 +1274,9 @@ msgstr "İstasyon: {}"
 msgid "Strong (40-60 km/h)"
 msgstr "Güçlü (40-60 km/saat)"
 
+msgid "Sun"
+msgstr "Paz"
+
 msgid "Sunrise"
 msgstr "Gündoğumu"
 
@@ -1260,17 +1298,19 @@ msgstr "Hedef Dil"
 msgid "Temp"
 msgstr "Sıcaklık"
 
+msgid "Temp."
+msgstr "Sıc."
+
 msgid "Temperature"
 msgstr "Sıcaklık"
 
-msgid "Temperature: {}"
-msgstr "Sıcaklık: {}"
+#, fuzzy
+msgid "Temperature Overlay"
+msgstr "Sıcaklık"
 
-msgid "Temperature: {}{}"
-msgstr "Sıcaklık: {}{}"
-
-msgid "Temperature: {}°C"
-msgstr "Sıcaklık: {}°C"
+#, fuzzy
+msgid "Temperature overlay %s."
+msgstr "Sıcaklık: %d%s"
 
 msgid "Temperature: %d%s"
 msgstr "Sıcaklık: %d%s"
@@ -1281,14 +1321,29 @@ msgstr "Sıcaklık: %s°C"
 msgid "Temperature: N/A"
 msgstr "Sıcaklık: Yok"
 
+msgid "Temperature: {}"
+msgstr "Sıcaklık: {}"
+
+msgid "Temperature: {}{}"
+msgstr "Sıcaklık: {}{}"
+
+msgid "Temperature: {}°C"
+msgstr "Sıcaklık: {}°C"
+
 msgid "Thanks {thanks} and other friends for suggestions"
 msgstr "Önerileri için {thanks} ve diğer arkadaşlara teşekkürler"
+
+msgid "The overlay is not active: restart the GUI after enabling it."
+msgstr "Yer paylaşımı etkin değil: etkinleştirdikten sonra GUI'yi yeniden başlatın."
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
 msgstr "Uzak sürüm ({remote}), geçerli sürümden ({current}) daha eski."
 
 msgid "Thin upper cloud"
 msgstr "İnce üst bulut"
+
+msgid "Thu"
+msgstr "Per"
 
 msgid "Thuringia"
 msgstr "Thüringen"
@@ -1320,20 +1375,32 @@ msgstr "Yarın"
 msgid "Transit (culmination): {}"
 msgstr "Transit (doruk noktası): {}"
 
-msgid "Transit altitude: {:.0f}°"
-msgstr "Transit yüksekliği: {:.0f}°"
-
 msgid "Transit altitude: N/A"
 msgstr "Geçiş yüksekliği: Yok"
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "Transit yüksekliği: {:.0f}°"
 
 msgid "Translation Settings"
 msgstr "Çeviri Ayarları"
 
+msgid "Transparency Settings"
+msgstr "Şeffaflık Ayarları"
+
 msgid "Transparency level"
 msgstr "Şeffaflık düzeyi"
 
-msgid "Transparency Settings"
-msgstr "Şeffaflık Ayarları"
+msgid "Tue"
+msgstr "Sal"
+
+msgid "UV"
+msgstr "UV"
+
+msgid "UV Index"
+msgstr "UV İndeksi"
+
+msgid "UV N/A"
+msgstr "UV Yok"
 
 msgid "Unhealthy"
 msgstr "Sağlıksız"
@@ -1368,14 +1435,20 @@ msgstr "Güncelleme tamamlandı. Lütfen Enigma2'yi yeniden başlatın."
 msgid "Updated {}"
 msgstr "{} güncellendi"
 
-msgid "Updated: {}"
-msgstr "Güncellendi: {}"
-
 msgid "Updated: N/A"
 msgstr "Güncellendi: Yok"
 
+msgid "Updated: {}"
+msgstr "Güncellendi: {}"
+
 msgid "Updating..."
 msgstr "Güncelleniyor..."
+
+msgid "Use Google Translate"
+msgstr "Google Çeviri'yi kullanın"
+
+msgid "Use arrow keys to scroll"
+msgstr "Kaydırmak için ok tuşlarını kullanın"
 
 msgid "Use ← → to change time | OK to exit"
 msgstr "Saati değiştirmek için ← → kullanın | çıkmak için tamam"
@@ -1386,26 +1459,8 @@ msgstr "Taşımak için ←/→/↑/↓ tuşlarını kullanın | çıkmak için 
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "Değiştirmek için ▲/▼ tuşunu kullanın, seçmek için Tamam'ı kullanın"
 
-msgid "Use arrow keys to scroll"
-msgstr "Kaydırmak için ok tuşlarını kullanın"
-
-msgid "Use Google Translate"
-msgstr "Google Çeviri'yi kullanın"
-
 msgid "Using current time"
 msgstr "Şimdiki zamanı kullanma"
-
-msgid "UV"
-msgstr "UV"
-
-msgid "UV Index"
-msgstr "UV İndeksi"
-
-msgid "UV N/A"
-msgstr "UV Yok"
-
-msgid "v."
-msgstr "v."
 
 msgid "Very heavy rain"
 msgstr "Çok şiddetli yağmur"
@@ -1422,11 +1477,11 @@ msgstr "Çok düşük"
 msgid "Very unhealthy"
 msgstr "Çok sağlıksız"
 
-msgid "Visibility: {} m"
-msgstr "Görünürlük: {} m"
-
 msgid "Visibility: %s m"
 msgstr "Görünürlük: %s m"
+
+msgid "Visibility: {} m"
+msgstr "Görünürlük: {} m"
 
 msgid "W"
 msgstr "K"
@@ -1455,11 +1510,11 @@ msgstr "Hava Durumu Haritası"
 msgid "Weather Maps"
 msgstr "Hava Haritaları"
 
-msgid "Weather Maps (Wetterkontor)"
-msgstr "Hava Haritaları (Wetterkontor)"
-
 msgid "Weather Maps & Satellite"
 msgstr "Hava Haritaları ve Uydu"
+
+msgid "Weather Maps (Wetterkontor)"
+msgstr "Hava Haritaları (Wetterkontor)"
 
 msgid "Weather Maps Slideshow"
 msgstr "Hava Durumu Haritaları Slayt Gösterisi"
@@ -1473,20 +1528,23 @@ msgstr "Bugünkü hava durumu"
 msgid "Weather tomorrow"
 msgstr "Yarın hava durumu"
 
+msgid "Wed"
+msgstr "Çar"
+
 msgid "Weekly Forecast"
 msgstr "Haftalık Tahmin"
 
 msgid "Wind"
 msgstr "Rüzgâr"
 
-msgid "Wind direction"
-msgstr "Rüzgar yönü"
-
 msgid "Wind Direction today"
 msgstr "Bugünkü Rüzgar Yönü"
 
 msgid "Wind Direction tomorrow"
 msgstr "Yarın Rüzgar Yönü"
+
+msgid "Wind direction"
+msgstr "Rüzgar yönü"
 
 msgid "Wind speed"
 msgstr "Rüzgar hızı"
@@ -1497,15 +1555,6 @@ msgstr "Rüzgar hızı {}"
 msgid "Wind speed: {:.1f} {}"
 msgstr "Rüzgar hızı: {:.1f} {}"
 
-msgid "Wind: {}"
-msgstr "Rüzgâr: {}"
-
-msgid "Wind: {} {} {}"
-msgstr "Rüzgâr: {} {} {}"
-
-msgid "Wind: {} km/h {}"
-msgstr "Rüzgar: {} km/sa {}"
-
 msgid "Wind: %d %s %s"
 msgstr "Rüzgar: %d %s %s"
 
@@ -1514,6 +1563,15 @@ msgstr "Rüzgar: %s km/sa %s"
 
 msgid "Wind: N/A"
 msgstr "Rüzgar: Yok"
+
+msgid "Wind: {}"
+msgstr "Rüzgâr: {}"
+
+msgid "Wind: {} km/h {}"
+msgstr "Rüzgar: {} km/sa {}"
+
+msgid "Wind: {} {} {}"
+msgstr "Rüzgâr: {} {} {}"
 
 msgid "Window transparency"
 msgstr "Pencere şeffaflığı"
@@ -1534,50 +1592,86 @@ msgstr "Yakınlaştır"
 msgid "Zoom Out"
 msgstr "Uzaklaştır"
 
+msgid "Zoom+"
+msgstr "Yakınlaştır+"
+
 msgid "Zoom-"
 msgstr "Yakınlaştır-"
 
 msgid "Zoom:"
 msgstr "Yakınlaştır:"
 
-msgid "Zoom+"
-msgstr "Yakınlaştır+"
+msgid "disable"
+msgstr "devre dışı bırakmak"
 
-msgid "Mon"
-msgstr "Pzt"
+msgid "disabled"
+msgstr "engelli"
 
-msgid "Tue"
-msgstr "Sal"
+msgid "enable"
+msgstr "olanak vermek"
 
-msgid "Wed"
-msgstr "Çar"
+msgid "enabled"
+msgstr "etkinleştirilmiş"
 
-msgid "Thu"
-msgstr "Per"
+msgid "v."
+msgstr "v."
 
-msgid "Fri"
-msgstr "Cum"
+msgid "{hours} h {mins} min"
+msgstr "{hours} sa {mins} dk"
 
-msgid "Sat"
-msgstr "Cmt"
+#, fuzzy
+msgid "• BLUE to save as Home"
+msgstr ""
+"• Home\n"
+" olarak kaydetmek için MAVİ\n"
 
-msgid "Sun"
-msgstr "Paz"
+#, fuzzy
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• 500 şehri atlamak için CH+/CH-\n"
 
-msgid "Hour"
-msgstr "Saat"
+#, fuzzy
+msgid "• GREEN to save as Favorite 1"
+msgstr ""
+"• Favori 1\n"
+" olarak kaydetmek için YEŞİL\n"
 
-msgid "Sky"
-msgstr "Gökyüzü"
+#, fuzzy
+msgid "• OK to select city"
+msgstr ""
+"• \n"
+" şehrini seçmek için Tamam\n"
 
-msgid "Temp."
-msgstr "Sıc."
+#, fuzzy
+msgid "• RED to open search keyboard"
+msgstr "• Arama klavyesini açmak için KIRMIZI\n"
 
-msgid "Feels"
-msgstr "Hissedilen"
+#, fuzzy
+msgid "• Use arrow keys to navigate"
+msgstr ""
+"• \n"
+"'de gezinmek için ok tuşlarını kullanın\n"
 
-msgid "Precip."
-msgstr "Yağış"
+#, fuzzy
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr ""
+"• 100 şehir atlamak için VOL+/VOL-\n"
+"\n"
 
-msgid "Hum."
-msgstr "Nem"
+#, fuzzy
+msgid "• YELLOW to save as Favorite 2"
+msgstr "• Favori olarak kaydetmek için SARI 2\n"
+
+msgid "← Frame"
+msgstr "← Çerçeve"
+
+#~ msgid "City list file not found!"
+#~ msgstr "Şehir listesi dosyası bulunamadı!"
+
+#~ msgid "Configure Foreca API credentials"
+#~ msgstr "Foreca API kimlik bilgilerini yapılandırma"
+
+#~ msgid "Foreca API credentials are not configured yet. Please enter them in the setup screen."
+#~ msgstr "Foreca API kimlik bilgileri henüz yapılandırılmadı. Lütfen bunları kurulum ekranına girin."
+
+#~ msgid "Foreca One Setup"
+#~ msgstr "Foreca One Kurulumu"
