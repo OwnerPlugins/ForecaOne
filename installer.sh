@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='1.4.1'
-changelog='v1.4.1 - fix flicker on OpenPLi:\n- Each icon frame decoded only once, no redraw when image or color did not change\n- No more full-screen redraws after each update (home, moon, theme)\n- Overlay redrawn only when temperature, city or icon change\n- OpenPLi detected automatically: static weather/wind icons and clock without seconds'
+version='1.4.2'
+changelog='v1.4.2 - animations back on OpenPLi:\n- Weather and wind icons animated again on every image\n- Flicker fix based on frames cached in memory and no redraw when nothing changed\n- Clock with seconds restored'
 TMPPATH=/tmp/ForecaOne-install
 FILEPATH=/tmp/ForecaOne-main.tar.gz
 

@@ -17,7 +17,6 @@ from Screens.HelpMenu import HelpableScreen
 
 from . import (
     set_pixmap,
-    anti_flicker_enabled,
     _,
     PLUGIN_PATH,
     load_skin_for_class,
@@ -127,13 +126,6 @@ class HourDetailView(Screen, HelpableScreen):
         if DEBUG:
             print(
                 f"[HourDetail] Starting animation for {widget_name}, {len(frames)} frames")
-        if anti_flicker_enabled() and frames:
-            # static icon instead of 5 redraws per second (OpenPLi flicker)
-            if widget_name in self:
-                set_pixmap(self[widget_name], frames[0])
-            if widget_name in self._animations:
-                self._animations[widget_name]["running"] = False
-            return
         if widget_name not in self._animations:
             self._animations[widget_name] = {
                 "frames": [], "current": 0, "running": False}

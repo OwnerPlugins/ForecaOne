@@ -144,7 +144,7 @@ if not hasattr(config.plugins.foreca, 'target_language'):
     config.plugins.foreca.target_language = ConfigSelection(
         choices=LANGUAGE_CHOICES, default='auto')
 
-__version__ = "1.4.1"
+__version__ = "1.4.2"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
@@ -725,41 +725,12 @@ DEFAULT_SYSTEM_FILES = ("color_database.txt", "new_city.cfg",
 # Every redraw of a widget that sits on a semi-transparent panel repaints
 # the panel first and the widget after: with animated icons (5 frames/s,
 # each decoded again from disk) and a clock with seconds this is visible
-# as flicker on OpenPLi. Helpers used by all screens:
-#   * get_cached_pixmap(): each PNG is decoded once, then reused
+# as flicker on OpenPLi. Helpers used by all screens (animations stay on):
+#   * get_cached_pixmap(): each PNG/frame is decoded once, then reused
 #   * set_pixmap(): no redraw when the widget already shows that image
-#   * anti_flicker_enabled(): on OpenPLi only, static icons instead of
-#     animations and a clock without seconds (automatic, no setting)
+#   * set_background_color(): no redraw when the color did not change
 _PIXMAP_CACHE = {}
 _PIXMAP_CACHE_MAX = 400
-_IS_OPENPLI = None
-
-
-def is_openpli():
-    global _IS_OPENPLI
-    if _IS_OPENPLI is None:
-        found = False
-        try:
-            from Components.SystemInfo import BoxInfo
-            found = "openpli" in str(BoxInfo.getItem("distro", "")).lower()
-        except Exception:
-            pass
-        if not found:
-            for path in ("/etc/issue", "/etc/image-version"):
-                try:
-                    with open(path, "r") as f:
-                        if "openpli" in f.read().lower():
-                            found = True
-                            break
-                except Exception:
-                    pass
-        _IS_OPENPLI = found
-    return _IS_OPENPLI
-
-
-def anti_flicker_enabled():
-    """Static icons and clock without seconds: automatic on OpenPLi."""
-    return is_openpli()
 
 
 def get_cached_pixmap(path):

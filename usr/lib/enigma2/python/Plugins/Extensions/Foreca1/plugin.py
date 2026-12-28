@@ -49,7 +49,6 @@ from . import (
     HEADERS,
     set_pixmap,
     set_background_color,
-    anti_flicker_enabled,
 )
 
 from .city_panel import CityPanel4
@@ -1645,11 +1644,6 @@ class Foreca_Preview(Screen, HelpableScreen):
         if self.weather_anim_running:
             self.weather_anim_timer.stop()
             self.weather_anim_running = False
-        if anti_flicker_enabled() and frames:
-            # static icon: no redraw 5 times per second
-            set_pixmap(self["icon_weather"], frames[0])
-            self.weather_anim_frames = []
-            return
         self.weather_anim_frames = frames
         self.weather_anim_current = 0
         self.weather_anim_running = True
@@ -1668,10 +1662,6 @@ class Foreca_Preview(Screen, HelpableScreen):
         if self.wind_anim_running:
             self.wind_anim_timer.stop()
             self.wind_anim_running = False
-        if anti_flicker_enabled() and frames:
-            set_pixmap(self["icon_wind_direction"], frames[0])
-            self.wind_anim_frames = []
-            return
         self.wind_anim_frames = frames
         self.wind_anim_current = 0
         self.wind_anim_running = True
@@ -1696,10 +1686,6 @@ class Foreca_Preview(Screen, HelpableScreen):
         if self.windspeed_anim_running:
             self.windspeed_anim_timer.stop()
             self.windspeed_anim_running = False
-        if anti_flicker_enabled() and frames:
-            set_pixmap(self["icon_wind_speed"], frames[0])
-            self.windspeed_anim_frames = []
-            return
         self.windspeed_anim_frames = frames
         self.windspeed_anim_current = 0
         self.windspeed_anim_running = True
@@ -2499,7 +2485,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         # Anti-flicker: no seconds -> one redraw per minute instead of one
         # per second over the semi-transparent header
         time_str = now.strftime(
-            "%H:%M" if anti_flicker_enabled() else "%H:%M:%S")
+            "%H:%M:%S")
         if time_str != getattr(self, "_last_time_str", None):
             self._last_time_str = time_str
             self["current_time"].setText(time_str)

@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Enigma2-Plugin-orange.svg" alt="Enigma2 Plugin">
   </a>
   <a href="https://github.com/Belfagor2005/ForecaOne">
-    <img src="https://img.shields.io/badge/Version-1.4.1-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.4.2-blue.svg" alt="Version">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
     <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License">
@@ -465,9 +465,10 @@ Shows version, authors and credits.
 
 ## Flicker on OpenPLi
 
-On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker. The plugin handles it by itself, no setting needed:
-- on every image: each icon frame is decoded only once, an image or a color that did not change is never redrawn, no more full-screen redraws after each update;
-- on **OpenPLi** (detected automatically): weather and wind icons are static instead of animated, and the clock shows hours and minutes only (one redraw per minute).
+On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker. The plugin handles it by itself, with animations kept:
+- each icon/animation frame is decoded only once and kept in memory, then reused;
+- an image or a color that did not change is never redrawn;
+- no more full-screen redraws after each update.
 
 ## Custom Skins
 
@@ -561,6 +562,10 @@ An example file `api_config.txt.example` is created automatically in `/etc/enigm
 - The lunar calendar computes phases for 12 months. On older boxes this can take 2-3 seconds. The computation runs in a background thread so the UI remains responsive.
 
 ## Changelog
+
+### v1.4.2
+- Animated weather and wind icons restored on OpenPLi too: the flicker fix now relies only on frames cached in memory and on skipping unchanged redraws
+- Clock with seconds restored on every image
 
 ### v1.4.1
 - **Fixed flicker on OpenPLi**: each icon frame is decoded only once, images and colors are redrawn only when they change, no more full-screen redraws after each update
