@@ -2522,7 +2522,8 @@ class Foreca_Preview(Screen, HelpableScreen):
             now = now.astimezone(tz)
         # Anti-flicker: no seconds -> one redraw per minute instead of one
         # per second over the semi-transparent header
-        time_str = now.strftime("%H:%M" if anti_flicker_enabled() else "%H:%M:%S")
+        time_str = now.strftime(
+            "%H:%M" if anti_flicker_enabled() else "%H:%M:%S")
         if time_str != getattr(self, "_last_time_str", None):
             self._last_time_str = time_str
             self["current_time"].setText(time_str)
