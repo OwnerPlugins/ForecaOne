@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Enigma2-Plugin-orange.svg" alt="Enigma2 Plugin">
   </a>
   <a href="https://github.com/Belfagor2005/ForecaOne">
-    <img src="https://img.shields.io/badge/Version-1.4.0-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.4.1-blue.svg" alt="Version">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
     <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License">
@@ -463,15 +463,11 @@ Checks if an update has been released online and runs it. For safety, the downlo
 ### Plugin Info
 Shows version, authors and credits.
 
-## Anti-flicker mode (OpenPLi)
+## Flicker on OpenPLi
 
-On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker.
-
-**Menu → Anti-flicker mode** (default **on** on OpenPLi, **off** elsewhere):
-- weather and wind icons are shown static instead of animated (5 redraws per second each);
-- the clock shows hours and minutes only (one redraw per minute instead of every second).
-
-In every mode the plugin now decodes each icon frame only once, never redraws an image or a color that did not change, and no longer forces full-screen redraws after each update. The choice is saved in `/etc/enigma2/foreca/anti_flicker.cfg`.
+On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker. The plugin handles it by itself, no setting needed:
+- on every image: each icon frame is decoded only once, an image or a color that did not change is never redrawn, no more full-screen redraws after each update;
+- on **OpenPLi** (detected automatically): weather and wind icons are static instead of animated, and the clock shows hours and minutes only (one redraw per minute).
 
 ## Custom Skins
 
@@ -565,6 +561,11 @@ An example file `api_config.txt.example` is created automatically in `/etc/enigm
 - The lunar calendar computes phases for 12 months. On older boxes this can take 2-3 seconds. The computation runs in a background thread so the UI remains responsive.
 
 ## Changelog
+
+### v1.4.1
+- **Fixed flicker on OpenPLi**: each icon frame is decoded only once, images and colors are redrawn only when they change, no more full-screen redraws after each update
+- Temperature overlay redrawn only when temperature, city or icon change
+- OpenPLi is detected automatically: static weather and wind icons, clock without seconds
 
 ### v1.4.0
 - **New home** in foreca.com style: 10-day strip, hourly list with column headers, compact wind block, city in the header

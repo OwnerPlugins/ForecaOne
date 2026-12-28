@@ -197,15 +197,3 @@ msgstr "• GIALLO per salvare come Preferito 2"
 
 msgid "Please wait ..."
 msgstr "Attendere..."
-
-msgid "Anti-flicker mode: %s"
-msgstr "Modalità anti-sfarfallio: %s"
-
-msgid "on"
-msgstr "attiva"
-
-msgid "off"
-msgstr "disattiva"
-
-msgid "Static icons and clock without seconds reduce redraws on images without double buffering (e.g. OpenPLi)."
-msgstr "Icone statiche e orologio senza secondi riducono i ridisegni sulle immagini senza doppio buffer (es. OpenPLi)."

@@ -50,7 +50,6 @@ from . import (
     set_pixmap,
     set_background_color,
     anti_flicker_enabled,
-    set_anti_flicker,
 )
 
 from .city_panel import CityPanel4
@@ -695,24 +694,6 @@ class Foreca_Preview(Screen, HelpableScreen):
         self.onLayoutFinish.append(self._update_moon)
         self.onShow.append(self._update_button)
 
-    def _toggle_anti_flicker(self):
-        """Static icons and clock without seconds (OpenPLi flicker)."""
-        set_anti_flicker(not anti_flicker_enabled())
-        self._last_time_str = None
-        self.update_time()
-        # restart (or stop) the icon animations with the new setting
-        try:
-            self.my_cur_weather()
-        except Exception as e:
-            print("[Foreca1] anti-flicker refresh error:", e)
-        self.session.open(
-            MessageBox,
-            _("Anti-flicker mode: %s") % (
-                _("on") if anti_flicker_enabled() else _("off")) + "\n" +
-            _("Static icons and clock without seconds reduce redraws on "
-              "images without double buffering (e.g. OpenPLi)."),
-            MessageBox.TYPE_INFO, timeout=5)
-
     def _mark_screen_closed(self):
         self._screen_closed = True
 
@@ -994,9 +975,6 @@ class Foreca_Preview(Screen, HelpableScreen):
             (_("Color select"), "colorselector"),
             (_("Transparency Settings"), "transparency"),
             (_("Temperature Overlay"), "overlay_toggle"),
-            ((_("Anti-flicker mode: %s") % (
-                _("on") if anti_flicker_enabled() else _("off"))),
-             "anti_flicker"),
             (_("API Settings"), "api_setup"),
             (_("Check for updates"), "update"),
             (_("Cleanup temp files"), "cleanup"),
@@ -1103,8 +1081,6 @@ class Foreca_Preview(Screen, HelpableScreen):
                 self.after_main_menu, TransparencySelector, self)
         elif key == "overlay_toggle":
             self.toggle_overlay()
-        elif key == "anti_flicker":
-            self._toggle_anti_flicker()
         elif key == "api_setup":
             self.session.openWithCallback(
                 self.after_main_menu, ForecaSetup)

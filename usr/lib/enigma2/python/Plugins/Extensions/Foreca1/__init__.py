@@ -144,7 +144,7 @@ if not hasattr(config.plugins.foreca, 'target_language'):
     config.plugins.foreca.target_language = ConfigSelection(
         choices=LANGUAGE_CHOICES, default='auto')
 
-__version__ = "1.4.0"
+__version__ = "1.4.1"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
@@ -728,13 +728,10 @@ DEFAULT_SYSTEM_FILES = ("color_database.txt", "new_city.cfg",
 # as flicker on OpenPLi. Helpers used by all screens:
 #   * get_cached_pixmap(): each PNG is decoded once, then reused
 #   * set_pixmap(): no redraw when the widget already shows that image
-#   * anti_flicker_enabled(): static icons instead of animations and a
-#     clock without seconds. Default ON on OpenPLi, OFF elsewhere;
-#     Menu > Anti-flicker mode stores the choice.
-ANTI_FLICKER_FILE = join(SYSTEM_DIR, "anti_flicker.cfg")
+#   * anti_flicker_enabled(): on OpenPLi only, static icons instead of
+#     animations and a clock without seconds (automatic, no setting)
 _PIXMAP_CACHE = {}
 _PIXMAP_CACHE_MAX = 400
-_ANTI_FLICKER = None
 _IS_OPENPLI = None
 
 
@@ -761,29 +758,8 @@ def is_openpli():
 
 
 def anti_flicker_enabled():
-    """User choice if saved, otherwise ON only on OpenPLi."""
-    global _ANTI_FLICKER
-    if _ANTI_FLICKER is None:
-        value = None
-        try:
-            with open(ANTI_FLICKER_FILE, "r") as f:
-                content = f.read().strip()
-            if content in ("0", "1"):
-                value = content == "1"
-        except Exception:
-            pass
-        _ANTI_FLICKER = is_openpli() if value is None else value
-    return _ANTI_FLICKER
-
-
-def set_anti_flicker(value):
-    global _ANTI_FLICKER
-    _ANTI_FLICKER = bool(value)
-    try:
-        with open(ANTI_FLICKER_FILE, "w") as f:
-            f.write("1" if value else "0")
-    except Exception as e:
-        print("[Foreca1] cannot save anti-flicker setting: %s" % e)
+    """Static icons and clock without seconds: automatic on OpenPLi."""
+    return is_openpli()
 
 
 def get_cached_pixmap(path):
