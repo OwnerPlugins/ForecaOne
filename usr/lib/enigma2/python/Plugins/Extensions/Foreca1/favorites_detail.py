@@ -16,6 +16,8 @@ from enigma import gRGB
 from skin import parseColor
 
 from . import (
+    set_pixmap,
+    anti_flicker_enabled,
     _,
     PLUGIN_PATH,
     load_skin_for_class,
@@ -120,6 +122,13 @@ class FavoritesDetailView(Screen, HelpableScreen):
         if DEBUG:
             print(
                 f"[FavoritesDetail] Starting animation for {widget_name}, {len(frames)} frames")
+        if anti_flicker_enabled() and frames:
+            # static icon instead of 5 redraws per second (OpenPLi flicker)
+            if widget_name in self:
+                set_pixmap(self[widget_name], frames[0])
+            if widget_name in self._animations:
+                self._animations[widget_name]["running"] = False
+            return
         if widget_name not in self._animations:
             self._animations[widget_name] = {
                 "frames": [], "current": 0, "running": False}
@@ -146,7 +155,7 @@ class FavoritesDetailView(Screen, HelpableScreen):
             frame_path = frames[current]
             widget = self[widget_name]
             if widget and widget.instance:
-                widget.instance.setPixmapFromFile(frame_path)
+                set_pixmap(widget, frame_path)
                 widget.show()
             anim["current"] = (current + 1) % len(frames)
         if not any_running and self.anim_timer.isActive():
@@ -208,8 +217,7 @@ class FavoritesDetailView(Screen, HelpableScreen):
                 else:
                     icon_path = get_icon_path(f"{condition}.png")
                     if icon_path:
-                        self[f"weather_icon_{i}"].instance.setPixmapFromFile(
-                            icon_path)
+                        set_pixmap(self[f"weather_icon_{i}"], icon_path)
                         self[f"weather_icon_{i}"].show()
                     else:
                         self[f"weather_icon_{i}"].hide()
@@ -224,8 +232,7 @@ class FavoritesDetailView(Screen, HelpableScreen):
                 else:
                     wind_icon_path = get_icon_path(f"{wind_dir_code}.png")
                     if wind_icon_path:
-                        self[f"wind_dir_icon_{i}"].instance.setPixmapFromFile(
-                            wind_icon_path)
+                        set_pixmap(self[f"wind_dir_icon_{i}"], wind_icon_path)
                         self[f"wind_dir_icon_{i}"].show()
                     else:
                         self[f"wind_dir_icon_{i}"].hide()
@@ -248,8 +255,7 @@ class FavoritesDetailView(Screen, HelpableScreen):
                 else:
                     static_hum = join(PLUGIN_PATH, "images", "humidity.png")
                     if exists(static_hum):
-                        self[f"humidity_icon_{i}"].instance.setPixmapFromFile(
-                            static_hum)
+                        set_pixmap(self[f"humidity_icon_{i}"], static_hum)
                         self[f"humidity_icon_{i}"].show()
                     else:
                         self[f"humidity_icon_{i}"].hide()
@@ -273,8 +279,7 @@ class FavoritesDetailView(Screen, HelpableScreen):
                 else:
                     static_press = join(PLUGIN_PATH, "images", "barometer.png")
                     if exists(static_press):
-                        self[f"pressure_icon_{i}"].instance.setPixmapFromFile(
-                            static_press)
+                        set_pixmap(self[f"pressure_icon_{i}"], static_press)
                         self[f"pressure_icon_{i}"].show()
                     else:
                         self[f"pressure_icon_{i}"].hide()

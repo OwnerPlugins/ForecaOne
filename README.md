@@ -463,6 +463,16 @@ Checks if an update has been released online and runs it. For safety, the downlo
 ### Plugin Info
 Shows version, authors and credits.
 
+## Anti-flicker mode (OpenPLi)
+
+On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker.
+
+**Menu → Anti-flicker mode** (default **on** on OpenPLi, **off** elsewhere):
+- weather and wind icons are shown static instead of animated (5 redraws per second each);
+- the clock shows hours and minutes only (one redraw per minute instead of every second).
+
+In every mode the plugin now decodes each icon frame only once, never redraws an image or a color that did not change, and no longer forces full-screen redraws after each update. The choice is saved in `/etc/enigma2/foreca/anti_flicker.cfg`.
+
 ## Custom Skins
 
 The plugin ships **one skin per screen**, in `skins/fhd/`, designed at 1920×1080. It is scaled automatically at load time to the current resolution (HD 1280×720, WQHD 2560×1440, UHD…): positions, sizes, fonts, corner radii and list templates.
