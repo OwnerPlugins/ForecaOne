@@ -20,7 +20,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 
-from . import _, SYSTEM_DIR, DEBUG, PLUGIN_PATH, get_icon_path
+from . import _, SYSTEM_DIR, DEBUG, PLUGIN_PATH, get_icon_path, set_pixmap
 
 OVERLAY_ENABLED_FILE = join(SYSTEM_DIR, "overlay_enabled.cfg")
 OVERLAY_TEMP_FILE = join(SYSTEM_DIR, "overlay_temp.txt")
@@ -281,14 +281,23 @@ class TempOverlay(Screen):
         return load_position()
 
     def _refresh(self):
+        # Redraw only what changed: on OpenPLi every show()/setText() on the
+        # always-on-top dialog repaints it over the TV picture (flicker).
         data = _read_data()
-        self["overlay_temp"].setText(data.get("temp") or "--")
-        self["overlay_city"].setText(data.get("city") or "")
+        temp = data.get("temp") or "--"
+        city = data.get("city") or ""
+        if temp != self["overlay_temp"].getText():
+            self["overlay_temp"].setText(temp)
+        if city != self["overlay_city"].getText():
+            self["overlay_city"].setText(city)
         self._set_icon(data.get("symbol"))
-        if self.force_visible or is_enabled():
-            self.show()
-        else:
-            self.hide()
+        visible = bool(self.force_visible or is_enabled())
+        if visible != getattr(self, "_visible", None):
+            self._visible = visible
+            if visible:
+                self.show()
+            else:
+                self.hide()
 
     def _set_icon(self, symbol):
         path = get_icon_path("%s.png" % symbol) if symbol else None
@@ -297,7 +306,7 @@ class TempOverlay(Screen):
         self._icon_shown = path
         try:
             if path and self["overlay_icon"].instance:
-                self["overlay_icon"].instance.setPixmapFromFile(path)
+                set_pixmap(self["overlay_icon"], path)
                 self["overlay_icon"].show()
             else:
                 self["overlay_icon"].hide()
