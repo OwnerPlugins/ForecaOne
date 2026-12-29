@@ -63,6 +63,9 @@ POT_FILE = join(LOCALE_DIR, "{}.pot".format(PLUGIN_NAME))
 # ============================================================
 
 TRANSLATE_API_URL = "https://translate.googleapis.com/translate_a/single"
+# The strings in the code are English. "auto" made Google guess the language of
+# single words, often wrongly.
+SOURCE_LANG = environ.get("TRANSLATE_SOURCE_LANG", "en")
 REQUEST_TIMEOUT = int(environ.get("TRANSLATE_TIMEOUT", "15"))
 MAX_CHARS_PER_REQUEST = 2000
 MIN_REQUEST_INTERVAL = float(environ.get("TRANSLATE_MIN_INTERVAL", "2.0"))
@@ -166,6 +169,12 @@ def _get_cached_translation(text, target_lang):
     return None
 
 
+def _drop_cached_translation(text, target_lang):
+    global _cache_dirty
+    if _translation_cache.pop(_get_cache_key(text, target_lang), None) is not None:
+        _cache_dirty = True
+
+
 def save_cache_to_disk():
     global _cache_dirty, _cache_pending
     if not _cache_dirty:
@@ -204,43 +213,58 @@ def load_cache_from_disk():
 # PLACEHOLDER PROTECTION
 # ============================================================
 
+# %(name)s, %%, %s, %d, %.1f ... and every {...} group, {} included.
+_PLACEHOLDER_REGEX = re.compile(
+    r"%\([a-zA-Z_][a-zA-Z0-9_]*\)[-+0#]*\d*(?:\.\d+)?[diouxXeEfFgGcrs]"
+    r"|%%|%[-+0#]*\d*(?:\.\d+)?[diouxXeEfFgGcrs]"
+    r"|\{[^{}]*\}")
+
+
 def _protect_placeholders(text):
-    if not text:
-        return text, {}, {}
+    """Replace every placeholder with a token; return (text, placeholders)."""
+    placeholders = []
 
-    python_placeholders = {}
-    csharp_placeholders = {}
-    protected = text
+    def _token(match):
+        placeholders.append(match.group(0))
+        return "__PH_{}__".format(len(placeholders) - 1)
 
-    python_regex = re.compile(r"%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]")
-    matches = list(python_regex.finditer(protected))
-    for index, match in enumerate(reversed(matches)):
-        placeholder = match.group(0)
-        token = "__PYPH_{}__".format(len(matches) - index - 1)
-        start, end = match.span()
-        protected = protected[:start] + token + protected[end:]
-        python_placeholders[token] = placeholder
-
-    csharp_regex = re.compile(r"\{[^{}]+\}")
-    matches = list(csharp_regex.finditer(protected))
-    for index, match in enumerate(reversed(matches)):
-        placeholder = match.group(0)
-        token = "__CSH_{}__".format(len(matches) - index - 1)
-        start, end = match.span()
-        protected = protected[:start] + token + protected[end:]
-        csharp_placeholders[token] = placeholder
-
-    return protected, python_placeholders, csharp_placeholders
+    return _PLACEHOLDER_REGEX.sub(_token, text or ""), placeholders
 
 
-def _restore_placeholders(text, python_placeholders, csharp_placeholders):
-    if not text:
+def _restore_placeholders(text, placeholders):
+    """Put the placeholders back, accepting tokens with altered spacing/case."""
+    def _value(match):
+        index = int(match.group(1))
+        return placeholders[index] if index < len(
+            placeholders) else match.group(0)
+
+    if not placeholders:
         return text
-    for token, value in csharp_placeholders.items():
-        text = text.replace(token, value)
-    for token, value in python_placeholders.items():
-        text = text.replace(token, value)
-    return text
+    return re.sub(r"_+\s*PH\s*_+\s*(\d+)\s*_+", _value,
+                  text, flags=re.IGNORECASE)
+
+
+def _placeholders_ok(source, translated):
+    """True when the translation can be formatted exactly like the source.
+
+    Named groups may be reordered; positional ones (%s, %d, {}) may not,
+    because their values would end up in the wrong place.
+    """
+    def _split(text):
+        found = [p for p in _PLACEHOLDER_REGEX.findall(text) if p != "%%"]
+        named = sorted(p for p in found if re.match(r"%\(|\{\w", p))
+        return named, [p for p in found if not re.match(r"%\(|\{\w", p)]
+
+    if _split(source) != _split(translated):
+        return False
+    # Leftover tokens, or a stray %/brace that would break the formatting.
+    rest = _PLACEHOLDER_REGEX.sub("", translated)
+    if re.search(r"_+\s*(?:PH|CSH|PYPH)\s*_*\s*\d", rest, re.IGNORECASE):
+        return False
+    source_rest = _PLACEHOLDER_REGEX.sub("", source)
+    kinds = "".join(p[0] for p in _PLACEHOLDER_REGEX.findall(source))
+    risky = ("%" if "%" in kinds else "") + ("{}" if "{" in kinds else "")
+    return all(rest.count(c) == source_rest.count(c) for c in risky)
 
 
 # ============================================================
@@ -275,18 +299,23 @@ def translate_text(text, target_lang=None, use_cache=True):
     original_text = _to_unicode(text)
     target_lang = (target_lang or _get_system_language()).lower()
 
+    if target_lang.split("_")[0] == SOURCE_LANG:
+        return original_text
+
     if _is_text_arabic(original_text):
         _log("Arabic source text skipped")
         return original_text
 
-    protected_text, python_placeholders, csharp_placeholders = _protect_placeholders(
-        original_text)
+    protected_text, placeholders = _protect_placeholders(original_text)
 
     if use_cache:
         cached = _get_cached_translation(protected_text, target_lang)
         if cached is not None:
-            return _restore_placeholders(
-                cached, python_placeholders, csharp_placeholders)
+            restored = _restore_placeholders(cached, placeholders)
+            if _placeholders_ok(original_text, restored):
+                return restored
+            # Broken entry saved by an old run: drop it and ask again.
+            _drop_cached_translation(protected_text, target_lang)
 
     # Do not silently truncate: that would permanently cache an incomplete
     # translation.
@@ -297,7 +326,7 @@ def translate_text(text, target_lang=None, use_cache=True):
 
     params = {
         "client": "gtx",
-        "sl": "auto",
+        "sl": SOURCE_LANG,
         "tl": target_lang,
         "dt": "t",
         "q": protected_text,
@@ -326,13 +355,19 @@ def translate_text(text, target_lang=None, use_cache=True):
 
             translated = _clean_whitespace(translated)
 
+            restored = _restore_placeholders(translated, placeholders)
+            if not _placeholders_ok(original_text, restored):
+                # Never cached: English is better than a crash.
+                print("  [REJECTED, placeholders damaged] {}: {!r} -> {!r}".format(
+                    target_lang, original_text[:80], restored[:80]))
+                return original_text
+
             # Cache the protected form. Placeholders are restored only on
             # return.
             if use_cache:
                 _cache_translation(protected_text, target_lang, translated)
 
-            return _restore_placeholders(
-                translated, python_placeholders, csharp_placeholders)
+            return restored
 
         except HTTPError as exc:
             retryable = exc.code == 429 or 500 <= exc.code < 600
@@ -439,6 +474,7 @@ def auto_translate_po_file(po_file, target_lang):
     entries = _parse_po_entries(original)
     output_entries = []
     translated_count = 0
+    overrides = load_overrides(target_lang)
 
     for lines in entries:
         msgid, _ = _read_po_field(lines, "msgid")
@@ -450,16 +486,25 @@ def auto_translate_po_file(po_file, target_lang):
         is_fuzzy = any(line.startswith("#,") and "fuzzy" in line
                        for line in lines)
 
+        # Damaged placeholders (old runs) crash the plugin: translate again.
+        is_broken = bool(msgid and msgstr and
+                         not _placeholders_ok(msgid, msgstr))
+
         # Keep headers, plural entries, comments and already translated entries
         # intact.
         if (msgid is None or msgstr is None or msgid == "" or
-                (msgstr.strip() and not is_fuzzy)):
+                (msgstr.strip() and not is_fuzzy and not is_broken)):
             output_entries.append(lines)
             continue
         if any(
             line.startswith("msgid_plural ") or re.match(
                 r"msgstr\[\d+\]",
                 line) for line in lines):
+            output_entries.append(lines)
+            continue
+
+        # Reviewed by hand: apply_overrides() sets it, no request needed.
+        if msgid in overrides and _placeholders_ok(msgid, overrides[msgid]):
             output_entries.append(lines)
             continue
 
@@ -479,6 +524,9 @@ def auto_translate_po_file(po_file, target_lang):
             # locale/overrides/<lang>.po
             print("  [auto-translated] {!r} -> {!r}".format(
                 msgid[:80], translated[:80]))
+        elif is_broken:
+            # No good translation available: empty means English on screen.
+            lines = _replace_po_field(lines, "msgstr", "")
 
         output_entries.append(lines)
 
@@ -526,13 +574,6 @@ def load_overrides(lang_code):
     return overrides
 
 
-def _placeholders(text):
-    return sorted(
-        re.findall(
-            r"\{[^{}]*\}|%\([a-zA-Z_][a-zA-Z0-9_]*\)[diouxXeEfFgGcrs]|%[diouxXeEfFgGcrs]",
-            text))
-
-
 def apply_overrides(po_file, lang_code):
     """Force the reviewed translations of locale/overrides/<lang>.po."""
     overrides = load_overrides(lang_code)
@@ -547,7 +588,7 @@ def apply_overrides(po_file, lang_code):
         msgstr, _ = _read_po_field(lines, "msgstr")
         new = overrides.get(msgid) if msgid else None
         if new is not None and msgstr is not None:
-            if _placeholders(new) != _placeholders(msgid):
+            if not _placeholders_ok(msgid, new):
                 print(
                     "  [override SKIPPED, placeholders differ] {!r}".format(msgid))
             elif new != msgstr or any(
@@ -804,6 +845,42 @@ def create_template_po_file(po_file, lang_code):
         return False
 
 
+def ensure_utf8_header(po_file, lang_code=None):
+    """Declare UTF-8 in the header: without it msgmerge and msgfmt refuse the
+    whole file ("invalid multibyte sequence") and the language stays old."""
+    try:
+        with open(po_file, "r", encoding="utf-8") as f:
+            entries = _parse_po_entries(f.read())
+    except Exception as exc:
+        print("ERROR reading {}: {}".format(po_file, exc))
+        return
+    index = next((i for i, entry in enumerate(entries)
+                  if _read_po_field(entry, "msgid")[0] == ""), None)
+    if index is None:
+        entries.insert(0, ['msgid ""', 'msgstr ""'])
+        index = 0
+    header = _read_po_field(entries[index], "msgstr")[0] or ""
+    if re.search(r"charset=utf-?8", header, re.IGNORECASE):
+        return
+    lines = [ln for ln in header.split("\n") if ln.strip() and not re.match(
+        r"(?i)(content-type|content-transfer-encoding|mime-version):", ln)]
+    if lang_code and not any(ln.lower().startswith("language:")
+                             for ln in lines):
+        lines.append("Language: {}".format(lang_code))
+    lines += [
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8",
+        "Content-Transfer-Encoding: 8bit",
+    ]
+    entry = _replace_po_field(
+        entries[index], "msgstr", "\n".join(lines) + "\n")
+    entries[index] = [ln for ln in entry if not (
+        ln.startswith("#,") and "fuzzy" in ln)]
+    with open(po_file, "w", encoding="utf-8") as f:
+        f.write("\n\n".join("\n".join(e) for e in entries) + "\n")
+    print("  header repaired (UTF-8): {}".format(basename(po_file)))
+
+
 def update_po_files():
     if not exists(POT_FILE):
         print("ERROR: POT file not found")
@@ -831,6 +908,8 @@ def update_po_files():
             len(all_languages),
             ", ".join(all_languages)))
 
+    ensure_utf8_header(POT_FILE)
+
     for lang_code in all_languages:
         lc_messages_dir = ensure_directory_structure(lang_code)
         if not lc_messages_dir:
@@ -839,6 +918,7 @@ def update_po_files():
 
         if exists(po_file):
             print("Updating: {}".format(lang_code))
+            ensure_utf8_header(po_file, lang_code)
             cmd = [
                 "msgmerge",
                 "--update",
@@ -868,6 +948,7 @@ def update_po_files():
             lang_locale = lang_code.replace("_", "-")
             cmd = [
                 "msginit",
+                "--no-translator",
                 "--no-wrap",
                 "-i",
                 POT_FILE,
@@ -891,6 +972,7 @@ def update_po_files():
                 if not create_template_po_file(po_file, lang_code):
                     continue
 
+        ensure_utf8_header(po_file, lang_code)
         auto_translate_po_file(po_file, lang_code)
         apply_overrides(po_file, lang_code)
 
