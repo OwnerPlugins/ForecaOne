@@ -9,3 +9,12 @@ msgstr "Foreca One Weersverwachting ver. %s"
 
 msgid "Showers"
 msgstr "Buien"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "Save"
+msgstr "Opslaan"

@@ -212,7 +212,7 @@ msgid "Clear"
 msgstr "Duidelijk"
 
 msgid "Close"
-msgstr "Dichtbij"
+msgstr "Sluiten"
 
 msgid "Close legend"
 msgstr "Legenda sluiten"
@@ -401,7 +401,7 @@ msgid "Evening"
 msgstr "Avond"
 
 msgid "Exit"
-msgstr "Uitgang"
+msgstr "Afsluiten"
 
 msgid "Exit - End"
 msgstr "Afsluiten - Einde"
@@ -1106,7 +1106,7 @@ msgid "Satellite photos coming soon!"
 msgstr "Satellietfoto's volgen binnenkort!"
 
 msgid "Save"
-msgstr "Redden"
+msgstr "Opslaan"
 
 msgid "Save API settings"
 msgstr "Sla API-instellingen op"
@@ -1506,4 +1506,3 @@ msgstr "Zoom:"
 
 msgid "Zoom+"
 msgstr "Zoom+"
-

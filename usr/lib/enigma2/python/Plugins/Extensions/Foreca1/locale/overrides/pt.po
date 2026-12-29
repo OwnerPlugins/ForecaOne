@@ -47,3 +47,9 @@ msgstr "Umid."
 
 msgid "Showers"
 msgstr "Aguaceiros"
+
+msgid "Exit"
+msgstr "Sair"
+
+msgid "Save"
+msgstr "Guardar"
