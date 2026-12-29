@@ -16,6 +16,7 @@ from skin import parseColor
 from Screens.HelpMenu import HelpableScreen
 
 from . import (
+    set_pixmap,
     _,
     PLUGIN_PATH,
     load_skin_for_class,
@@ -151,7 +152,7 @@ class HourDetailView(Screen, HelpableScreen):
             frame_path = frames[current]
             widget = self[widget_name]
             if widget and widget.instance:
-                widget.instance.setPixmapFromFile(frame_path)
+                set_pixmap(widget, frame_path)
                 widget.show()
             anim["current"] = (current + 1) % len(frames)
         if not any_running and self.anim_timer.isActive():
@@ -200,7 +201,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             icon_path = get_icon_path(f"{condition}.png")
             if icon_path:
-                self["condition_icon"].instance.setPixmapFromFile(icon_path)
+                set_pixmap(self["condition_icon"], icon_path)
                 self["condition_icon"].show()
             else:
                 self["condition_icon"].hide()
@@ -223,7 +224,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             temp_icon = join(PLUGIN_PATH, "images", "temp.png")
             if exists(temp_icon):
-                self["temp_icon"].instance.setPixmapFromFile(temp_icon)
+                set_pixmap(self["temp_icon"], temp_icon)
                 self["temp_icon"].show()
             else:
                 self["temp_icon"].hide()
@@ -243,7 +244,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             feels_icon = join(PLUGIN_PATH, "images", "temp_perc_detail.png")
             if exists(feels_icon):
-                self["feels_icon"].instance.setPixmapFromFile(feels_icon)
+                set_pixmap(self["feels_icon"], feels_icon)
                 self["feels_icon"].show()
             else:
                 self["feels_icon"].hide()
@@ -253,11 +254,11 @@ class HourDetailView(Screen, HelpableScreen):
         wind_dir = self.hour_data['wind_dir']
         wind_icon_path = join(PLUGIN_PATH, "thumb", f"{wind_dir}.png")
         if exists(wind_icon_path):
-            self["wind_dir_icon"].instance.setPixmapFromFile(wind_icon_path)
+            set_pixmap(self["wind_dir_icon"], wind_icon_path)
         else:
             fallback = join(PLUGIN_PATH, "thumb", "wN.png")
             if exists(fallback):
-                self["wind_dir_icon"].instance.setPixmapFromFile(fallback)
+                set_pixmap(self["wind_dir_icon"], fallback)
         self["wind_dir_icon"].show()
 
         # ---- 5. Wind speed (value + animated icon) ----
@@ -275,8 +276,7 @@ class HourDetailView(Screen, HelpableScreen):
             wind_speed_icon = join(
                 PLUGIN_PATH, "images", "wind_speed_detail.png")
             if exists(wind_speed_icon):
-                self["wind_speed_icon"].instance.setPixmapFromFile(
-                    wind_speed_icon)
+                set_pixmap(self["wind_speed_icon"], wind_speed_icon)
                 self["wind_speed_icon"].show()
             else:
                 self["wind_speed_icon"].hide()
@@ -292,7 +292,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             precip_icon = join(PLUGIN_PATH, "images", "precipitation.png")
             if exists(precip_icon):
-                self["precip_icon"].instance.setPixmapFromFile(precip_icon)
+                set_pixmap(self["precip_icon"], precip_icon)
                 self["precip_icon"].show()
             else:
                 self["precip_icon"].hide()
@@ -308,7 +308,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             hum_icon = join(PLUGIN_PATH, "images", "humidity.png")
             if exists(hum_icon):
-                self["humidity_icon"].instance.setPixmapFromFile(hum_icon)
+                set_pixmap(self["humidity_icon"], hum_icon)
                 self["humidity_icon"].show()
             else:
                 self["humidity_icon"].hide()
@@ -324,7 +324,7 @@ class HourDetailView(Screen, HelpableScreen):
         else:
             uvi_icon = join(PLUGIN_PATH, "images", "uva_detail.png")
             if exists(uvi_icon):
-                self["uvi_icon"].instance.setPixmapFromFile(uvi_icon)
+                set_pixmap(self["uvi_icon"], uvi_icon)
                 self["uvi_icon"].show()
             else:
                 self["uvi_icon"].hide()

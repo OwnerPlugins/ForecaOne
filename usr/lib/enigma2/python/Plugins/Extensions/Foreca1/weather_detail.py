@@ -23,6 +23,7 @@ from Components.Label import Label
 from Components.Sources.StaticText import StaticText
 
 from . import (
+    set_pixmap,
     _,
     DEBUG,
     load_skin_for_class,
@@ -210,7 +211,7 @@ class WeatherDetailView(Screen, HelpableScreen):
             frame_path = frames[current]
             widget = self[widget_name]
             if widget and widget.instance:
-                widget.instance.setPixmapFromFile(frame_path)
+                set_pixmap(widget, frame_path)
                 widget.show()
             anim["current"] = (current + 1) % len(frames)
         if not any_running and self.anim_timer.isActive():
@@ -342,9 +343,9 @@ class WeatherDetailView(Screen, HelpableScreen):
         lon_path = join(base, "longitude.png")
         lat_path = join(base, "latitude.png")
         if exists(lon_path):
-            self['icon_longitude'].instance.setPixmapFromFile(lon_path)
+            set_pixmap(self['icon_longitude'], lon_path)
         if exists(lat_path):
-            self['icon_latitude'].instance.setPixmapFromFile(lat_path)
+            set_pixmap(self['icon_latitude'], lat_path)
 
     def _load_weather_symbols(self):
         today = self.weather_data.get('today', {})
@@ -376,7 +377,7 @@ class WeatherDetailView(Screen, HelpableScreen):
                     # Static Fallback
                     path = get_icon_path('na.png')
                     if path:
-                        self[widget_name].instance.setPixmapFromFile(path)
+                        set_pixmap(self[widget_name], path)
                         self[widget_name].show()
                     else:
                         self[widget_name].hide()
@@ -390,7 +391,7 @@ class WeatherDetailView(Screen, HelpableScreen):
             else:
                 path = get_icon_path(f"{symbol}.png")
                 if path:
-                    self[widget_name].instance.setPixmapFromFile(path)
+                    set_pixmap(self[widget_name], path)
                     self[widget_name].show()
                 else:
                     self[widget_name].hide()
@@ -418,7 +419,7 @@ class WeatherDetailView(Screen, HelpableScreen):
                 # # Fallback static icon
                 # path = get_icon_path(f"{symbol}.png")
                 # if path:
-                # self[widget_name].instance.setPixmapFromFile(path)
+                # set_pixmap(self[widget_name], path)
                 # self[widget_name].show()
                 # else:
                 # self[widget_name].hide()
@@ -483,7 +484,7 @@ class WeatherDetailView(Screen, HelpableScreen):
     def _update_map_pixmap(self, filepath):
         """Sets the pixmap with the downloaded file."""
         if exists(filepath):
-            self['radar_map'].instance.setPixmapFromFile(filepath)
+            set_pixmap(self['radar_map'], filepath)
             self['radar_map'].instance.show()
 
     def _update_wind_icons(self):
@@ -501,8 +502,7 @@ class WeatherDetailView(Screen, HelpableScreen):
 
                 path = get_icon_path(f"{icon_name}.png")
                 if path:
-                    self[f'wind_icon_{suffix}'].instance.setPixmapFromFile(
-                        path)
+                    set_pixmap(self[f'wind_icon_{suffix}'], path)
                     self[f'wind_icon_{suffix}'].show()
                 else:
                     self[f'wind_icon_{suffix}'].hide()

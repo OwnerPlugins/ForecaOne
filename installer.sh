@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='1.4.0'
-changelog='v1.4.0 - new home, hybrid skins and performance:\n- New home in foreca.com style: 10-day strip, hourly columns, compact wind block\n- One FHD skin per screen, scaled automatically to HD/WQHD/UHD (skins/hd and skins/wqhd removed)\n- Much faster: response cache, parallel map downloads (RainViewer, Foreca maps), no GUI freezes\n- Temperature overlay with icon and city, movable (1-9 / arrows), auto refresh every 30 min\n- Fixed moon phase name, translations with placeholders, clipped fonts, transparency holes\n- Light themed backgrounds, redesigned weekly forecast and favorites details\n- Default config files restored automatically when missing (color list, city list)'
+version='1.4.2'
+changelog='v1.4.2 - animations back on OpenPLi:\n- Weather and wind icons animated again on every image\n- Flicker fix based on frames cached in memory and no redraw when nothing changed\n- Clock with seconds restored\n- Animated icons and clock on a solid background: only their own area is redrawn (no full screen redraw on OpenPLi)'
 TMPPATH=/tmp/ForecaOne-install
 FILEPATH=/tmp/ForecaOne-main.tar.gz
 

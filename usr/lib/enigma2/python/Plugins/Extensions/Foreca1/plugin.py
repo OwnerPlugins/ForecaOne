@@ -46,7 +46,9 @@ from . import (
     SYSTEM_DIR,
     get_icon_path,
     cleanup_temp_files,
-    HEADERS
+    HEADERS,
+    set_pixmap,
+    set_background_color,
 )
 
 from .city_panel import CityPanel4
@@ -701,13 +703,13 @@ class Foreca_Preview(Screen, HelpableScreen):
         # ---- WEATHER ICON (fallback) ----
         fallback_weather = join(PLUGIN_PATH, "thumb", "d000.png")
         if exists(fallback_weather):
-            self["icon_weather"].instance.setPixmapFromFile(fallback_weather)
+            set_pixmap(self["icon_weather"], fallback_weather)
             self["icon_weather"].instance.show()
 
         # ---- WIND ICON (fallback) ----
         fallback_wind = join(PLUGIN_PATH, "thumb", "wS.png")
         if exists(fallback_wind):
-            self["icon_wind"].instance.setPixmapFromFile(fallback_wind)
+            set_pixmap(self["icon_wind"], fallback_wind)
             self["icon_wind"].instance.show()
 
         # ---- STATIC ICONS ----
@@ -731,7 +733,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         for widget, filename in static_icons.items():
             path = join(PLUGIN_PATH, "images", filename)
             if exists(path):
-                self[widget].instance.setPixmapFromFile(path)
+                set_pixmap(self[widget], path)
                 self[widget].instance.show()
             else:
                 if DEBUG:
@@ -1641,6 +1643,7 @@ class Foreca_Preview(Screen, HelpableScreen):
     def _start_weather_animation(self, frames):
         if self.weather_anim_running:
             self.weather_anim_timer.stop()
+            self.weather_anim_running = False
         self.weather_anim_frames = frames
         self.weather_anim_current = 0
         self.weather_anim_running = True
@@ -1650,7 +1653,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         if not self.weather_anim_running or not self.weather_anim_frames:
             return
         frame = self.weather_anim_frames[self.weather_anim_current]
-        self["icon_weather"].instance.setPixmapFromFile(frame)
+        set_pixmap(self["icon_weather"], frame)
         self.weather_anim_current = (
             self.weather_anim_current + 1) % len(self.weather_anim_frames)
         self.weather_anim_timer.start(200, True)
@@ -1658,6 +1661,7 @@ class Foreca_Preview(Screen, HelpableScreen):
     def _start_wind_animation(self, frames):
         if self.wind_anim_running:
             self.wind_anim_timer.stop()
+            self.wind_anim_running = False
         self.wind_anim_frames = frames
         self.wind_anim_current = 0
         self.wind_anim_running = True
@@ -1667,7 +1671,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         if not self.wind_anim_running or not self.wind_anim_frames:
             return
         frame = self.wind_anim_frames[self.wind_anim_current]
-        self["icon_wind_direction"].instance.setPixmapFromFile(frame)
+        set_pixmap(self["icon_wind_direction"], frame)
         self.wind_anim_current = (
             self.wind_anim_current + 1) % len(self.wind_anim_frames)
         self.wind_anim_timer.start(200, True)
@@ -1681,6 +1685,7 @@ class Foreca_Preview(Screen, HelpableScreen):
     def _start_windspeed_animation(self, frames):
         if self.windspeed_anim_running:
             self.windspeed_anim_timer.stop()
+            self.windspeed_anim_running = False
         self.windspeed_anim_frames = frames
         self.windspeed_anim_current = 0
         self.windspeed_anim_running = True
@@ -1690,7 +1695,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         if not self.windspeed_anim_running or not self.windspeed_anim_frames:
             return
         frame = self.windspeed_anim_frames[self.windspeed_anim_current]
-        self["icon_wind_speed"].instance.setPixmapFromFile(frame)
+        set_pixmap(self["icon_wind_speed"], frame)
         self.windspeed_anim_current = (
             self.windspeed_anim_current + 1) % len(self.windspeed_anim_frames)
         self.windspeed_anim_timer.start(200, True)
@@ -1810,15 +1815,13 @@ class Foreca_Preview(Screen, HelpableScreen):
                 # fallback to static icon if no frames found
                 static_path = get_icon_path("wind_direction.png")
                 if static_path and exists(static_path):
-                    self["icon_wind_direction"].instance.setPixmapFromFile(
-                        static_path)
+                    set_pixmap(self["icon_wind_direction"], static_path)
                 self._stop_wind_animation()
         else:
             # no animated folder, use static icon
             static_path = get_icon_path("wind_direction.png")
             if static_path and exists(static_path):
-                self["icon_wind_direction"].instance.setPixmapFromFile(
-                    static_path)
+                set_pixmap(self["icon_wind_direction"], static_path)
             self._stop_wind_animation()
 
         # Wind speed icon (animated)
@@ -1831,14 +1834,13 @@ class Foreca_Preview(Screen, HelpableScreen):
                 # fallback to static icon
                 static_path = join(PLUGIN_PATH, "images", "wind_speed.png")
                 if exists(static_path):
-                    self["icon_wind_speed"].instance.setPixmapFromFile(
-                        static_path)
+                    set_pixmap(self["icon_wind_speed"], static_path)
                 self._stop_windspeed_animation()
         else:
             # no animated folder, use static icon
             static_path = join(PLUGIN_PATH, "images", "wind_speed.png")
             if exists(static_path):
-                self["icon_wind_speed"].instance.setPixmapFromFile(static_path)
+                set_pixmap(self["icon_wind_speed"], static_path)
             self._stop_windspeed_animation()
 
         # WIND GUST
@@ -1976,49 +1978,24 @@ class Foreca_Preview(Screen, HelpableScreen):
         self["day_length"].setText(
             self.daylen if self.daylen != 'N/A' else 'N/A')
 
-        # --- INVALIDATE ALL WIDGETS (except icon_weather) ---
-        self["city_name"].instance.invalidate()
-        self["temperature_current"].instance.invalidate()
-        self["temperature_feelslike"].instance.invalidate()
-        self["dewpoint_value"].instance.invalidate()
-        self["wind_speed_value"].instance.invalidate()
-        self["wind_gust_value"].instance.invalidate()
-        self["pressure_value"].instance.invalidate()
-        self["rain_value"].instance.invalidate()
-        self["humidity_value"].instance.invalidate()
-        self["weather_description"].instance.invalidate()
-        if "uvi_value" in self:
-            self["uvi_value"].instance.invalidate()
-        if "uvi_desc" in self:
-            self["uvi_desc"].instance.invalidate()
-        if "solar_value" in self:
-            self["solar_value"].instance.invalidate()
-        if "solar_desc" in self:
-            self["solar_desc"].instance.invalidate()
-        if "aqi_value" in self:
-            self["aqi_value"].instance.invalidate()
-        self["rainp_value"].instance.invalidate()
-        self["snowp_value"].instance.invalidate()
-        self["updated_label"].instance.invalidate()
-        self["sunrise_value"].instance.invalidate()
-        self["sunset_value"].instance.invalidate()
-        self["day_length"].instance.invalidate()
+        # No explicit invalidate here: setText()/setForegroundColor() already
+        # redraw what changed. Forcing a redraw of ~20 widgets on every
+        # update made the whole panel flicker on OpenPLi.
 
         # Wind icon (not part of the animation)
         if is_valid(self.wind):
             wind_icon_path = join(PLUGIN_PATH, "thumb", f"{self.wind}.png")
             if exists(wind_icon_path):
-                self["icon_wind"].instance.setPixmapFromFile(wind_icon_path)
+                set_pixmap(self["icon_wind"], wind_icon_path)
             else:
                 fallback = join(PLUGIN_PATH, "thumb", "wN.png")
                 if exists(fallback):
-                    self["icon_wind"].instance.setPixmapFromFile(fallback)
+                    set_pixmap(self["icon_wind"], fallback)
         else:
             fallback = join(PLUGIN_PATH, "thumb", "wN.png")
             if exists(fallback):
-                self["icon_wind"].instance.setPixmapFromFile(fallback)
+                set_pixmap(self["icon_wind"], fallback)
         self["icon_wind"].instance.show()
-        self["icon_wind"].instance.invalidate()
 
         # --- WEATHER ICON MANAGEMENT (ANIMATION OR STATIC) ---
         # NOTE: This block has been moved to the bottom to avoid early return
@@ -2039,7 +2016,7 @@ class Foreca_Preview(Screen, HelpableScreen):
                 icon_path = get_icon_path(f"{self.pic}.png") if is_valid(
                     self.pic) else get_icon_path("d000.png")
                 if icon_path:
-                    self["icon_weather"].instance.setPixmapFromFile(icon_path)
+                    set_pixmap(self["icon_weather"], icon_path)
                     self["icon_weather"].show()
                 else:
                     self["icon_weather"].hide()
@@ -2048,12 +2025,11 @@ class Foreca_Preview(Screen, HelpableScreen):
             icon_path = get_icon_path(f"{self.pic}.png") if is_valid(
                 self.pic) else get_icon_path("d000.png")
             if icon_path:
-                self["icon_weather"].instance.setPixmapFromFile(icon_path)
+                set_pixmap(self["icon_weather"], icon_path)
                 self["icon_weather"].show()
             else:
                 self["icon_weather"].hide()
-        # Final invalidation of the screen
-        self.instance.invalidate()
+        # No full-screen invalidate: only the changed widgets are redrawn
 
         # --- DEBUG DISPLAYED VALUES ---
         if DEBUG:
@@ -2506,8 +2482,13 @@ class Foreca_Preview(Screen, HelpableScreen):
             # Calculate offset manually? Better to use datetime.timezone
             tz = datetime.timezone(datetime.timedelta(hours=self.tz_offset))
             now = now.astimezone(tz)
-        time_str = now.strftime("%H:%M:%S")
-        self["current_time"].setText(time_str)
+        # Anti-flicker: no seconds -> one redraw per minute instead of one
+        # per second over the semi-transparent header
+        time_str = now.strftime(
+            "%H:%M:%S")
+        if time_str != getattr(self, "_last_time_str", None):
+            self._last_time_str = time_str
+            self["current_time"].setText(time_str)
 
     def _update_button(self):
         if DEBUG:
@@ -2531,8 +2512,7 @@ class Foreca_Preview(Screen, HelpableScreen):
                 if self[name].instance:
                     if DEBUG:
                         print(f"[DEBUG] {name} instance OK")
-                    self[name].instance.setBackgroundColor(self.color)
-                    self[name].instance.invalidate()
+                    set_background_color(self[name], self.color)
                 else:
                     if DEBUG:
                         print(
@@ -2555,12 +2535,30 @@ class Foreca_Preview(Screen, HelpableScreen):
                 "transp_bg_keys"]:
             if name in self:
                 if self[name].instance:
-                    self[name].instance.setBackgroundColor(transparent_color)
-                    self[name].instance.invalidate()
+                    set_background_color(self[name], transparent_color)
                 else:
                     if DEBUG:
                         print(f"[DEBUG] {name} instance is None")
-        self.instance.invalidate()
+
+        # Widgets that change often (animated icons, clock with seconds):
+        # solid background equal to the panel under them instead of
+        # transparent="1". A transparent widget forces the redraw of the
+        # screen, plate and panel below at every frame, which on OpenPLi
+        # (no double buffering) is visible as flicker; with a solid
+        # background only the widget's own rectangle is repainted.
+        for name in (
+                "icon_weather",
+                "icon_wind_direction",
+                "icon_wind_speed",
+                "current_time"):
+            if name in self and self[name].instance:
+                try:
+                    if not getattr(self[name], "_foreca_solid", False):
+                        self[name].instance.setTransparent(0)
+                        self[name]._foreca_solid = True
+                    set_background_color(self[name], transparent_color)
+                except Exception as e:
+                    print("[Foreca1] solid background error:", name, e)
 
     def _widget_ready(self, name):
         """True if the widget exists in this screen AND in the loaded skin
@@ -2579,8 +2577,7 @@ class Foreca_Preview(Screen, HelpableScreen):
                 continue
             has_day = i < len(self.day_strip)
             color = selected if (i == self.tag and has_day) else clear
-            self[name].instance.setBackgroundColor(color)
-            self[name].instance.invalidate()
+            set_background_color(self[name], color)
 
     def _panel_tint(self, rgb):
         """Color with the panels' alpha (transparency setting) and the given
@@ -2593,13 +2590,11 @@ class Foreca_Preview(Screen, HelpableScreen):
         """Tiles, compass disc and divider follow the transparency setting."""
         for name in HOME_TILE_WIDGETS:
             if self._widget_ready(name):
-                self[name].instance.setBackgroundColor(
-                    self._panel_tint(HOME_TILE_RGB))
-                self[name].instance.invalidate()
+                set_background_color(self[name],
+                                     self._panel_tint(HOME_TILE_RGB))
         if self._widget_ready("divider_line"):
-            self["divider_line"].instance.setBackgroundColor(
-                self._panel_tint(HOME_DIVIDER_RGB))
-            self["divider_line"].instance.invalidate()
+            set_background_color(self["divider_line"],
+                                 self._panel_tint(HOME_DIVIDER_RGB))
 
     def _update_day_strip(self):
         """Fill the 10-day strip: short day name, icon, max/min."""
@@ -2636,7 +2631,7 @@ class Foreca_Preview(Screen, HelpableScreen):
                 icon_path = get_icon_path(
                     "%s.png" % cond) if is_valid(cond) else None
                 if icon_path and exists(icon_path):
-                    self[icon_w].instance.setPixmapFromFile(icon_path)
+                    set_pixmap(self[icon_w], icon_path)
                     self[icon_w].show()
                 else:
                     self[icon_w].hide()
@@ -2750,7 +2745,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         """
         # Update main moon widgets
         if "icon_moon" in self and icon_path and exists(icon_path):
-            self["icon_moon"].instance.setPixmapFromFile(icon_path)
+            set_pixmap(self["icon_moon"], icon_path)
         if "moon_label" in self:
             self["moon_label"].setText(_(phase_name))
         if "moon_illum" in self:
@@ -2838,8 +2833,6 @@ class Foreca_Preview(Screen, HelpableScreen):
                     f"  Moonset     : {self['moonset_value'].getText()}")
             write_current_weather_debug("-" * 60)
 
-        self.instance.invalidate()
-
     def _moon_api_callback(self, api_data):
         """
         Callback for USNO API. Only updates rise and set times.
@@ -2857,16 +2850,12 @@ class Foreca_Preview(Screen, HelpableScreen):
             if "moonrise_value" in self and api_data.get(
                     "rise", "N/A") != "N/A":
                 self["moonrise_value"].setText(api_data["rise"])
-                self["moonrise_value"].instance.invalidate()
             if "moonset_value" in self and api_data.get("set", "N/A") != "N/A":
                 self["moonset_value"].setText(api_data["set"])
-                self["moonset_value"].instance.invalidate()
 
             # Do NOT touch icon_moon, moon_label, moon_illum, illum_bar, moon_distance
             # They are already correctly set by _update_moon using internal
             # calculations.
-
-            self.instance.invalidate()
 
         reactor.callFromThread(update_ui)
 

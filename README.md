@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Enigma2-Plugin-orange.svg" alt="Enigma2 Plugin">
   </a>
   <a href="https://github.com/Belfagor2005/ForecaOne">
-    <img src="https://img.shields.io/badge/Version-1.4.0-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.4.2-blue.svg" alt="Version">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
     <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License">
@@ -463,6 +463,14 @@ Checks if an update has been released online and runs it. For safety, the downlo
 ### Plugin Info
 Shows version, authors and credits.
 
+## Flicker on OpenPLi
+
+On images without double buffering (e.g. **OpenPLi**) every redraw of a widget placed on a semi-transparent panel repaints the panel first, which is visible as flicker. The plugin handles it by itself, with animations kept:
+- each icon/animation frame is decoded only once and kept in memory, then reused;
+- an image or a color that did not change is never redrawn;
+- no more full-screen redraws after each update;
+- animated icons and the clock have a solid background equal to the panel, so each frame repaints only their own area instead of the screen below.
+
 ## Custom Skins
 
 The plugin ships **one skin per screen**, in `skins/fhd/`, designed at 1920×1080. It is scaled automatically at load time to the current resolution (HD 1280×720, WQHD 2560×1440, UHD…): positions, sizes, fonts, corner radii and list templates.
@@ -555,6 +563,16 @@ An example file `api_config.txt.example` is created automatically in `/etc/enigm
 - The lunar calendar computes phases for 12 months. On older boxes this can take 2-3 seconds. The computation runs in a background thread so the UI remains responsive.
 
 ## Changelog
+
+### v1.4.2
+- Animated weather and wind icons restored on OpenPLi too: the flicker fix now relies only on frames cached in memory and on skipping unchanged redraws
+- Clock with seconds restored on every image
+- Animated icons and clock drawn on a solid background matching the panel: each frame repaints only their own area, not the screen below (OpenPLi flicker)
+
+### v1.4.1
+- **Fixed flicker on OpenPLi**: each icon frame is decoded only once, images and colors are redrawn only when they change, no more full-screen redraws after each update
+- Temperature overlay redrawn only when temperature, city or icon change
+- OpenPLi is detected automatically: static weather and wind icons, clock without seconds
 
 ### v1.4.0
 - **New home** in foreca.com style: 10-day strip, hourly list with column headers, compact wind block, city in the header

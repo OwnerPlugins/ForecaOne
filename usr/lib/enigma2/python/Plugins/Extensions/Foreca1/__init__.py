@@ -144,7 +144,7 @@ if not hasattr(config.plugins.foreca, 'target_language'):
     config.plugins.foreca.target_language = ConfigSelection(
         choices=LANGUAGE_CHOICES, default='auto')
 
-__version__ = "1.4.0"
+__version__ = "1.4.2"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
@@ -717,6 +717,80 @@ def enforce_cache_limit(cache_dir, max_files=500):
 DEFAULT_DATA_DIR = join(PLUGIN_PATH, "data")
 DEFAULT_SYSTEM_FILES = ("color_database.txt", "new_city.cfg",
                         "unit_config.cfg", "set_alpha.conf", "set_color.conf")
+
+
+# ============================================================
+# ANTI-FLICKER (OpenPLi and other images without double buffering)
+# ============================================================
+# Every redraw of a widget that sits on a semi-transparent panel repaints
+# the panel first and the widget after: with animated icons (5 frames/s,
+# each decoded again from disk) and a clock with seconds this is visible
+# as flicker on OpenPLi. Helpers used by all screens (animations stay on):
+#   * get_cached_pixmap(): each PNG/frame is decoded once, then reused
+#   * set_pixmap(): no redraw when the widget already shows that image
+#   * set_background_color(): no redraw when the color did not change
+_PIXMAP_CACHE = {}
+_PIXMAP_CACHE_MAX = 400
+
+
+def get_cached_pixmap(path):
+    """Decoded pixmap for `path`, decoded only once per session."""
+    pix = _PIXMAP_CACHE.get(path)
+    if pix is None and path and exists(path):
+        try:
+            from Tools.LoadPixmap import LoadPixmap
+            pix = LoadPixmap(path)
+        except Exception:
+            pix = None
+        if pix is not None:
+            if len(_PIXMAP_CACHE) >= _PIXMAP_CACHE_MAX:
+                _PIXMAP_CACHE.clear()
+            _PIXMAP_CACHE[path] = pix
+    return pix
+
+
+def set_pixmap(widget, path):
+    """Show `path` in a Pixmap widget without redrawing when unchanged.
+    Returns True if the widget shows the image."""
+    try:
+        instance = widget.instance
+    except Exception:
+        instance = None
+    if instance is None or not path:
+        return False
+    if getattr(widget, "_foreca_pixmap_path", None) == path:
+        return True
+    pix = get_cached_pixmap(path)
+    try:
+        if pix is not None:
+            instance.setPixmap(pix)
+        else:
+            instance.setPixmapFromFile(path)
+        widget._foreca_pixmap_path = path
+        return True
+    except Exception as e:
+        if DEBUG:
+            print("[Foreca1] set_pixmap error %s: %s" % (path, e))
+        return False
+
+
+def set_background_color(widget, color):
+    """setBackgroundColor + invalidate only when the color changes."""
+    try:
+        instance = widget.instance
+    except Exception:
+        instance = None
+    if instance is None:
+        return
+    try:
+        key = color.argb()
+    except Exception:
+        key = None
+    if key is not None and getattr(widget, "_foreca_bg", None) == key:
+        return
+    instance.setBackgroundColor(color)
+    instance.invalidate()
+    widget._foreca_bg = key
 
 
 def ensure_default_files():
