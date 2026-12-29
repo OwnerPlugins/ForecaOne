@@ -400,10 +400,10 @@ msgid "Evening"
 msgstr "Abend"
 
 msgid "Exit"
-msgstr "Ausfahrt"
+msgstr "Beenden"
 
 msgid "Exit - End"
-msgstr "Ausstieg – Ende"
+msgstr "Beenden – Ende"
 
 msgid "Exit / Close legend"
 msgstr "Legende beenden/schließen"
@@ -1234,7 +1234,7 @@ msgid "Show info"
 msgstr "Infos anzeigen"
 
 msgid "Showers"
-msgstr "Duschen"
+msgstr "Schauer"
 
 msgid "Sky"
 msgstr "Himmel"
