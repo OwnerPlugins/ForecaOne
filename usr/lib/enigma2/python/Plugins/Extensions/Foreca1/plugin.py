@@ -25,7 +25,7 @@ from Screens.Screen import Screen
 from Screens.HelpMenu import HelpableScreen
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
-from Components.config import ConfigPassword, ConfigText, NoSave, getConfigListEntry
+from Components.config import config, configfile, ConfigPassword, ConfigText, NoSave, getConfigListEntry
 
 from enigma import gRGB, eTimer
 from skin import parseColor
@@ -691,6 +691,7 @@ class Foreca_Preview(Screen, HelpableScreen):
         self.onClose.append(self._mark_screen_closed)
         self.onLayoutFinish.append(self.StartPageFirst)
         self.onLayoutFinish.append(self._update_moon)
+        self.onLayoutFinish.append(self._auto_update_check)
         self.onShow.append(self._update_button)
 
     def _mark_screen_closed(self):
@@ -976,6 +977,9 @@ class Foreca_Preview(Screen, HelpableScreen):
             (_("Temperature Overlay"), "overlay_toggle"),
             (_("API Settings"), "api_setup"),
             (_("Check for updates"), "update"),
+            (_("Notify new versions: %s") % (
+                _("yes") if config.plugins.foreca.update_notify.value else _("no")),
+             "update_notify"),
             (_("Cleanup temp files"), "cleanup"),
             (_("Translation Settings"), "translation"),
             (_("Info"), "info"),
@@ -1085,6 +1089,12 @@ class Foreca_Preview(Screen, HelpableScreen):
                 self.after_main_menu, ForecaSetup)
         elif key == "update":
             self.update_me()
+        elif key == "update_notify":
+            notify = config.plugins.foreca.update_notify
+            notify.value = not notify.value
+            notify.save()
+            configfile.save()
+            self.Menu()
         elif key == "maps":
             self.open_maps_menu()
         elif key == "rainviewer":
@@ -2197,6 +2207,93 @@ class Foreca_Preview(Screen, HelpableScreen):
                 f"FORECAST UPDATE END: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
             write_forecast_weather_debug("=" * 70 + "\n")
 
+    # ---- automatic check: silent, once a day, popup for a new version ----
+    def _auto_update_check(self):
+        if not config.plugins.foreca.update_notify.value:
+            return
+        passed = int(time.time()) - \
+            config.plugins.foreca.last_update_check.value
+        if 0 <= passed < 86400:
+            return
+        Thread(target=self._auto_update_worker, daemon=True).start()
+
+    def _auto_update_worker(self):
+        try:
+            resp = requests.get(INSTALLER_URL, timeout=10)
+            if resp.status_code != 200:
+                raise RuntimeError("HTTP %s" % resp.status_code)
+            version, changelog = self._parse_installer(resp.text)
+            newer = self._version_tuple(version) > self._version_tuple(VERSION)
+        except Exception as e:
+            # No network: nothing on screen, new try at the next opening
+            print("[Foreca1] automatic update check:", e)
+            return
+        from twisted.internet import reactor
+        reactor.callFromThread(
+            self._auto_update_done, version, changelog, newer)
+
+    def _auto_update_done(self, version, changelog, newer, tries=0):
+        if getattr(self, "_screen_closed", False):
+            return
+        if newer and not (
+                self.session.current_dialog is self and getattr(
+                    self, "execing", False)):
+            # Another window is in front: wait up to one minute
+            if tries < 30:
+                from twisted.internet import reactor
+                reactor.callLater(
+                    2,
+                    self._auto_update_done,
+                    version,
+                    changelog,
+                    newer,
+                    tries + 1)
+            return
+        config.plugins.foreca.last_update_check.value = int(time.time())
+        config.plugins.foreca.last_update_check.save()
+        configfile.save()
+        if newer:
+            # default No: OK pressed by chance must not start an update
+            self.session.openWithCallback(
+                self._auto_update_answer,
+                MessageBox,
+                self._update_text(version, changelog),
+                MessageBox.TYPE_YESNO,
+                default=False)
+
+    def _auto_update_answer(self, answer):
+        if answer:
+            self.install_update(True, INSTALLER_URL)
+
+    @staticmethod
+    def _version_tuple(version):
+        return tuple(int(part) for part in version.split('.'))
+
+    @staticmethod
+    def _parse_installer(data):
+        """Version and changelog written at the top of installer.sh"""
+        version, changelog = None, ""
+        for line in data.splitlines():
+            for key in ("version=", "changelog="):
+                if line.startswith(key):
+                    value = line[len(key):].strip().strip("'\"")
+                    if key == "version=" and version is None:
+                        version = value
+                    elif key == "changelog=" and not changelog:
+                        changelog = value.replace("\\n", "\n")
+        if not version:
+            raise ValueError("version not found in installer.sh")
+        return version, changelog
+
+    @staticmethod
+    def _update_text(version, changelog):
+        msg = _("New version {version} is available.").format(
+            version=version) + "\n"
+        if changelog:
+            msg += _("Changelog: {changelog}").format(
+                changelog=changelog[:400]) + "\n"
+        return msg + _("Do you want to install it now?")
+
     def update_me(self):
         """Checks for updates and asks for confirmation to install them.
         The download runs in a thread: the GUI no longer freezes."""
@@ -2228,23 +2325,9 @@ class Foreca_Preview(Screen, HelpableScreen):
                 MessageBox.TYPE_ERROR)
             return
         try:
-            remote_version = None
-            remote_changelog = ""
-            for line in data.splitlines():
-                if line.startswith("version="):
-                    # assume format: version='1.0.0' or version="1.0.0"
-                    if "'" in line:
-                        remote_version = line.split("'")[1]
-                    else:
-                        remote_version = line.split("=")[1].strip().strip('"')
-                elif line.startswith("changelog="):
-                    if "'" in line:
-                        remote_changelog = line.split("'")[1]
-                    else:
-                        remote_changelog = line.split(
-                            "=")[1].strip().strip('"')
-
-            if remote_version is None:
+            try:
+                remote_version, remote_changelog = self._parse_installer(data)
+            except ValueError:
                 self.session.open(
                     MessageBox,
                     _("Could not parse version information."),
@@ -2253,21 +2336,12 @@ class Foreca_Preview(Screen, HelpableScreen):
 
             current_version = VERSION
 
-            # Helper function to compare versions like "1.0.0"
-            def version_tuple(v):
-                return tuple(map(int, v.split('.')))
-
-            remote_t = version_tuple(remote_version)
-            current_t = version_tuple(current_version)
+            remote_t = self._version_tuple(remote_version)
+            current_t = self._version_tuple(current_version)
 
             if remote_t > current_t:
                 # New version available
-                msg = _("New version {version} is available.").format(
-                    version=remote_version) + "\n"
-                if remote_changelog:
-                    msg += _("Changelog: {changelog}").format(
-                        changelog=remote_changelog) + "\n"
-                msg += _("Do you want to install it now?")
+                msg = self._update_text(remote_version, remote_changelog)
                 self.session.openWithCallback(
                     lambda answer: self.install_update(answer, INSTALLER_URL),
                     MessageBox,

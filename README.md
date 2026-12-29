@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Enigma2-Plugin-orange.svg" alt="Enigma2 Plugin">
   </a>
   <a href="https://github.com/Belfagor2005/ForecaOne">
-    <img src="https://img.shields.io/badge/Version-1.4.2-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.4.3-blue.svg" alt="Version">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
     <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License">
@@ -563,6 +563,9 @@ An example file `api_config.txt.example` is created automatically in `/etc/enigm
 - The lunar calendar computes phases for 12 months. On older boxes this can take 2-3 seconds. The computation runs in a background thread so the UI remains responsive.
 
 ## Changelog
+
+### v1.4.3
+- Popup when a new version is available, checked once a day when the plugin opens (can be turned off: Menu -> Notify new versions)
 
 ### v1.4.2
 - Animated weather and wind icons restored on OpenPLi too: the flicker fix now relies only on frames cached in memory and on skipping unchanged redraws

@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='1.4.2'
-changelog='v1.4.2 - animations back on OpenPLi:\n- Weather and wind icons animated again on every image\n- Flicker fix based on frames cached in memory and no redraw when nothing changed\n- Clock with seconds restored\n- Animated icons and clock on a solid background: only their own area is redrawn (no full screen redraw on OpenPLi)'
+version='1.4.3'
+changelog='v1.4.3:\n- Popup when a new version is available (menu: Notify new versions)'
 TMPPATH=/tmp/ForecaOne-install
 FILEPATH=/tmp/ForecaOne-main.tar.gz
 

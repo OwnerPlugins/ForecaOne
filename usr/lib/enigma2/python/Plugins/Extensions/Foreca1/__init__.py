@@ -16,7 +16,7 @@ import re
 # ============================================================
 # CONFIGURATION IMPORTS FOR TRANSLATION ENGINE
 # ============================================================
-from Components.config import config, ConfigSubsection, ConfigBoolean, ConfigSelection
+from Components.config import config, ConfigSubsection, ConfigBoolean, ConfigInteger, ConfigSelection
 
 # Ensure config namespace exists (idempotent: do not recreate on re-import)
 if not hasattr(config.plugins, 'foreca'):
@@ -144,7 +144,14 @@ if not hasattr(config.plugins.foreca, 'target_language'):
     config.plugins.foreca.target_language = ConfigSelection(
         choices=LANGUAGE_CHOICES, default='auto')
 
-__version__ = "1.4.2"
+# Popup when a new version is online (checked once a day, on opening)
+if not hasattr(config.plugins.foreca, 'update_notify'):
+    config.plugins.foreca.update_notify = ConfigBoolean(default=True)
+if not hasattr(config.plugins.foreca, 'last_update_check'):
+    config.plugins.foreca.last_update_check = ConfigInteger(
+        default=0, limits=(0, 9999999999))
+
+__version__ = "1.4.3"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
@@ -166,7 +173,7 @@ WEATHER_DETAIL_CACHE = join(TEMP_DIR, "weather_detail")
 TOKEN_FILE = join(CACHE_BASE, "token.json")
 WETTERKONTOR_CACHE = join(CACHE_BASE, "wetterkontor/")
 
-INSTALLER_URL = "https://raw.githubusercontent.com/Belfagor2005/ForecaOne/main/installer.sh"
+INSTALLER_URL = "https://raw.githubusercontent.com/OwnerPlugins/ForecaOne/main/installer.sh"
 
 DEBUG = False
 CACHE_EXPIRE = 3600
