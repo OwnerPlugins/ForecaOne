@@ -187,9 +187,7 @@ msgstr "शहर चयन"
 
 #, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"शहर चयन सहायता:\n"
-"\n"
+msgstr "शहर चयन सहायता:"
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "शहर सूची फ़ाइल नहीं मिली! अपने शहर को ऑनलाइन खोजने के लिए लाल दबाएँ।"
@@ -1621,49 +1619,35 @@ msgstr "{hours} घंटा {mins} मिनट"
 
 #, fuzzy
 msgid "• BLUE to save as Home"
-msgstr ""
-"• Home\n"
-" के रूप में सहेजने के लिए नीला\n"
+msgstr "• Home\n के रूप में सहेजने के लिए नीला"
 
 #, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH- 500 शहरों की छलांग लगाने के लिए\n"
+msgstr "• CH+/CH- 500 शहरों की छलांग लगाने के लिए"
 
 #, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr ""
-"• पसंदीदा 1\n"
-" के रूप में सहेजने के लिए हरा\n"
+msgstr "• पसंदीदा 1\n के रूप में सहेजने के लिए हरा"
 
 #, fuzzy
 msgid "• OK to select city"
-msgstr ""
-"• शहर\n"
-" का चयन करना ठीक है\n"
+msgstr "• शहर\n का चयन करना ठीक है"
 
 #, fuzzy
 msgid "• RED to open search keyboard"
-msgstr ""
-"• खोज कीबोर्ड\n"
-" खोलने के लिए लाल\n"
+msgstr "• खोज कीबोर्ड\n खोलने के लिए लाल"
 
 #, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr ""
-"•\n"
-" नेविगेट करने के लिए तीर कुंजियों का उपयोग करें\n"
+msgstr "•\n नेविगेट करने के लिए तीर कुंजियों का उपयोग करें"
 
 #, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL- 100 शहरों की छलांग लगाने के लिए\n"
-"\n"
+msgstr "• VOL+/VOL- 100 शहरों की छलांग लगाने के लिए"
 
 #, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr ""
-"• पसंदीदा 2\n"
-" के रूप में सहेजने के लिए पीला\n"
+msgstr "• पसंदीदा 2\n के रूप में सहेजने के लिए पीला"
 
 msgid "← Frame"
 msgstr "← फ़्रेम"

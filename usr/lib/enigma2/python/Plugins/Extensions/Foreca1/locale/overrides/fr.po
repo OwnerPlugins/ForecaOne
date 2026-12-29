@@ -47,3 +47,9 @@ msgstr "Humid."
 
 msgid "Showers"
 msgstr "Averses"
+
+msgid "Exit"
+msgstr "Quitter"
+
+msgid "Save"
+msgstr "Enregistrer"

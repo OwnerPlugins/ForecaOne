@@ -187,9 +187,7 @@ msgstr "都市の選択"
 
 #, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"都市選択のヘルプ:\n"
-"\n"
+msgstr "都市選択のヘルプ:"
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "都市リスト ファイルが見つかりません!赤色を押してオンラインであなたの都市を検索します。"
@@ -1621,43 +1619,35 @@ msgstr "{hours} 時間 {mins} 分"
 
 #, fuzzy
 msgid "• BLUE to save as Home"
-msgstr ""
-"• Blue は Home\n"
-" として保存します\n"
+msgstr "• Blue は Home\n として保存します"
 
 #, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH- で 500 都市にジャンプ\n"
+msgstr "• CH+/CH- で 500 都市にジャンプ"
 
 #, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr "• 緑色: お気に入りとして保存 1\n"
+msgstr "• 緑色: お気に入りとして保存 1"
 
 #, fuzzy
 msgid "• OK to select city"
-msgstr ""
-"• OK で都市\n"
-"を選択します\n"
+msgstr "• OK で都市\nを選択します"
 
 #, fuzzy
 msgid "• RED to open search keyboard"
-msgstr "• RED で検索キーボードを開きます\n"
+msgstr "• RED で検索キーボードを開きます"
 
 #, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr ""
-"• 矢印キーを使用して\n"
-"に移動します\n"
+msgstr "• 矢印キーを使用して\nに移動します"
 
 #, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL- で 100 都市にジャンプ\n"
-"\n"
+msgstr "• VOL+/VOL- で 100 都市にジャンプ"
 
 #, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr "• 黄色：お気に入りとして保存 2\n"
+msgstr "• 黄色：お気に入りとして保存 2"
 
 msgid "← Frame"
 msgstr "← フレーム"

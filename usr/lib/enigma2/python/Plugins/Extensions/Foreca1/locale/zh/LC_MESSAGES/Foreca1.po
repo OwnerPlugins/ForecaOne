@@ -187,9 +187,7 @@ msgstr "城市选择"
 
 #, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"城市选择帮助：\n"
-"\n"
+msgstr "城市选择帮助："
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "未找到城市列表文件！按红色键在线搜索您的城市。"
@@ -1621,37 +1619,35 @@ msgstr "{hours} 小时 {mins} 分钟"
 
 #, fuzzy
 msgid "• BLUE to save as Home"
-msgstr "• 蓝色保存为Home\n"
+msgstr "• 蓝色保存为Home"
 
 #, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH- 跳跃 500 个城市\n"
+msgstr "• CH+/CH- 跳跃 500 个城市"
 
 #, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr "• 绿色表示另存为收藏夹 1\n"
+msgstr "• 绿色表示另存为收藏夹 1"
 
 #, fuzzy
 msgid "• OK to select city"
-msgstr "• 确定选择城市\n"
+msgstr "• 确定选择城市"
 
 #, fuzzy
 msgid "• RED to open search keyboard"
-msgstr "• 红色打开搜索键盘\n"
+msgstr "• 红色打开搜索键盘"
 
 #, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr "• 使用箭头键导航\n"
+msgstr "• 使用箭头键导航"
 
 #, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL- 跳转100个城市\n"
-"\n"
+msgstr "• VOL+/VOL- 跳转100个城市"
 
 #, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr "• 黄色保存为收藏夹 2\n"
+msgstr "• 黄色保存为收藏夹 2"
 
 msgid "← Frame"
 msgstr "← 框架"

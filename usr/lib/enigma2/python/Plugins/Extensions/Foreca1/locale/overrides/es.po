@@ -47,3 +47,12 @@ msgstr "Hum."
 
 msgid "Showers"
 msgstr "Chubascos"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Exit"
+msgstr "Salir"
+
+msgid "Save"
+msgstr "Guardar"

@@ -187,9 +187,7 @@ msgstr "Wybór miasta"
 
 #, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"Pomoc w wyborze miasta:\n"
-"\n"
+msgstr "Pomoc w wyborze miasta:"
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "Nie znaleziono pliku listy miast! Naciśnij CZERWONY, aby wyszukać swoje miasto w Internecie."
@@ -204,7 +202,7 @@ msgid "Clear"
 msgstr "Jasne"
 
 msgid "Close"
-msgstr "Zamknąć"
+msgstr "Zamknij"
 
 msgid "Close legend"
 msgstr "Zamknij legendę"
@@ -399,7 +397,7 @@ msgid "Evening"
 msgstr "Wieczór"
 
 msgid "Exit"
-msgstr "Wyjście"
+msgstr "Wyjdź"
 
 msgid "Exit - End"
 msgstr "Wyjście - Koniec"
@@ -1167,7 +1165,7 @@ msgid "Satellite photos coming soon!"
 msgstr "Zdjęcia satelitarne już wkrótce!"
 
 msgid "Save"
-msgstr "Ratować"
+msgstr "Zapisz"
 
 msgid "Save API settings"
 msgstr "Zapisz ustawienia API"
@@ -1621,37 +1619,35 @@ msgstr "{hours} godz. {mins} min"
 
 #, fuzzy
 msgid "• BLUE to save as Home"
-msgstr "• NIEBIESKI, aby zapisać jako Home\n"
+msgstr "• NIEBIESKI, aby zapisać jako Home"
 
 #, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH-, aby przeskoczyć 500 miast\n"
+msgstr "• CH+/CH-, aby przeskoczyć 500 miast"
 
 #, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr "• ZIELONY, aby zapisać jako Ulubione 1\n"
+msgstr "• ZIELONY, aby zapisać jako Ulubione 1"
 
 #, fuzzy
 msgid "• OK to select city"
-msgstr "• OK, aby wybrać miasto\n"
+msgstr "• OK, aby wybrać miasto"
 
 #, fuzzy
 msgid "• RED to open search keyboard"
-msgstr "• CZERWONY, aby otworzyć klawiaturę wyszukiwania\n"
+msgstr "• CZERWONY, aby otworzyć klawiaturę wyszukiwania"
 
 #, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr "• Użyj klawiszy strzałek, aby nawigować\n"
+msgstr "• Użyj klawiszy strzałek, aby nawigować"
 
 #, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL-, aby przeskoczyć 100 miast\n"
-"\n"
+msgstr "• VOL+/VOL-, aby przeskoczyć 100 miast"
 
 #, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr "• ŻÓŁTY, aby zapisać jako Ulubione 2\n"
+msgstr "• ŻÓŁTY, aby zapisać jako Ulubione 2"
 
 msgid "← Frame"
 msgstr "← Rama"

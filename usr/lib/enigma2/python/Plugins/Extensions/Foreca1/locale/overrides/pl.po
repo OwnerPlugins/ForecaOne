@@ -50,3 +50,12 @@ msgstr "Foreca One Pogoda i prognoza ver. %s"
 
 msgid "Showers"
 msgstr "Przelotne opady"
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "Exit"
+msgstr "Wyjdź"
+
+msgid "Save"
+msgstr "Zapisz"

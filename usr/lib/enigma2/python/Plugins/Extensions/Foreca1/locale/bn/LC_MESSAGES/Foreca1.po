@@ -187,9 +187,7 @@ msgstr "সিটি নির্বাচন"
 
 #, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"শহর নির্বাচন সহায়তা:\n"
-"\n"
+msgstr "শহর নির্বাচন সহায়তা:"
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "শহরের তালিকা ফাইল পাওয়া যায়নি! অনলাইনে আপনার শহর অনুসন্ধান করতে লাল টিপুন।"
@@ -1621,46 +1619,35 @@ msgstr "{hours} ঘন্টা {mins} মিনিট"
 
 #, fuzzy
 msgid "• BLUE to save as Home"
-msgstr ""
-"• Home\n"
-" হিসাবে সংরক্ষণ করতে নীল\n"
+msgstr "• Home\n হিসাবে সংরক্ষণ করতে নীল"
 
 #, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH- 500টি শহর ইএসসি_0 লাফ দিতে\n"
+msgstr "• CH+/CH- 500টি শহর ইএসসি_0 লাফ দিতে"
 
 #, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr ""
-"• প্রিয় 1\n"
-" হিসাবে সংরক্ষণ করতে সবুজ৷\n"
+msgstr "• প্রিয় 1\n হিসাবে সংরক্ষণ করতে সবুজ৷"
 
 #, fuzzy
 msgid "• OK to select city"
-msgstr ""
-"• শহর নির্বাচন করতে ঠিক আছে\n"
-"৷\n"
+msgstr "• শহর নির্বাচন করতে ঠিক আছে\n৷"
 
 #, fuzzy
 msgid "• RED to open search keyboard"
-msgstr "• সার্চ কীবোর্ড খোলার জন্য লাল।\n"
+msgstr "• সার্চ কীবোর্ড খোলার জন্য লাল।"
 
 #, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr "• ইএসসি_0 নেভিগেট করতে তীর কীগুলি ব্যবহার করুন৷\n"
+msgstr "• ইএসসি_0 নেভিগেট করতে তীর কীগুলি ব্যবহার করুন৷"
 
 #, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL- 100টি শহরে লাফানোর জন্য\n"
-"\n"
-"৷\n"
+msgstr "• VOL+/VOL- 100টি শহরে লাফানোর জন্য\n\n৷"
 
 #, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr ""
-"• প্রিয় 2\n"
-" হিসাবে সংরক্ষণ করতে হলুদ৷\n"
+msgstr "• প্রিয় 2\n হিসাবে সংরক্ষণ করতে হলুদ৷"
 
 msgid "← Frame"
 msgstr "← ফ্রেম"
