@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Információk megjelenítése"
 
 msgid "Showers"
-msgstr "Zuhanyzók"
+msgstr "Záporok"
 
 msgid "Slovakia"
 msgstr "Szlovákia"

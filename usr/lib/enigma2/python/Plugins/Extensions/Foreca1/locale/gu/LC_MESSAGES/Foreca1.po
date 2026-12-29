@@ -113,7 +113,7 @@ msgid "API user"
 msgstr "API વપરાશકર્તા"
 
 msgid "Apparent magnitude: {:.2f}"
-msgstr "દેખીતી તીવ્રતા: __CSH__0__"
+msgstr "દેખીતી તીવ્રતા: {:.2f}"
 
 msgid "AQI {}"
 msgstr "AQI {}"

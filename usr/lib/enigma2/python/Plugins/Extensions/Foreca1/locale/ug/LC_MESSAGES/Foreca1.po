@@ -98,7 +98,7 @@ msgid "Angular diameter: N/A"
 msgstr "بۇلۇڭ دىئامېتىرى: N / A."
 
 msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
-msgstr "API سەپلىمە ھۆججىتى تېپىلمىدى!"
+msgstr "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
 
 msgid "API credentials not configured."
 msgstr "API كىنىشكىسى سەپلەنمىگەن."
@@ -329,10 +329,10 @@ msgid "Dewpoint {}°C"
 msgstr "Dewpoint {} ° C."
 
 msgid "Dewpoint: %d%s"
-msgstr "چۈشۈش نۇقتىسى:% d% s"
+msgstr "چۈشۈش نۇقتىسى:%d%s"
 
 msgid "Dewpoint: %s°C"
-msgstr "چۈشۈش نۇقتىسى:% s ° C."
+msgstr "چۈشۈش نۇقتىسى:%s ° C."
 
 msgid "Dewpoint: N/A"
 msgstr "Dewpoint: N / A."
@@ -350,7 +350,7 @@ msgid "Distance: {} km"
 msgstr "ئارىلىقى: {} km"
 
 msgid "Distance: %s"
-msgstr "ئارىلىقى:% s"
+msgstr "ئارىلىقى:%s"
 
 msgid "Do you want to install it now?"
 msgstr "ھازىر قاچىلىماقچىمۇ؟"
@@ -419,7 +419,7 @@ msgid "Fahrenheit, mph, inHg"
 msgstr "Fahrenheit, mph, inHg"
 
 msgid "Failed to write configuration file:\n%s"
-msgstr "سەپلىمە ھۆججىتىنى يېزىش مەغلۇب بولدى: \n% s"
+msgstr "سەپلىمە ھۆججىتىنى يېزىش مەغلۇب بولدى: \n%s"
 
 msgid "Faster: {}s"
 msgstr "تېز: {} s"
@@ -455,10 +455,10 @@ msgid "Feels like: {}°C"
 msgstr "ھېس قىلىدۇ: {} ° C."
 
 msgid "Feels like: %d%s"
-msgstr "ھېس قىلىدۇ:% d% s"
+msgstr "ھېس قىلىدۇ:%d%s"
 
 msgid "Feels like: %s°C"
-msgstr "ھېس قىلىدۇ:% s ° C."
+msgstr "ھېس قىلىدۇ:%s ° C."
 
 msgid "Feels like: N/A"
 msgstr "ھېس قىلىدۇ: N / A."
@@ -500,10 +500,10 @@ msgid "Foreca One Setup"
 msgstr "Foreca One Setup"
 
 msgid "Foreca One Stations: {} stations nearby ({})"
-msgstr "Foreca One بېكىتى: near} يېقىن ئەتراپتىكى بېكەتلەر ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One ھاۋارايى ۋە ئالدىن مەلۇمات. % s"
+msgstr "Foreca One ھاۋارايى ۋە ئالدىن مەلۇمات. %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "Foreca بىر ھاۋارايىدىن ئالدىن مەلۇمات"
@@ -590,7 +590,7 @@ msgid "Humidity: {}%"
 msgstr "نەملىك: {}%"
 
 msgid "Humidity: %s%%"
-msgstr "نەملىك:% s %%"
+msgstr "نەملىك:%s %%"
 
 msgid "Hungary"
 msgstr "ۋېنگىرىيە"
@@ -602,13 +602,13 @@ msgid "Illumination"
 msgstr "يورۇتۇش"
 
 msgid "Illumination: {:.1f}%"
-msgstr "يورۇتۇش: __CSH_0 __%"
+msgstr "يورۇتۇش: {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
-msgstr "رەسىم __PYPH_0 __ / __ PYPH_1__ - %(day)s"
+msgstr "رەسىم %(current)d / %(total)d - %(day)s"
 
 msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
-msgstr "رەسىم __PYPH_0 __ / __ PYPH_1__ - %(day)s (توختىتىلدى)"
+msgstr "رەسىم %(current)d / %(total)d - %(day)s (توختىتىلدى)"
 
 msgid "Image not available"
 msgstr "رەسىم يوق"
@@ -884,7 +884,7 @@ msgid "Open Map"
 msgstr "خەرىتىنى ئېچىڭ"
 
 msgid "Original design and idea by %s"
-msgstr "ئەسلى لايىھە ۋە ئىدىيە% s"
+msgstr "ئەسلى لايىھە ۋە ئىدىيە%s"
 
 msgid "Overcast"
 msgstr "قاپقارا"
@@ -1019,10 +1019,10 @@ msgid "Pressure: {} hPa"
 msgstr "بېسىم: {} hPa"
 
 msgid "Pressure: %s"
-msgstr "بېسىم:% s"
+msgstr "بېسىم:%s"
 
 msgid "Pressure: %s hPa"
-msgstr "بېسىم:% s hPa"
+msgstr "بېسىم:%s hPa"
 
 msgid "Pressure: N/A"
 msgstr "بېسىم: N / A."
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "ئۇچۇر كۆرسەت"
 
 msgid "Showers"
-msgstr "Showers"
+msgstr "يامغۇر"
 
 msgid "Slovakia"
 msgstr "سلوۋاكىيە"
@@ -1241,10 +1241,10 @@ msgid "Temperature: {}°C"
 msgstr "تېمپېراتۇرا: {} ° C."
 
 msgid "Temperature: %d%s"
-msgstr "تېمپېراتۇرا:% d% s"
+msgstr "تېمپېراتۇرا:%d%s"
 
 msgid "Temperature: %s°C"
-msgstr "تېمپېراتۇرا:% s ° C."
+msgstr "تېمپېراتۇرا:%s ° C."
 
 msgid "Temperature: N/A"
 msgstr "تېمپېراتۇرا: N / A."
@@ -1394,7 +1394,7 @@ msgid "Visibility: {} m"
 msgstr "كۆرۈنۈشچانلىقى: {} m"
 
 msgid "Visibility: %s m"
-msgstr "كۆرۈنۈشچانلىقى:% s m"
+msgstr "كۆرۈنۈشچانلىقى:%s m"
 
 msgid "W"
 msgstr "W."
@@ -1475,10 +1475,10 @@ msgid "Wind: {} km/h {}"
 msgstr "شامال: {} km / h {}"
 
 msgid "Wind: %d %s %s"
-msgstr "شامال:% d% s% s"
+msgstr "شامال:%d%s%s"
 
 msgid "Wind: %s km/h %s"
-msgstr "شامال:% s km / h% s"
+msgstr "شامال:%s km / h%s"
 
 msgid "Wind: N/A"
 msgstr "شامال: N / A."

@@ -505,7 +505,7 @@ msgid "Foreca One Weather Forecast"
 msgstr "Foreca One Hava Durumu Tahmini"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Hava Durumu ve Tahmin ver. %S"
+msgstr "Foreca One Hava Durumu ve Tahmin ver. %s"
 
 msgid "Foreca One | Map {}"
 msgstr "Foreca Bir | Harita {}"
@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{} için tahmin"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "'%s' için yerel olarak %d şehir bulundu"
+msgstr "Yerel olarak %d şehir bulundu: '%s'"
 
 msgid "Found %d cities online for '%s'"
-msgstr "'%s' için çevrimiçi %d şehir bulundu"
+msgstr "Çevrimiçi %d şehir bulundu: '%s'"
 
 msgid "Frame →"
 msgstr "Çerçeve →"
@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "Bilgileri göster"
 
 msgid "Showers"
-msgstr "Duşlar"
+msgstr "Sağanak yağış"
 
 msgid "Sky"
 msgstr "Gökyüzü"

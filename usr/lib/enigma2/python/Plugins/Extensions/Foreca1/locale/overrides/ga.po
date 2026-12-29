@@ -1,0 +1,14 @@
+# Reviewed translations for "ga": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+msgid "Gust: {:.1f} {}"
+msgstr "Séideán: {:.1f} {}"
+
+msgid "Illumination: {:.1f}%"
+msgstr "Soilsiú: {:.1f}%"
+
+msgid "Showers"
+msgstr "Ceathanna"

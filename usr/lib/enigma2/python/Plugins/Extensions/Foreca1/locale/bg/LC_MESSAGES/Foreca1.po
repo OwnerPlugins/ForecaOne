@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Покажи информация"
 
 msgid "Showers"
-msgstr "Душове"
+msgstr "Превалявания"
 
 msgid "Slovakia"
 msgstr "Словакия"

@@ -329,10 +329,10 @@ msgid "Dewpoint {}°C"
 msgstr "Çyg nokady {} ° C."
 
 msgid "Dewpoint: %d%s"
-msgstr "Çekiş nokady:% d% s"
+msgstr "Çekiş nokady:%d%s"
 
 msgid "Dewpoint: %s°C"
-msgstr "Çyg nokady:% s ° C."
+msgstr "Çyg nokady:%s ° C."
 
 msgid "Dewpoint: N/A"
 msgstr "Çekiş nokady: N / A."
@@ -350,7 +350,7 @@ msgid "Distance: {} km"
 msgstr "Aralyk: {} km"
 
 msgid "Distance: %s"
-msgstr "Aralyk:% s"
+msgstr "Aralyk:%s"
 
 msgid "Do you want to install it now?"
 msgstr "Indi gurmak isleýärsiňizmi?"
@@ -419,7 +419,7 @@ msgid "Fahrenheit, mph, inHg"
 msgstr "Fahrenheit, mil, inHg"
 
 msgid "Failed to write configuration file:\n%s"
-msgstr "Sazlama faýly ýazyp bilmedi: \n% s"
+msgstr "Sazlama faýly ýazyp bilmedi: \n%s"
 
 msgid "Faster: {}s"
 msgstr "Çalt: {} s"
@@ -443,7 +443,7 @@ msgid "Feels like {}"
 msgstr "{} Aly duýulýar"
 
 msgid "Feels like {}{}"
-msgstr "{} {Like ýaly duýulýar"
+msgstr "Feels like {}{}"
 
 msgid "Feels like: {}"
 msgstr "Düşünýär: {}"
@@ -455,10 +455,10 @@ msgid "Feels like: {}°C"
 msgstr "Düşünýär: {} ° C."
 
 msgid "Feels like: %d%s"
-msgstr "Düşünýär:% d% s"
+msgstr "Düşünýär:%d%s"
 
 msgid "Feels like: %s°C"
-msgstr "Düşünýär:% s ° C."
+msgstr "Düşünýär:%s ° C."
 
 msgid "Feels like: N/A"
 msgstr "Düşünýär: N / A."
@@ -500,10 +500,10 @@ msgid "Foreca One Setup"
 msgstr "Foreca Bir gurnama"
 
 msgid "Foreca One Stations: {} stations nearby ({})"
-msgstr "“Foreca One” stansiýalary: nearby} golaýdaky stansiýalar ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca Bir howa we çaklama ver. % s"
+msgstr "Foreca Bir howa we çaklama ver. %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "Foreca bir howa maglumaty"
@@ -590,7 +590,7 @@ msgid "Humidity: {}%"
 msgstr "Çyglylyk: {}%"
 
 msgid "Humidity: %s%%"
-msgstr "Çyglylyk:% s %%"
+msgstr "Çyglylyk:%s %%"
 
 msgid "Hungary"
 msgstr "Wengriýa"
@@ -602,13 +602,13 @@ msgid "Illumination"
 msgstr "Yşyklandyryş"
 
 msgid "Illumination: {:.1f}%"
-msgstr "Yşyklandyryş: __CSH_0 __%"
+msgstr "Yşyklandyryş: {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
-msgstr "Surat __PYPH_0 __ / __ PYPH_1__ - %(day)s"
+msgstr "Surat %(current)d / %(total)d - %(day)s"
 
 msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
-msgstr "Surat __PYPH_0 __ / __ PYPH_1__ - %(day)s (Duruzyldy)"
+msgstr "Surat %(current)d / %(total)d - %(day)s (Duruzyldy)"
 
 msgid "Image not available"
 msgstr "Surat elýeterli däl"
@@ -884,7 +884,7 @@ msgid "Open Map"
 msgstr "Kartany açyň"
 
 msgid "Original design and idea by %s"
-msgstr "Asyl dizaýn we ideýa% s"
+msgstr "Asyl dizaýn we ideýa%s"
 
 msgid "Overcast"
 msgstr "Garaňky"
@@ -1019,10 +1019,10 @@ msgid "Pressure: {} hPa"
 msgstr "Basyş: {} hPa"
 
 msgid "Pressure: %s"
-msgstr "Basyş:% s"
+msgstr "Basyş:%s"
 
 msgid "Pressure: %s hPa"
-msgstr "Basyş:% s hPa"
+msgstr "Basyş:%s hPa"
 
 msgid "Pressure: N/A"
 msgstr "Basyş: N / A."
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Maglumat görkez"
 
 msgid "Showers"
-msgstr "Duş"
+msgstr "Ýagyş"
 
 msgid "Slovakia"
 msgstr "Slowakiýa"
@@ -1241,10 +1241,10 @@ msgid "Temperature: {}°C"
 msgstr "Temperatura: {} ° C."
 
 msgid "Temperature: %d%s"
-msgstr "Temperatura:% d% s"
+msgstr "Temperatura:%d%s"
 
 msgid "Temperature: %s°C"
-msgstr "Temperatura:% s ° C."
+msgstr "Temperatura:%s ° C."
 
 msgid "Temperature: N/A"
 msgstr "Temperatura: N / A."
@@ -1394,7 +1394,7 @@ msgid "Visibility: {} m"
 msgstr "Görünýänligi: {} m"
 
 msgid "Visibility: %s m"
-msgstr "Görünýänligi:% s m"
+msgstr "Görünýänligi:%s m"
 
 msgid "W"
 msgstr "W."
@@ -1469,16 +1469,16 @@ msgid "Wind: {}"
 msgstr "Windel: {}"
 
 msgid "Wind: {} {} {}"
-msgstr "Windel: {} {}}}"
+msgstr "Wind: {} {} {}"
 
 msgid "Wind: {} km/h {}"
 msgstr "Windel: {} km / sag {}"
 
 msgid "Wind: %d %s %s"
-msgstr "Windel:% d% s% s"
+msgstr "Windel:%d%s%s"
 
 msgid "Wind: %s km/h %s"
-msgstr "Windel:% s km / sag% s"
+msgstr "Windel:%s km / sag%s"
 
 msgid "Wind: N/A"
 msgstr "Windel: N / A."

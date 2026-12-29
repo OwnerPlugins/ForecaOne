@@ -44,3 +44,6 @@ msgstr "بارش"
 
 msgid "Hum."
 msgstr "رطوبت"
+
+msgid "Showers"
+msgstr "رگبار"

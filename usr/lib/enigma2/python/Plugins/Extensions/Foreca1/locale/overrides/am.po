@@ -1,0 +1,17 @@
+# Reviewed translations for "am": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: am\n"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "ከአዲስ ጨረቃ ጀምሮ ያለው ዕድሜ፡ {:.1f} ቀናት"
+
+msgid "Changelog: {changelog}"
+msgstr "ለውጥ መዝገብ፡ {changelog}"
+
+msgid "Illumination: {:.1f}%"
+msgstr "ብርሃን፡ {:.1f}%"
+
+msgid "Showers"
+msgstr "ዝናብ"

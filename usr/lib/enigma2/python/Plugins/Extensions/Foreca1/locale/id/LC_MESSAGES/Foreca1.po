@@ -505,7 +505,7 @@ msgid "Foreca One Weather Forecast"
 msgstr "Prakiraan Cuaca Foreca Satu"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Cuaca dan Prakiraan ver. %S"
+msgstr "Foreca One Cuaca dan Prakiraan ver. %s"
 
 msgid "Foreca One | Map {}"
 msgstr "Foreca Satu | Peta {}"

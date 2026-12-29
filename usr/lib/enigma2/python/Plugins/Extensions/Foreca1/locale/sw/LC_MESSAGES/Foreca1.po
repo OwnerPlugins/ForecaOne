@@ -401,7 +401,7 @@ msgid "Evening"
 msgstr "Jioni"
 
 msgid "Exit"
-msgstr "Utgång"
+msgstr "Toka"
 
 msgid "Exit - End"
 msgstr "Toka - Mwisho"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Onyesha habari"
 
 msgid "Showers"
-msgstr "Manyunyu"
+msgstr "Mvua"
 
 msgid "Slovakia"
 msgstr "Slovakia"

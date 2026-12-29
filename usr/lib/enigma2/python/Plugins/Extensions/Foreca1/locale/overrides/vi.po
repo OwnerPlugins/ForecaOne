@@ -44,3 +44,6 @@ msgstr "Mưa"
 
 msgid "Hum."
 msgstr "Độ ẩm"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Thời tiết và Dự báo ver. %s"

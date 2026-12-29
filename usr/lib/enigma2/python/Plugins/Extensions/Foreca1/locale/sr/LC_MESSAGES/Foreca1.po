@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "{hours} h {mins} min"
-msgstr "__ЦСХ_0__ х __ЦСХ_1__ мин"
+msgstr "{hours} х {mins} мин"
 
 msgid "• BLUE to save as Home\n"
 msgstr "• ПЛАВА да сачувате као ХомеЕСЦ_0\n"
@@ -86,19 +86,19 @@ msgid "Afternoon"
 msgstr "поподне"
 
 msgid "Age since New Moon: {:.1f} days"
-msgstr "Старост од младог Месеца: __ЦСХ_0__ дана"
+msgstr "Старост од младог Месеца: {:.1f} дана"
 
 msgid "Age: N/A"
 msgstr "Старост: Н/А"
 
 msgid "Angular diameter: {:.0f}″"
-msgstr "Угаони пречник: __ЦСХ_0__″"
+msgstr "Угаони пречник: {:.0f}″"
 
 msgid "Angular diameter: N/A"
 msgstr "Угаони пречник: Н/А"
 
 msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
-msgstr "АПИ конфигурациона датотека није пронађена!ЕСЦ_0ЕСЦ_1Молимо креирајте датотеку:ЕСЦ_2__ЦСХ_0__ЕСЦ_3ЕСЦ_4са вашим Фореца АПИ акредитивима."
+msgstr "АПИ конфигурациона датотека није пронађена!\n\nМолимо креирајте датотеку:\n{0}\n\nса вашим Фореца АПИ акредитивима."
 
 msgid "API credentials not configured."
 msgstr "АПИ акредитиви нису конфигурисани."
@@ -113,7 +113,7 @@ msgid "API user"
 msgstr "Корисник АПИ-ја"
 
 msgid "Apparent magnitude: {:.2f}"
-msgstr "Привидна величина: __ЦСХ_0__"
+msgstr "Привидна величина: {:.2f}"
 
 msgid "AQI {}"
 msgstr "АКИ {}"
@@ -182,7 +182,7 @@ msgid "Celsius, km/h, hPa"
 msgstr "Целзијус, км/х, хПа"
 
 msgid "Changelog: {changelog}"
-msgstr "Дневник промена: __ЦСХ_0__"
+msgstr "Дневник промена: {changelog}"
 
 msgid "Changes apply immediately"
 msgstr "Промене се примењују одмах"
@@ -329,10 +329,10 @@ msgid "Dewpoint {}°C"
 msgstr "Тачка росе {}°Ц"
 
 msgid "Dewpoint: %d%s"
-msgstr "Тачка росе: %д%с"
+msgstr "Тачка росе: %d%s"
 
 msgid "Dewpoint: %s°C"
-msgstr "Тачка росе: %с°Ц"
+msgstr "Тачка росе: %s°Ц"
 
 msgid "Dewpoint: N/A"
 msgstr "Тачка росе: Н/А"
@@ -350,7 +350,7 @@ msgid "Distance: {} km"
 msgstr "Удаљеност: {} км"
 
 msgid "Distance: %s"
-msgstr "Удаљеност: %с"
+msgstr "Удаљеност: %s"
 
 msgid "Do you want to install it now?"
 msgstr "Да ли желите да га инсталирате сада?"
@@ -419,7 +419,7 @@ msgid "Fahrenheit, mph, inHg"
 msgstr "Фаренхајт, мпх, инХг"
 
 msgid "Failed to write configuration file:\n%s"
-msgstr "Писање конфигурационе датотеке:ЕСЦ_0%с није успело"
+msgstr "Писање конфигурационе датотеке:\n%s није успело"
 
 msgid "Faster: {}s"
 msgstr "Брже: {}с"
@@ -455,10 +455,10 @@ msgid "Feels like: {}°C"
 msgstr "Осећа се као: {}°Ц"
 
 msgid "Feels like: %d%s"
-msgstr "Осећа се као: %д%с"
+msgstr "Осећа се као: %d%s"
 
 msgid "Feels like: %s°C"
-msgstr "Осећа се као: %с°Ц"
+msgstr "Осећа се као: %s°Ц"
 
 msgid "Feels like: N/A"
 msgstr "Осећа се као: Н/А"
@@ -503,7 +503,7 @@ msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Фореца Оне станице: {} станица у близини ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Фореца Оне Веатхер анд Форецаст вер. %с"
+msgstr "Foreca One Време и прогноза ver. %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "Фореца Оне временска прогноза"
@@ -548,7 +548,7 @@ msgid "Gust {}"
 msgstr "налет {}"
 
 msgid "Gust: {:.1f} {}"
-msgstr "Налет: __ЦСХ_0__ {}"
+msgstr "Налет: {:.1f} {}"
 
 msgid "Hamburg"
 msgstr "Хамбург"
@@ -590,7 +590,7 @@ msgid "Humidity: {}%"
 msgstr "Влажност: {}%"
 
 msgid "Humidity: %s%%"
-msgstr "Влажност: %с%%"
+msgstr "Влажност: %s%%"
 
 msgid "Hungary"
 msgstr "Мађарска"
@@ -602,13 +602,13 @@ msgid "Illumination"
 msgstr "Осветљење"
 
 msgid "Illumination: {:.1f}%"
-msgstr "Осветљење: __ЦСХ_0__%"
+msgstr "Осветљење: {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
-msgstr "Слика __ПИПХ_0__/__ПИПХ_1__ – __ПИПХ_2__"
+msgstr "Слика %(current)d/%(total)d – %(day)s"
 
 msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
-msgstr "Слика __ПИПХ_0__/__ПИПХ_1__ – __ПИПХ_2__ (Паузирано)"
+msgstr "Слика %(current)d/%(total)d – %(day)s (Паузирано)"
 
 msgid "Image not available"
 msgstr "Слика није доступна"
@@ -803,7 +803,7 @@ msgid "New Moon"
 msgstr "Млад Месец"
 
 msgid "New version {version} is available."
-msgstr "Доступна је нова верзија __ЦСХ_0__."
+msgstr "Доступна је нова верзија {version}."
 
 msgid "Next"
 msgstr "Следеће"
@@ -884,7 +884,7 @@ msgid "Open Map"
 msgstr "Отворите мапу"
 
 msgid "Original design and idea by %s"
-msgstr "Оригинални дизајн и идеја %с"
+msgstr "Оригинални дизајн и идеја %s"
 
 msgid "Overcast"
 msgstr "Облачно"
@@ -1019,10 +1019,10 @@ msgid "Pressure: {} hPa"
 msgstr "Притисак: {} хПа"
 
 msgid "Pressure: %s"
-msgstr "Притисак: %с"
+msgstr "Притисак: %s"
 
 msgid "Pressure: %s hPa"
-msgstr "Притисак: %с хПа"
+msgstr "Притисак: %s хПа"
 
 msgid "Pressure: N/A"
 msgstr "Притисак: Н/А"
@@ -1055,7 +1055,7 @@ msgid "Rain prob.: N/A"
 msgstr "Киша проб.: Н/А"
 
 msgid "Rain: {:.1f} {}"
-msgstr "Киша: __ЦСХ_0__ {}"
+msgstr "Киша: {:.1f} {}"
 
 msgid "RainViewer Radar"
 msgstr "РаинВиевер Радар"
@@ -1085,7 +1085,7 @@ msgid "Rise"
 msgstr "Устани"
 
 msgid "Rise azimuth: {:.0f}°"
-msgstr "Азимут успона: __ЦСХ_0__°"
+msgstr "Азимут успона: {:.0f}°"
 
 msgid "Rise azimuth: N/A"
 msgstr "Азимут пораста: Н/А"
@@ -1157,7 +1157,7 @@ msgid "Selected hour details"
 msgstr "Детаљи одабраног сата"
 
 msgid "Set azimuth: {:.0f}°"
-msgstr "Подесите азимут: __ЦСХ_0__°"
+msgstr "Подесите азимут: {:.0f}°"
 
 msgid "Set azimuth: N/A"
 msgstr "Подесите азимут: Н/А"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Прикажи информације"
 
 msgid "Showers"
-msgstr "Тушеви"
+msgstr "Пљускови"
 
 msgid "Slovakia"
 msgstr "Словакиа"
@@ -1241,19 +1241,19 @@ msgid "Temperature: {}°C"
 msgstr "Температура: {}°Ц"
 
 msgid "Temperature: %d%s"
-msgstr "Температура: %д%с"
+msgstr "Температура: %d%s"
 
 msgid "Temperature: %s°C"
-msgstr "Температура: %с°Ц"
+msgstr "Температура: %s°Ц"
 
 msgid "Temperature: N/A"
 msgstr "Температура: Н/А"
 
 msgid "Thanks {thanks} and other friends for suggestions"
-msgstr "Хвала __ЦСХ_0__ и другим пријатељима на предлозима"
+msgstr "Хвала {thanks} и другим пријатељима на предлозима"
 
 msgid "The remote version ({remote}) is older than the current one ({current})."
-msgstr "Удаљена верзија (__ЦСХ_0__) је старија од тренутне (__ЦСХ_1__)."
+msgstr "Удаљена верзија ({remote}) је старија од тренутне ({current})."
 
 msgid "Thin upper cloud"
 msgstr "Танак горњи облак"
@@ -1289,7 +1289,7 @@ msgid "Transit (culmination): {}"
 msgstr "Транзит (кулминација): {}"
 
 msgid "Transit altitude: {:.0f}°"
-msgstr "Висина транзита: __ЦСХ_0__°"
+msgstr "Висина транзита: {:.0f}°"
 
 msgid "Transit altitude: N/A"
 msgstr "Транзитна висина: Н/А"
@@ -1394,7 +1394,7 @@ msgid "Visibility: {} m"
 msgstr "Видљивост: {} м"
 
 msgid "Visibility: %s m"
-msgstr "Видљивост: %с м"
+msgstr "Видљивост: %s м"
 
 msgid "W"
 msgstr "В"
@@ -1463,7 +1463,7 @@ msgid "Wind speed {}"
 msgstr "брзина ветра {}"
 
 msgid "Wind speed: {:.1f} {}"
-msgstr "Брзина ветра: __ЦСХ_0__ {}"
+msgstr "Брзина ветра: {:.1f} {}"
 
 msgid "Wind: {}"
 msgstr "Ветар: {}"
@@ -1475,10 +1475,10 @@ msgid "Wind: {} km/h {}"
 msgstr "Ветар: {} км/х {}"
 
 msgid "Wind: %d %s %s"
-msgstr "Ветар: %д %с %с"
+msgstr "Ветар: %d %s %s"
 
 msgid "Wind: %s km/h %s"
-msgstr "Ветар: %с км/х %с"
+msgstr "Ветар: %s км/х %s"
 
 msgid "Wind: N/A"
 msgstr "Ветар: Н/А"
@@ -1490,7 +1490,7 @@ msgid "Yellow - Favorite 2"
 msgstr "Жута - Фаворит 2"
 
 msgid "You already have version {version} installed.\nDo you want to reinstall it?"
-msgstr "Већ имате инсталирану верзију __ЦСХ_0__.ЕСЦ_0Да ли желите да је поново инсталирате?"
+msgstr "Већ имате инсталирану верзију {version}.\nДа ли желите да је поново инсталирате?"
 
 msgid "Zoom In"
 msgstr "Увећај"

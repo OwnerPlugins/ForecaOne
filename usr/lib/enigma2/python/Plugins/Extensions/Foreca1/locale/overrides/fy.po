@@ -1,0 +1,8 @@
+# Reviewed translations for "fy": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fy\n"
+
+msgid "Showers"
+msgstr "Buien"

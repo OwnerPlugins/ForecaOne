@@ -505,7 +505,7 @@ msgid "Foreca One Weather Forecast"
 msgstr "फ़ोरेका वन मौसम पूर्वानुमान"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "फ़ोरेका वन मौसम और पूर्वानुमान देखें। %एस"
+msgstr "Foreca One मौसम और पूर्वानुमान ver. %s"
 
 msgid "Foreca One | Map {}"
 msgstr "फ़ोरेका वन | मानचित्र {}"
@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{} के लिए पूर्वानुमान"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "'%s' के लिए स्थानीय स्तर पर %d शहर मिले"
+msgstr "स्थानीय स्तर पर %d शहर मिले: '%s'"
 
 msgid "Found %d cities online for '%s'"
-msgstr "'%s' के लिए %d शहर ऑनलाइन मिले"
+msgstr "%d शहर ऑनलाइन मिले: '%s'"
 
 msgid "Frame →"
 msgstr "फ़्रेम →"

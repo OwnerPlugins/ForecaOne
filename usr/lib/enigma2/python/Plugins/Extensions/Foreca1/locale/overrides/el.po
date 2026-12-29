@@ -1,0 +1,11 @@
+# Reviewed translations for "el": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Καιρός και Πρόγνωση ver. %s"
+
+msgid "Showers"
+msgstr "Βροχές"

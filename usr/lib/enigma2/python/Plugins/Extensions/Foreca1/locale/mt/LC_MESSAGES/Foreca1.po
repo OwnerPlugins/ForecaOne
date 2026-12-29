@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Uri l-informazzjoni"
 
 msgid "Showers"
-msgstr "Doċoċ"
+msgstr "Ħalbiet tax-xita"
 
 msgid "Slovakia"
 msgstr "Is-Slovakkja"

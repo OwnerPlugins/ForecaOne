@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "ინფორმაციის ჩვენება"
 
 msgid "Showers"
-msgstr "საშხაპეები"
+msgstr "წვიმა"
 
 msgid "Slovakia"
 msgstr "სლოვაკეთი"

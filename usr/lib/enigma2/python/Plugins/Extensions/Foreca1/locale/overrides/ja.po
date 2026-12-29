@@ -44,3 +44,12 @@ msgstr "降水"
 
 msgid "Hum."
 msgstr "湿度"
+
+msgid "Showers"
+msgstr "にわか雨"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "ローカルで %d 都市が見つかりました: '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "オンラインで %d 都市が見つかりました: '%s'"

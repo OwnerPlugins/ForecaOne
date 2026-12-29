@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{} 的预测"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "在本地找到“%s”的 %d 个城市"
+msgstr "在本地找到 %d 个城市：“%s”"
 
 msgid "Found %d cities online for '%s'"
-msgstr "在线找到“%s”的 %d 个城市"
+msgstr "在线找到 %d 个城市：“%s”"
 
 msgid "Frame →"
 msgstr "框架 →"

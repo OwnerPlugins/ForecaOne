@@ -89,7 +89,7 @@ msgid "Advanced"
 msgstr "Avanzato"
 
 msgid "Advanced Unit Settings"
-msgstr "Impostazioni avanzate dell'unità"
+msgstr "Impostazioni avanzate unità di misura"
 
 msgid "Afternoon"
 msgstr "Pomeriggio"
@@ -164,7 +164,7 @@ msgid "Calculating..."
 msgstr "Calcolo..."
 
 msgid "Cancel"
-msgstr "Cancellare"
+msgstr "Annulla"
 
 msgid "Celsius, km/h, hPa"
 msgstr "Celsius, km/h, hPa"
@@ -197,13 +197,13 @@ msgid "Cleanup temp files"
 msgstr "Pulisci i file temporanei"
 
 msgid "Clear"
-msgstr "Chiaro"
+msgstr "Sereno"
 
 msgid "Close"
-msgstr "Vicino"
+msgstr "Chiudi"
 
 msgid "Close legend"
-msgstr "Chiudi leggenda"
+msgstr "Chiudi legenda"
 
 msgid "Close setup without saving"
 msgstr "Chiudi la configurazione senza salvare"
@@ -227,7 +227,7 @@ msgid "Cloudy and snow showers"
 msgstr "Nuvoloso e rovesci di neve"
 
 msgid "Cloudy and wet snow showers"
-msgstr "Nevicate nuvolose e bagnate"
+msgstr "Nuvoloso e rovesci di neve bagnata"
 
 msgid "Cloudy, thunderstorms with rain"
 msgstr "Nuvoloso, temporali con pioggia"
@@ -383,7 +383,7 @@ msgid "Error loading maps. Check connection."
 msgstr "Errore durante il caricamento delle mappe. Controlla la connessione."
 
 msgid "Error saving favorite!"
-msgstr "Errore durante il salvataggio dei preferiti!"
+msgstr "Errore durante il salvataggio del preferito!"
 
 msgid "Europe"
 msgstr "Europa"
@@ -395,10 +395,10 @@ msgid "Evening"
 msgstr "Sera"
 
 msgid "Exit"
-msgstr "Uscita"
+msgstr "Esci"
 
 msgid "Exit - End"
-msgstr "Esci - Fine"
+msgstr "Esci"
 
 msgid "Exit / Close legend"
 msgstr "Esci/Chiudi legenda"
@@ -410,7 +410,7 @@ msgid "Extreme / thunderstorms"
 msgstr "Estremi/Temporali"
 
 msgid "Fahrenheit, mph, inHg"
-msgstr "Fahrenheit, mph, polliciHg"
+msgstr "Fahrenheit, mph, inHg"
 
 msgid ""
 "Failed to write configuration file:\n"
@@ -483,7 +483,7 @@ msgid "Foreca API settings saved successfully."
 msgstr "Impostazioni API Foreca salvate correttamente."
 
 msgid "Foreca One"
-msgstr "Foreca Uno"
+msgstr "Foreca One"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Mappe Foreca One Live (API)"
@@ -501,10 +501,10 @@ msgid "Foreca One Weather Forecast"
 msgstr "Previsioni meteo Foreca One"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Meteo e previsioni ver. %S"
+msgstr "Foreca One Meteo e previsioni ver. %s"
 
 msgid "Foreca One | Map {}"
-msgstr "Foreca Uno | Mappa {}"
+msgstr "Foreca One | Mappa {}"
 
 msgid "Forecast for {}"
 msgstr "Previsione per {}"
@@ -516,10 +516,10 @@ msgid "Found %d cities online for '%s'"
 msgstr "Trovate %d città online per '%s'"
 
 msgid "Frame →"
-msgstr "Cornice →"
+msgstr "Fotogramma →"
 
 msgid "Frame: {}"
-msgstr "Telaio: {}"
+msgstr "Fotogramma: {}"
 
 msgid "France"
 msgstr "Francia"
@@ -540,7 +540,7 @@ msgid "Germany"
 msgstr "Germania"
 
 msgid "Good"
-msgstr "Bene"
+msgstr "Buono"
 
 msgid "Great Britain"
 msgstr "Gran Bretagna"
@@ -639,7 +639,7 @@ msgid "Info"
 msgstr "Informazioni"
 
 msgid "Info - About"
-msgstr "Informazioni - Informazioni"
+msgstr "Info - Informazioni"
 
 msgid ""
 "Installer has a syntax error:\n"
@@ -661,13 +661,13 @@ msgid "Jump 100 down"
 msgstr "Salta 100 giù"
 
 msgid "Jump 100 up"
-msgstr "Salta 100 in più"
+msgstr "Salta 100 su"
 
 msgid "Jump 500 down"
 msgstr "Salta 500 giù"
 
 msgid "Jump 500 up"
-msgstr "Salta 500 in più"
+msgstr "Salta 500 su"
 
 msgid "Keyboard"
 msgstr "Tastiera"
@@ -682,7 +682,7 @@ msgid "Latvia"
 msgstr "Lettonia"
 
 msgid "Left - Previous day"
-msgstr "A sinistra: il giorno precedente"
+msgstr "Sinistra: giorno precedente"
 
 msgid "Left arrow - Previous day"
 msgstr "Freccia sinistra: giorno precedente"
@@ -709,7 +709,7 @@ msgid "Loading nearby stations..."
 msgstr "Caricamento stazioni vicine..."
 
 msgid "Loading tiles..."
-msgstr "Caricamento delle tessere..."
+msgstr "Caricamento dei riquadri..."
 
 msgid "Loading weekly forecast..."
 msgstr "Caricamento previsione settimanale..."
@@ -736,7 +736,7 @@ msgid "Magnitude: N/A"
 msgstr "Magnitudo: N/D"
 
 msgid "Map & Tiles Loaded"
-msgstr "Mappa e tessere caricate"
+msgstr "Mappa e riquadri caricati"
 
 msgid "Map loaded"
 msgstr "Mappa caricata"
@@ -781,7 +781,7 @@ msgid "Min {} / Max {}"
 msgstr "Min {} / Max {}"
 
 msgid "Moderate"
-msgstr "Moderare"
+msgstr "Moderato"
 
 msgid "Moderate (20-40 km/h)"
 msgstr "Moderato (20-40 km/ora)"
@@ -811,22 +811,22 @@ msgid "Morning"
 msgstr "Mattina"
 
 msgid "Mostly clear"
-msgstr "Per lo più chiaro"
+msgstr "Per lo più sereno"
 
 msgid "Move Down"
 msgstr "Sposta giù"
 
 msgid "Move Up"
-msgstr "Spostati in alto"
+msgstr "Sposta su"
 
 msgid "Move down"
-msgstr "Spostati giù"
+msgstr "Sposta giù"
 
 msgid "Move the overlay (1-9 / arrows)"
 msgstr "Sposta l'overlay (1-9 / frecce)"
 
 msgid "Move up"
-msgstr "Vai su"
+msgstr "Sposta su"
 
 msgid "N"
 msgstr "N"
@@ -844,7 +844,7 @@ msgid "New version {version} is available."
 msgstr "La nuova versione {version} è disponibile."
 
 msgid "Next"
-msgstr "Prossimo"
+msgstr "Successivo"
 
 msgid "Next Image"
 msgstr "Immagine successiva"
@@ -970,7 +970,7 @@ msgid "Overlay: %s"
 msgstr "Overlay: %s"
 
 msgid "Overnight"
-msgstr "Pernottamento"
+msgstr "Notte"
 
 msgid "Page Down"
 msgstr "Pagina giù"
@@ -985,7 +985,7 @@ msgid "Page up"
 msgstr "Pagina su"
 
 msgid "Pan down"
-msgstr "Panoramica"
+msgstr "Panoramica giù"
 
 msgid "Pan left"
 msgstr "Panoramica a sinistra"
@@ -994,7 +994,7 @@ msgid "Pan right"
 msgstr "Panoramica a destra"
 
 msgid "Pan up"
-msgstr "Panoramica"
+msgstr "Panoramica su"
 
 msgid "Partly cloudy"
 msgstr "Parzialmente nuvoloso"
@@ -1099,7 +1099,7 @@ msgid "Previous time"
 msgstr "La volta precedente"
 
 msgid "Rain Prob."
-msgstr "Probabile pioggia"
+msgstr "Prob. pioggia"
 
 msgid "Rain prob. {}%"
 msgstr "Prob. pioggia {}%"
@@ -1129,7 +1129,7 @@ msgid "Rhineland-Palatine"
 msgstr "Renania-Palatino"
 
 msgid "Right - Next day"
-msgstr "Giusto: il giorno dopo"
+msgstr "Destra: giorno successivo"
 
 msgid "Right arrow - Next day"
 msgstr "Freccia destra: giorno successivo"
@@ -1138,10 +1138,10 @@ msgid "Rise"
 msgstr "Sorge"
 
 msgid "Rise azimuth: N/A"
-msgstr "Aumento dell'azimut: N/D"
+msgstr "Azimut del sorgere: N/D"
 
 msgid "Rise azimuth: {:.0f}°"
-msgstr "Azimut di aumento: {:.0f}°"
+msgstr "Azimut del sorgere: {:.0f}°"
 
 msgid "Russia"
 msgstr "Russia"
@@ -1192,7 +1192,7 @@ msgid "Searching for '%s'..."
 msgstr "Ricerca di '%s'..."
 
 msgid "Select"
-msgstr "Selezionare"
+msgstr "Seleziona"
 
 msgid "Select Region"
 msgstr "Seleziona Regione"
@@ -1207,19 +1207,19 @@ msgid "Select unit system"
 msgstr "Seleziona il sistema di unità"
 
 msgid "Select wind unit"
-msgstr "Seleziona l'unità eolica"
+msgstr "Seleziona l'unità del vento"
 
 msgid "Select {} unit"
-msgstr "Seleziona {} unità"
+msgstr "Seleziona unità: {}"
 
 msgid "Selected hour details"
 msgstr "Dettagli dell'ora selezionata"
 
 msgid "Set azimuth: N/A"
-msgstr "Imposta l'azimut: N/D"
+msgstr "Azimut del tramonto: N/D"
 
 msgid "Set azimuth: {:.0f}°"
-msgstr "Imposta l'azimut: {:.0f}°"
+msgstr "Azimut del tramonto: {:.0f}°"
 
 msgid "Sets"
 msgstr "Tramonta"
@@ -1228,7 +1228,7 @@ msgid "Show info"
 msgstr "Mostra informazioni"
 
 msgid "Showers"
-msgstr "Docce"
+msgstr "Rovesci"
 
 msgid "Sky"
 msgstr "Cielo"
@@ -1354,7 +1354,7 @@ msgid "Toggle legend"
 msgstr "Attiva/disattiva la legenda"
 
 msgid "Token expire hours"
-msgstr "Il token scade ore"
+msgstr "Scadenza token (ore)"
 
 msgid "Token expire hours must be -1 or a positive number."
 msgstr "L'orario di scadenza del token deve essere -1 o un numero positivo."
@@ -1402,13 +1402,13 @@ msgid "Unhealthy for sensitives"
 msgstr "Malsano per i sensibili"
 
 msgid "Unit Settings"
-msgstr "Impostazioni dell'unità"
+msgstr "Impostazioni unità di misura"
 
 msgid "Unit Settings (Advanced)"
-msgstr "Impostazioni unità (avanzate)"
+msgstr "Unità di misura (avanzate)"
 
 msgid "Unit Settings (Simple)"
-msgstr "Impostazioni unità (semplice)"
+msgstr "Unità di misura (semplici)"
 
 msgid "Unknown"
 msgstr "Sconosciuto"
@@ -1495,7 +1495,7 @@ msgid "Waxing Gibbous"
 msgstr "Gibbosa crescente"
 
 msgid "Weather"
-msgstr "Tempo atmosferico"
+msgstr "Meteo"
 
 msgid "Weather Map"
 msgstr "Mappa meteorologica"
@@ -1534,7 +1534,7 @@ msgid "Wind Direction today"
 msgstr "Direzione del vento oggi"
 
 msgid "Wind Direction tomorrow"
-msgstr "Domani direzione del vento"
+msgstr "Direzione del vento domani"
 
 msgid "Wind direction"
 msgstr "Direzione del vento"
@@ -1583,7 +1583,7 @@ msgid "Zoom In"
 msgstr "Zoom avanti"
 
 msgid "Zoom Out"
-msgstr "Rimpicciolisci"
+msgstr "Zoom indietro"
 
 msgid "Zoom+"
 msgstr "Zoom+"
@@ -1637,7 +1637,7 @@ msgid "• YELLOW to save as Favorite 2"
 msgstr "• GIALLO per salvare come Preferito 2"
 
 msgid "← Frame"
-msgstr "← Cornice"
+msgstr "← Fotogramma"
 
 msgid "Anti-flicker mode: %s"
 msgstr "Modalità anti-sfarfallio: %s"

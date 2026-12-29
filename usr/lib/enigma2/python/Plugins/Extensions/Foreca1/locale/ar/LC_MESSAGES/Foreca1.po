@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "عرض المعلومات"
 
 msgid "Showers"
-msgstr "الاستحمام"
+msgstr "زخات مطر"
 
 msgid "Sky"
 msgstr "السماء"

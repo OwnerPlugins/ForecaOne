@@ -1,0 +1,11 @@
+# Reviewed translations for "nb": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
+
+msgid "Showers"
+msgstr "Byger"
+
+msgid "Exit"
+msgstr "Avslutt"

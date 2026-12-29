@@ -44,3 +44,12 @@ msgstr "वर्षा"
 
 msgid "Hum."
 msgstr "नमी"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One मौसम और पूर्वानुमान ver. %s"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "स्थानीय स्तर पर %d शहर मिले: '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "%d शहर ऑनलाइन मिले: '%s'"

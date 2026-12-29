@@ -1,0 +1,68 @@
+# Reviewed translations for "or": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: or\n"
+
+msgid "Dewpoint: %d%s"
+msgstr "ଡିୱପଏଣ୍ଟ:%d%s"
+
+msgid "Dewpoint: %s°C"
+msgstr "ଡିୱପଏଣ୍ଟ:%s ° C"
+
+msgid "Distance: %s"
+msgstr "ଦୂରତା:%s"
+
+msgid "Failed to write configuration file:\n%s"
+msgstr "ବିନ୍ୟାସ ଫାଇଲ ଲେଖିବାରେ ବିଫଳ: \n%s |"
+
+msgid "Feels like {}{}"
+msgstr "Feels like {}{}"
+
+msgid "Feels like: %d%s"
+msgstr "ଅନୁଭବ କରେ:%d%s |"
+
+msgid "Feels like: %s°C"
+msgstr "ଅନୁଭବ କରେ:%s ° C"
+
+msgid "Foreca One Stations: {} stations nearby ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "ଫୋରେକା ଏକ ପାଣିପାଗ ଏବଂ ପୂର୍ବାନୁମାନ ver। %s"
+
+msgid "Humidity: %s%%"
+msgstr "ଆର୍ଦ୍ରତା:%s %%"
+
+msgid "Illumination: {:.1f}%"
+msgstr "ଆଲୋକ: {:.1f}%"
+
+msgid "Image %(current)d/%(total)d – %(day)s"
+msgstr "ପ୍ରତିଛବି %(current)d / %(total)d - %(day)s"
+
+msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
+msgstr "ପ୍ରତିଛବି %(current)d / %(total)d - %(day)s (ବିରତ)"
+
+msgid "Original design and idea by %s"
+msgstr "%s ଦ୍ୱାରା ମୂଳ ଡିଜାଇନ୍ ଏବଂ ଧାରଣା |"
+
+msgid "Pressure: %s"
+msgstr "ଚାପ:%s"
+
+msgid "Pressure: %s hPa"
+msgstr "ଚାପ:%s hPa"
+
+msgid "Temperature: %d%s"
+msgstr "ତାପମାତ୍ରା:%d%s"
+
+msgid "Temperature: %s°C"
+msgstr "ତାପମାତ୍ରା:%s ° C"
+
+msgid "Visibility: %s m"
+msgstr "ଦୃଶ୍ୟମାନତା:%s ମି"
+
+msgid "Wind: %d %s %s"
+msgstr "ପବନ:%d%s%s |"
+
+msgid "Wind: %s km/h %s"
+msgstr "ପବନ:%s km / h%s"

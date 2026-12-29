@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{} এর পূর্বাভাস"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "'%s'-এর জন্য স্থানীয়ভাবে %d শহর পাওয়া গেছে"
+msgstr "%d শহর স্থানীয়ভাবে পাওয়া গেছে: '%s'"
 
 msgid "Found %d cities online for '%s'"
-msgstr "'%s'-এর জন্য অনলাইনে %d শহর পাওয়া গেছে"
+msgstr "%d শহর অনলাইনে পাওয়া গেছে: '%s'"
 
 msgid "Frame →"
 msgstr "ফ্রেম →"
@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "তথ্য দেখান"
 
 msgid "Showers"
-msgstr "ঝরনা"
+msgstr "বৃষ্টি"
 
 msgid "Sky"
 msgstr "আকাশ"

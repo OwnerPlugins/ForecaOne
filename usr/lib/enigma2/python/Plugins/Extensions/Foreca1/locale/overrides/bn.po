@@ -44,3 +44,12 @@ msgstr "বৃষ্টিপাত"
 
 msgid "Hum."
 msgstr "আর্দ্রতা"
+
+msgid "Showers"
+msgstr "বৃষ্টি"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "%d শহর স্থানীয়ভাবে পাওয়া গেছে: '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "%d শহর অনলাইনে পাওয়া গেছে: '%s'"

@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "Показати інформацію"
 
 msgid "Showers"
-msgstr "Душові кабіни"
+msgstr "Зливи"
 
 msgid "Sky"
 msgstr "Небо"

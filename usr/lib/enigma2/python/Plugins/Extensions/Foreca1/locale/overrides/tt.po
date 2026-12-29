@@ -1,0 +1,74 @@
+# Reviewed translations for "tt": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tt\n"
+
+msgid "Dewpoint: %d%s"
+msgstr "Чишмә ноктасы:%d%s"
+
+msgid "Dewpoint: %s°C"
+msgstr "Чишмә ноктасы:%s ° C."
+
+msgid "Distance: %s"
+msgstr "Аралык:%s"
+
+msgid "Failed to write configuration file:\n%s"
+msgstr "Конфигурация файлын яза алмады: \n%s"
+
+msgid "Faster: {}s"
+msgstr "Faster: {}s"
+
+msgid "Feels like {}{}"
+msgstr "Feels like {}{}"
+
+msgid "Feels like: %d%s"
+msgstr "Кебек:%d%s"
+
+msgid "Feels like: %s°C"
+msgstr "Кебек:%s ° C."
+
+msgid "Foreca One Stations: {} stations nearby ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Weatherава торышы һәм фаразлау. %s"
+
+msgid "Humidity: %s%%"
+msgstr "Дым:%s %%"
+
+msgid "Illumination: {:.1f}%"
+msgstr "Яктырту: {:.1f}%"
+
+msgid "Image %(current)d/%(total)d – %(day)s"
+msgstr "Рәсем %(current)d / %(total)d - %(day)s"
+
+msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
+msgstr "Рәсем %(current)d / %(total)d - %(day)s (Пауза)"
+
+msgid "Original design and idea by %s"
+msgstr "Оригиналь дизайн һәм идея%s буенча"
+
+msgid "Pressure: %s"
+msgstr "Басым:%s"
+
+msgid "Pressure: %s hPa"
+msgstr "Басым:%s hPa"
+
+msgid "Temperature: %d%s"
+msgstr "Температура:%d%s"
+
+msgid "Temperature: %s°C"
+msgstr "Температура:%s ° C."
+
+msgid "Visibility: %s m"
+msgstr "Күренеш:%s м"
+
+msgid "Wind: %d %s %s"
+msgstr "Windил:%d%s%s"
+
+msgid "Wind: %s km/h %s"
+msgstr "Wind: %s km/h %s"
+
+msgid "Showers"
+msgstr "Яңгыр"

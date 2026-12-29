@@ -1,0 +1,8 @@
+# Reviewed translations for "gu": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gu\n"
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "દેખીતી તીવ્રતા: {:.2f}"

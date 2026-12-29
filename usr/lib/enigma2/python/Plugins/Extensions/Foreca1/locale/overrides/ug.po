@@ -1,0 +1,71 @@
+# Reviewed translations for "ug": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ug\n"
+
+msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
+msgstr "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
+
+msgid "Dewpoint: %d%s"
+msgstr "چۈشۈش نۇقتىسى:%d%s"
+
+msgid "Dewpoint: %s°C"
+msgstr "چۈشۈش نۇقتىسى:%s ° C."
+
+msgid "Distance: %s"
+msgstr "ئارىلىقى:%s"
+
+msgid "Failed to write configuration file:\n%s"
+msgstr "سەپلىمە ھۆججىتىنى يېزىش مەغلۇب بولدى: \n%s"
+
+msgid "Feels like: %d%s"
+msgstr "ھېس قىلىدۇ:%d%s"
+
+msgid "Feels like: %s°C"
+msgstr "ھېس قىلىدۇ:%s ° C."
+
+msgid "Foreca One Stations: {} stations nearby ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One ھاۋارايى ۋە ئالدىن مەلۇمات. %s"
+
+msgid "Humidity: %s%%"
+msgstr "نەملىك:%s %%"
+
+msgid "Illumination: {:.1f}%"
+msgstr "يورۇتۇش: {:.1f}%"
+
+msgid "Image %(current)d/%(total)d – %(day)s"
+msgstr "رەسىم %(current)d / %(total)d - %(day)s"
+
+msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
+msgstr "رەسىم %(current)d / %(total)d - %(day)s (توختىتىلدى)"
+
+msgid "Original design and idea by %s"
+msgstr "ئەسلى لايىھە ۋە ئىدىيە%s"
+
+msgid "Pressure: %s"
+msgstr "بېسىم:%s"
+
+msgid "Pressure: %s hPa"
+msgstr "بېسىم:%s hPa"
+
+msgid "Temperature: %d%s"
+msgstr "تېمپېراتۇرا:%d%s"
+
+msgid "Temperature: %s°C"
+msgstr "تېمپېراتۇرا:%s ° C."
+
+msgid "Visibility: %s m"
+msgstr "كۆرۈنۈشچانلىقى:%s m"
+
+msgid "Wind: %d %s %s"
+msgstr "شامال:%d%s%s"
+
+msgid "Wind: %s km/h %s"
+msgstr "شامال:%s km / h%s"
+
+msgid "Showers"
+msgstr "يامغۇر"

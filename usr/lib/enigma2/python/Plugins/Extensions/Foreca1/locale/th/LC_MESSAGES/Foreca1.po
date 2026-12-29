@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "แสดงข้อมูล"
 
 msgid "Showers"
-msgstr "อาบน้ำ"
+msgstr "ฝนซู่"
 
 msgid "Sky"
 msgstr "ท้องฟ้า"

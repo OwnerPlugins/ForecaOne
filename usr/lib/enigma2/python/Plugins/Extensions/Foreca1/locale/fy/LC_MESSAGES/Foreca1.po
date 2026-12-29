@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Ynfo sjen litte"
 
 msgid "Showers"
-msgstr "Dûzen"
+msgstr "Buien"
 
 msgid "Slovakia"
 msgstr "Slowakije"

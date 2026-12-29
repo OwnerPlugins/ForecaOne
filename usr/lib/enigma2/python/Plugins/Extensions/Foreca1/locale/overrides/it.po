@@ -197,3 +197,150 @@ msgstr "• GIALLO per salvare come Preferito 2"
 
 msgid "Please wait ..."
 msgstr "Attendere..."
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Meteo e previsioni ver. %s"
+
+msgid "Showers"
+msgstr "Rovesci"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Clear"
+msgstr "Sereno"
+
+msgid "Mostly clear"
+msgstr "Per lo più sereno"
+
+msgid "Close legend"
+msgstr "Chiudi legenda"
+
+msgid "Exit"
+msgstr "Esci"
+
+msgid "Exit - End"
+msgstr "Esci"
+
+msgid "Foreca One"
+msgstr "Foreca One"
+
+msgid "Foreca One | Map {}"
+msgstr "Foreca One | Mappa {}"
+
+msgid "Advanced Unit Settings"
+msgstr "Impostazioni avanzate unità di misura"
+
+msgid "Unit Settings"
+msgstr "Impostazioni unità di misura"
+
+msgid "Unit Settings (Advanced)"
+msgstr "Unità di misura (avanzate)"
+
+msgid "Unit Settings (Simple)"
+msgstr "Unità di misura (semplici)"
+
+msgid "Select {} unit"
+msgstr "Seleziona unità: {}"
+
+msgid "Select wind unit"
+msgstr "Seleziona l'unità del vento"
+
+msgid "Frame →"
+msgstr "Fotogramma →"
+
+msgid "← Frame"
+msgstr "← Fotogramma"
+
+msgid "Frame: {}"
+msgstr "Fotogramma: {}"
+
+msgid "Good"
+msgstr "Buono"
+
+msgid "Moderate"
+msgstr "Moderato"
+
+msgid "Overnight"
+msgstr "Notte"
+
+msgid "Info - About"
+msgstr "Info - Informazioni"
+
+msgid "Jump 100 up"
+msgstr "Salta 100 su"
+
+msgid "Jump 500 up"
+msgstr "Salta 500 su"
+
+msgid "Move Up"
+msgstr "Sposta su"
+
+msgid "Move up"
+msgstr "Sposta su"
+
+msgid "Move down"
+msgstr "Sposta giù"
+
+msgid "Pan up"
+msgstr "Panoramica su"
+
+msgid "Pan down"
+msgstr "Panoramica giù"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "Left - Previous day"
+msgstr "Sinistra: giorno precedente"
+
+msgid "Right - Next day"
+msgstr "Destra: giorno successivo"
+
+msgid "Rain Prob."
+msgstr "Prob. pioggia"
+
+msgid "Error saving favorite!"
+msgstr "Errore durante il salvataggio del preferito!"
+
+msgid "Rise azimuth: N/A"
+msgstr "Azimut del sorgere: N/D"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Azimut del sorgere: {:.0f}°"
+
+msgid "Set azimuth: N/A"
+msgstr "Azimut del tramonto: N/D"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Azimut del tramonto: {:.0f}°"
+
+msgid "Loading tiles..."
+msgstr "Caricamento dei riquadri..."
+
+msgid "Map & Tiles Loaded"
+msgstr "Mappa e riquadri caricati"
+
+msgid "Fahrenheit, mph, inHg"
+msgstr "Fahrenheit, mph, inHg"
+
+msgid "Token expire hours"
+msgstr "Scadenza token (ore)"
+
+msgid "Select"
+msgstr "Seleziona"
+
+msgid "Weather"
+msgstr "Meteo"
+
+msgid "Wind Direction tomorrow"
+msgstr "Direzione del vento domani"
+
+msgid "Zoom Out"
+msgstr "Zoom indietro"
+
+msgid "Cloudy and wet snow showers"
+msgstr "Nuvoloso e rovesci di neve bagnata"

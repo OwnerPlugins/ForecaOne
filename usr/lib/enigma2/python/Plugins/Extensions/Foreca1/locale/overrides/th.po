@@ -44,3 +44,6 @@ msgstr "ฝน"
 
 msgid "Hum."
 msgstr "ความชื้น"
+
+msgid "Showers"
+msgstr "ฝนซู่"

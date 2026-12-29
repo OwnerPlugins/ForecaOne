@@ -44,3 +44,6 @@ msgstr "Hujan"
 
 msgid "Hum."
 msgstr "Lembap"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Cuaca dan Prakiraan ver. %s"

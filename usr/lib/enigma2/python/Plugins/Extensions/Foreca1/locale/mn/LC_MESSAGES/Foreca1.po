@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Мэдээллийг харуулах"
 
 msgid "Showers"
-msgstr "Шүршүүр"
+msgstr "Бороо"
 
 msgid "Slovakia"
 msgstr "Словак"

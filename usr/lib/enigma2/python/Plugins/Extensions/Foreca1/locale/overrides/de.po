@@ -44,3 +44,162 @@ msgstr "Nieders."
 
 msgid "Hum."
 msgstr "Feuchte"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Exit - End"
+msgstr "Beenden"
+
+msgid "Showers"
+msgstr "Schauer"
+
+msgid "Temperature overlay %s."
+msgstr "Temperatur-Overlay %s."
+
+msgid "Temperature Overlay"
+msgstr "Temperatur-Overlay"
+
+msgid "Overlay: %s"
+msgstr "Overlay: %s"
+
+msgid "Min {} / Max {}"
+msgstr "Min {} / Max {}"
+
+msgid "API Settings"
+msgstr "API-Einstellungen"
+
+msgid "Loading legend..."
+msgstr "Legende wird geladen..."
+
+msgid "City Selection Help:"
+msgstr "Hilfe zur Stadtauswahl:"
+
+msgid "• BLUE to save as Home"
+msgstr "• BLAU: als Zuhause speichern"
+
+msgid "• GREEN to save as Favorite 1"
+msgstr "• GRÜN: als Favorit 1 speichern"
+
+msgid "• YELLOW to save as Favorite 2"
+msgstr "• GELB: als Favorit 2 speichern"
+
+msgid "• RED to open search keyboard"
+msgstr "• ROT: Suchtastatur öffnen"
+
+msgid "• OK to select city"
+msgstr "• OK: Stadt auswählen"
+
+msgid "• Use arrow keys to navigate"
+msgstr "• Mit den Pfeiltasten navigieren"
+
+msgid "• CH+/CH- to jump 500 cities"
+msgstr "• CH+/CH-: 500 Städte springen"
+
+msgid "• VOL+/VOL- to jump 100 cities"
+msgstr "• VOL+/VOL-: 100 Städte springen"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Wetter und Wettervorhersage ver. %s"
+
+msgid "Foreca One"
+msgstr "Foreca One"
+
+msgid "Foreca One | Map {}"
+msgstr "Foreca One | Karte {}"
+
+msgid "enabled"
+msgstr "aktiviert"
+
+msgid "Rise"
+msgstr "Aufgang"
+
+msgid "Sets"
+msgstr "Untergang"
+
+msgid "Set azimuth: N/A"
+msgstr "Untergangsazimut: N/A"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Untergangsazimut: {:.0f}°"
+
+msgid "Rise azimuth: N/A"
+msgstr "Aufgangsazimut: N/A"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Aufgangsazimut: {:.0f}°"
+
+msgid "Home"
+msgstr "Zuhause"
+
+msgid "Advanced Unit Settings"
+msgstr "Erweiterte Einheiteneinstellungen"
+
+msgid "No stations found"
+msgstr "Keine Stationen gefunden"
+
+msgid "Search your City"
+msgstr "Stadt suchen"
+
+msgid "Saxony-Anhalt"
+msgstr "Sachsen-Anhalt"
+
+msgid "Use ← → to change time | OK to exit"
+msgstr "← → Zeit ändern | OK: Beenden"
+
+msgid "Use ←/→/↑/↓ to move | OK to exit"
+msgstr "←/→/↑/↓ bewegen | OK: Beenden"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Precipitation"
+msgstr "Niederschlag"
+
+msgid "Pan left"
+msgstr "Nach links schwenken"
+
+msgid "Pan up"
+msgstr "Nach oben schwenken"
+
+msgid "Right - Next day"
+msgstr "Rechts – Nächster Tag"
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "Magnitude: N/A"
+msgstr "Helligkeit: N/A"
+
+msgid "Close setup without saving"
+msgstr "Einstellungen ohne Speichern schließen"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Move up"
+msgstr "Nach oben bewegen"
+
+msgid "Move down"
+msgstr "Nach unten bewegen"
+
+msgid "Frame: {}"
+msgstr "Bild: {}"
+
+msgid "Frame →"
+msgstr "Bild →"
+
+msgid "← Frame"
+msgstr "← Bild"
+
+msgid "Rain Prob."
+msgstr "Regenwahrsch."
+
+msgid "Rain prob. {}%"
+msgstr "Regenwahrsch. {}%"
+
+msgid "Snow prob. {}%"
+msgstr "Schneewahrsch. {}%"
+
+msgid "Baden-Wuerttemberg"
+msgstr "Baden-Württemberg"

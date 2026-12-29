@@ -86,7 +86,7 @@ msgid "Afternoon"
 msgstr "ከሰአት"
 
 msgid "Age since New Moon: {:.1f} days"
-msgstr "ከአዲስ ጨረቃ ጀምሮ ያለው ዕድሜ፡ _CSH_0__ ቀናት"
+msgstr "ከአዲስ ጨረቃ ጀምሮ ያለው ዕድሜ፡ {:.1f} ቀናት"
 
 msgid "Age: N/A"
 msgstr "ዕድሜ፡ N/A"
@@ -182,7 +182,7 @@ msgid "Celsius, km/h, hPa"
 msgstr "ሴልሺየስ፣ ኪሜ/ሰ፣ hPa"
 
 msgid "Changelog: {changelog}"
-msgstr "ለውጥ መዝገብ፡ _CSH_0__"
+msgstr "ለውጥ መዝገብ፡ {changelog}"
 
 msgid "Changes apply immediately"
 msgstr "ለውጦች ወዲያውኑ ይተገበራሉ"
@@ -602,7 +602,7 @@ msgid "Illumination"
 msgstr "ማብራት"
 
 msgid "Illumination: {:.1f}%"
-msgstr "ብርሃን፡ _CSH_0__%"
+msgstr "ብርሃን፡ {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
 msgstr "ምስል %(current)d/%(total)d – %(day)s"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "መረጃ አሳይ"
 
 msgid "Showers"
-msgstr "ሻወር"
+msgstr "ዝናብ"
 
 msgid "Slovakia"
 msgstr "ስሎቫኒካ"

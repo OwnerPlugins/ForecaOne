@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "نمایش اطلاعات"
 
 msgid "Showers"
-msgstr "دوش ها"
+msgstr "رگبار"
 
 msgid "Sky"
 msgstr "آسمان"

@@ -1,0 +1,11 @@
+# Reviewed translations for "my": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: my\n"
+
+msgid "Gust {}"
+msgstr "လေပြင်း {}"
+
+msgid "Wind: {} {} {}"
+msgstr "လေ- {} {} {}"

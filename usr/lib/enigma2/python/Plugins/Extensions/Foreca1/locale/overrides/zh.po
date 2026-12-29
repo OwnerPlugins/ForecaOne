@@ -44,3 +44,9 @@ msgstr "降水"
 
 msgid "Hum."
 msgstr "湿度"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "在本地找到 %d 个城市：“%s”"
+
+msgid "Found %d cities online for '%s'"
+msgstr "在线找到 %d 个城市：“%s”"

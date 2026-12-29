@@ -44,3 +44,15 @@ msgstr "강수"
 
 msgid "Hum."
 msgstr "습도"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One 날씨 및 예보 ver. %s"
+
+msgid "Showers"
+msgstr "소나기"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "로컬에서 %d개의 도시를 찾았습니다: '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "온라인에서 %d개의 도시를 찾았습니다: '%s'"

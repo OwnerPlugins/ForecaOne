@@ -505,7 +505,7 @@ msgid "Foreca One Weather Forecast"
 msgstr "포레카 원 일기 예보"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One 날씨 및 예보 ver. %에스"
+msgstr "Foreca One 날씨 및 예보 ver. %s"
 
 msgid "Foreca One | Map {}"
 msgstr "포레카 원 | 지도 {}"
@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{}에 대한 예측"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "'%s'에 대해 로컬에서 %d개의 도시를 찾았습니다."
+msgstr "로컬에서 %d개의 도시를 찾았습니다: '%s'"
 
 msgid "Found %d cities online for '%s'"
-msgstr "온라인에서 '%s'에 대한 %d개의 도시를 찾았습니다."
+msgstr "온라인에서 %d개의 도시를 찾았습니다: '%s'"
 
 msgid "Frame →"
 msgstr "프레임 →"
@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "정보 표시"
 
 msgid "Showers"
-msgstr "샤워"
+msgstr "소나기"
 
 msgid "Sky"
 msgstr "하늘"

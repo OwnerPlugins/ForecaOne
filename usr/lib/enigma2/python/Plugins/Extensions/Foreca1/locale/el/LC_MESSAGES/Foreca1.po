@@ -503,7 +503,7 @@ msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Σταθμοί Foreca One: {} σταθμοί κοντά ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Weather and Forecast ver. %μικρό"
+msgstr "Foreca One Καιρός και Πρόγνωση ver. %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "Foreca One Weather Forecast"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Εμφάνιση πληροφοριών"
 
 msgid "Showers"
-msgstr "Ντους"
+msgstr "Βροχές"
 
 msgid "Slovakia"
 msgstr "Σλοβακία"

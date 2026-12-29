@@ -1,0 +1,113 @@
+# Reviewed translations for "sr": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+msgid "{hours} h {mins} min"
+msgstr "{hours} х {mins} мин"
+
+msgid "Age since New Moon: {:.1f} days"
+msgstr "Старост од младог Месеца: {:.1f} дана"
+
+msgid "Angular diameter: {:.0f}″"
+msgstr "Угаони пречник: {:.0f}″"
+
+msgid "API configuration file not found!\n\nPlease create file:\n{0}\n\nwith your Foreca API credentials."
+msgstr "АПИ конфигурациона датотека није пронађена!\n\nМолимо креирајте датотеку:\n{0}\n\nса вашим Фореца АПИ акредитивима."
+
+msgid "Apparent magnitude: {:.2f}"
+msgstr "Привидна величина: {:.2f}"
+
+msgid "Changelog: {changelog}"
+msgstr "Дневник промена: {changelog}"
+
+msgid "Dewpoint: %d%s"
+msgstr "Тачка росе: %d%s"
+
+msgid "Dewpoint: %s°C"
+msgstr "Тачка росе: %s°Ц"
+
+msgid "Distance: %s"
+msgstr "Удаљеност: %s"
+
+msgid "Failed to write configuration file:\n%s"
+msgstr "Писање конфигурационе датотеке:\n%s није успело"
+
+msgid "Feels like: %d%s"
+msgstr "Осећа се као: %d%s"
+
+msgid "Feels like: %s°C"
+msgstr "Осећа се као: %s°Ц"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Време и прогноза ver. %s"
+
+msgid "Gust: {:.1f} {}"
+msgstr "Налет: {:.1f} {}"
+
+msgid "Humidity: %s%%"
+msgstr "Влажност: %s%%"
+
+msgid "Illumination: {:.1f}%"
+msgstr "Осветљење: {:.1f}%"
+
+msgid "Image %(current)d/%(total)d – %(day)s"
+msgstr "Слика %(current)d/%(total)d – %(day)s"
+
+msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
+msgstr "Слика %(current)d/%(total)d – %(day)s (Паузирано)"
+
+msgid "New version {version} is available."
+msgstr "Доступна је нова верзија {version}."
+
+msgid "Original design and idea by %s"
+msgstr "Оригинални дизајн и идеја %s"
+
+msgid "Pressure: %s"
+msgstr "Притисак: %s"
+
+msgid "Pressure: %s hPa"
+msgstr "Притисак: %s хПа"
+
+msgid "Rain: {:.1f} {}"
+msgstr "Киша: {:.1f} {}"
+
+msgid "Rise azimuth: {:.0f}°"
+msgstr "Азимут успона: {:.0f}°"
+
+msgid "Set azimuth: {:.0f}°"
+msgstr "Подесите азимут: {:.0f}°"
+
+msgid "Temperature: %d%s"
+msgstr "Температура: %d%s"
+
+msgid "Temperature: %s°C"
+msgstr "Температура: %s°Ц"
+
+msgid "Thanks {thanks} and other friends for suggestions"
+msgstr "Хвала {thanks} и другим пријатељима на предлозима"
+
+msgid "The remote version ({remote}) is older than the current one ({current})."
+msgstr "Удаљена верзија ({remote}) је старија од тренутне ({current})."
+
+msgid "Transit altitude: {:.0f}°"
+msgstr "Висина транзита: {:.0f}°"
+
+msgid "Visibility: %s m"
+msgstr "Видљивост: %s м"
+
+msgid "Wind speed: {:.1f} {}"
+msgstr "Брзина ветра: {:.1f} {}"
+
+msgid "Wind: %d %s %s"
+msgstr "Ветар: %d %s %s"
+
+msgid "Wind: %s km/h %s"
+msgstr "Ветар: %s км/х %s"
+
+msgid "You already have version {version} installed.\nDo you want to reinstall it?"
+msgstr "Већ имате инсталирану верзију {version}.\nДа ли желите да је поново инсталирате?"
+
+msgid "Showers"
+msgstr "Пљускови"

@@ -44,3 +44,6 @@ msgstr "Précip."
 
 msgid "Hum."
 msgstr "Humid."
+
+msgid "Showers"
+msgstr "Averses"

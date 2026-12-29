@@ -1,0 +1,74 @@
+# Reviewed translations for "tk": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tk\n"
+
+msgid "Dewpoint: %d%s"
+msgstr "Çekiş nokady:%d%s"
+
+msgid "Dewpoint: %s°C"
+msgstr "Çyg nokady:%s ° C."
+
+msgid "Distance: %s"
+msgstr "Aralyk:%s"
+
+msgid "Failed to write configuration file:\n%s"
+msgstr "Sazlama faýly ýazyp bilmedi: \n%s"
+
+msgid "Feels like {}{}"
+msgstr "Feels like {}{}"
+
+msgid "Feels like: %d%s"
+msgstr "Düşünýär:%d%s"
+
+msgid "Feels like: %s°C"
+msgstr "Düşünýär:%s ° C."
+
+msgid "Foreca One Stations: {} stations nearby ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca Bir howa we çaklama ver. %s"
+
+msgid "Humidity: %s%%"
+msgstr "Çyglylyk:%s %%"
+
+msgid "Illumination: {:.1f}%"
+msgstr "Yşyklandyryş: {:.1f}%"
+
+msgid "Image %(current)d/%(total)d – %(day)s"
+msgstr "Surat %(current)d / %(total)d - %(day)s"
+
+msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
+msgstr "Surat %(current)d / %(total)d - %(day)s (Duruzyldy)"
+
+msgid "Original design and idea by %s"
+msgstr "Asyl dizaýn we ideýa%s"
+
+msgid "Pressure: %s"
+msgstr "Basyş:%s"
+
+msgid "Pressure: %s hPa"
+msgstr "Basyş:%s hPa"
+
+msgid "Temperature: %d%s"
+msgstr "Temperatura:%d%s"
+
+msgid "Temperature: %s°C"
+msgstr "Temperatura:%s ° C."
+
+msgid "Visibility: %s m"
+msgstr "Görünýänligi:%s m"
+
+msgid "Wind: {} {} {}"
+msgstr "Wind: {} {} {}"
+
+msgid "Wind: %d %s %s"
+msgstr "Windel:%d%s%s"
+
+msgid "Wind: %s km/h %s"
+msgstr "Windel:%s km / sag%s"
+
+msgid "Showers"
+msgstr "Ýagyş"

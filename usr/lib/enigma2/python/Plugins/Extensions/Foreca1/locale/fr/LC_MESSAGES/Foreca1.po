@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "Afficher les informations"
 
 msgid "Showers"
-msgstr "Douches"
+msgstr "Averses"
 
 msgid "Sky"
 msgstr "Ciel"

@@ -1,0 +1,8 @@
+# Reviewed translations for "mt": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mt\n"
+
+msgid "Showers"
+msgstr "Ħalbiet tax-xita"

@@ -545,7 +545,7 @@ msgid "Green - Favorite 1"
 msgstr "အစိမ်းရောင် - အကြိုက်ဆုံး ၁"
 
 msgid "Gust {}"
-msgstr "လေပြင်း { }"
+msgstr "လေပြင်း {}"
 
 msgid "Gust: {:.1f} {}"
 msgstr "လေပြင်းတိုက်ခြင်း- {:.1f} {}"
@@ -1469,7 +1469,7 @@ msgid "Wind: {}"
 msgstr "လေ- {}"
 
 msgid "Wind: {} {} {}"
-msgstr "လေ- {} {} { }"
+msgstr "လေ- {} {} {}"
 
 msgid "Wind: {} km/h {}"
 msgstr "လေတိုက်နှုန်း- {} ကီလိုမီတာ/နာရီ {}"

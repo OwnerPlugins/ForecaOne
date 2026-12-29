@@ -548,7 +548,7 @@ msgid "Gust {}"
 msgstr "Séideán {}"
 
 msgid "Gust: {:.1f} {}"
-msgstr "Séideán: _CSH_0__ {}"
+msgstr "Séideán: {:.1f} {}"
 
 msgid "Hamburg"
 msgstr "Hamburg"
@@ -602,7 +602,7 @@ msgid "Illumination"
 msgstr "Soilsiú"
 
 msgid "Illumination: {:.1f}%"
-msgstr "Soilsiú: _CSH_0__%"
+msgstr "Soilsiú: {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
 msgstr "Íomhá %(current)d/%(total)d – %(day)s"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Taispeáin eolas"
 
 msgid "Showers"
-msgstr "Cithfholcadáin"
+msgstr "Ceathanna"
 
 msgid "Slovakia"
 msgstr "an tSlóvaic"

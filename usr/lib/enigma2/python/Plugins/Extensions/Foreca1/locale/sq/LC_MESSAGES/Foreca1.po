@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Shfaq informacion"
 
 msgid "Showers"
-msgstr "Dushet"
+msgstr "Shira"
 
 msgid "Slovakia"
 msgstr "Sllovakia"

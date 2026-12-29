@@ -590,7 +590,7 @@ msgid "Humidity: {}%"
 msgstr "رطوبت: {}%"
 
 msgid "Humidity: %s%%"
-msgstr "رطوبت: %s%"
+msgstr "رطوبت: %s%%"
 
 msgid "Hungary"
 msgstr "هنګري"

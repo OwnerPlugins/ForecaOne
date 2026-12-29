@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "បង្ហាញព័ត៌មាន"
 
 msgid "Showers"
-msgstr "ផ្កាឈូក"
+msgstr "ភ្លៀង"
 
 msgid "Slovakia"
 msgstr "ស្លូវ៉ាគី"

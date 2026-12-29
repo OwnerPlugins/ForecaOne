@@ -514,10 +514,10 @@ msgid "Forecast for {}"
 msgstr "{} の予報"
 
 msgid "Found %d cities locally for '%s'"
-msgstr "'%s' でローカルに %d 都市が見つかりました"
+msgstr "ローカルで %d 都市が見つかりました: '%s'"
 
 msgid "Found %d cities online for '%s'"
-msgstr "「%s」のオンラインで %d 都市が見つかりました"
+msgstr "オンラインで %d 都市が見つかりました: '%s'"
 
 msgid "Frame →"
 msgstr "フレーム→"
@@ -1233,7 +1233,7 @@ msgid "Show info"
 msgstr "番組情報"
 
 msgid "Showers"
-msgstr "シャワー"
+msgstr "にわか雨"
 
 msgid "Sky"
 msgstr "天気"

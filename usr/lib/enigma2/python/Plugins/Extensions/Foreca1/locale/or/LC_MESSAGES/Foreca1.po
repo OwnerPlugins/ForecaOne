@@ -329,10 +329,10 @@ msgid "Dewpoint {}°C"
 msgstr "ଡିୱପଏଣ୍ଟ {} ° C"
 
 msgid "Dewpoint: %d%s"
-msgstr "ଡିୱପଏଣ୍ଟ:% d% s"
+msgstr "ଡିୱପଏଣ୍ଟ:%d%s"
 
 msgid "Dewpoint: %s°C"
-msgstr "ଡିୱପଏଣ୍ଟ:% s ° C"
+msgstr "ଡିୱପଏଣ୍ଟ:%s ° C"
 
 msgid "Dewpoint: N/A"
 msgstr "ଡିୱପଏଣ୍ଟ: N / A"
@@ -350,7 +350,7 @@ msgid "Distance: {} km"
 msgstr "ଦୂରତା: {} କିମି |"
 
 msgid "Distance: %s"
-msgstr "ଦୂରତା:% s"
+msgstr "ଦୂରତା:%s"
 
 msgid "Do you want to install it now?"
 msgstr "ଆପଣ ବର୍ତ୍ତମାନ ଏହାକୁ ସଂସ୍ଥାପନ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?"
@@ -419,7 +419,7 @@ msgid "Fahrenheit, mph, inHg"
 msgstr "ଫାରେନ୍ହାଇଟ୍, mph, inHg"
 
 msgid "Failed to write configuration file:\n%s"
-msgstr "ବିନ୍ୟାସ ଫାଇଲ ଲେଖିବାରେ ବିଫଳ: \n% s |"
+msgstr "ବିନ୍ୟାସ ଫାଇଲ ଲେଖିବାରେ ବିଫଳ: \n%s |"
 
 msgid "Faster: {}s"
 msgstr "ଶୀଘ୍ର: {} s |"
@@ -443,7 +443,7 @@ msgid "Feels like {}"
 msgstr "{} ପରି ଅନୁଭବ କରେ |"
 
 msgid "Feels like {}{}"
-msgstr "{} {Like ପରି ଅନୁଭବ କରେ |"
+msgstr "Feels like {}{}"
 
 msgid "Feels like: {}"
 msgstr "ଅନୁଭବ କରେ: {}"
@@ -455,10 +455,10 @@ msgid "Feels like: {}°C"
 msgstr "ଅନୁଭବ କରେ: {} ° C"
 
 msgid "Feels like: %d%s"
-msgstr "ଅନୁଭବ କରେ:% d% s |"
+msgstr "ଅନୁଭବ କରେ:%d%s |"
 
 msgid "Feels like: %s°C"
-msgstr "ଅନୁଭବ କରେ:% s ° C"
+msgstr "ଅନୁଭବ କରେ:%s ° C"
 
 msgid "Feels like: N/A"
 msgstr "ଅନୁଭବ କରେ: N / A"
@@ -500,10 +500,10 @@ msgid "Foreca One Setup"
 msgstr "ଫୋରେକା ଏକ ସେଟଅପ୍ |"
 
 msgid "Foreca One Stations: {} stations nearby ({})"
-msgstr "ଫୋରେକା ଏକ ଷ୍ଟେସନ୍: nearby} ନିକଟସ୍ଥ ଷ୍ଟେସନଗୁଡିକ ({})"
+msgstr "Foreca One Stations: {} stations nearby ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "ଫୋରେକା ଏକ ପାଣିପାଗ ଏବଂ ପୂର୍ବାନୁମାନ ver। % s"
+msgstr "ଫୋରେକା ଏକ ପାଣିପାଗ ଏବଂ ପୂର୍ବାନୁମାନ ver। %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "ଫୋରେକା ଏକ ପାଣିପାଗ ପୂର୍ବାନୁମାନ |"
@@ -590,7 +590,7 @@ msgid "Humidity: {}%"
 msgstr "ଆର୍ଦ୍ରତା: {}%"
 
 msgid "Humidity: %s%%"
-msgstr "ଆର୍ଦ୍ରତା:% s %%"
+msgstr "ଆର୍ଦ୍ରତା:%s %%"
 
 msgid "Hungary"
 msgstr "ହଙ୍ଗେରୀ"
@@ -602,13 +602,13 @@ msgid "Illumination"
 msgstr "ଆଲୋକ"
 
 msgid "Illumination: {:.1f}%"
-msgstr "ଆଲୋକ: __CSH_0 __%"
+msgstr "ଆଲୋକ: {:.1f}%"
 
 msgid "Image %(current)d/%(total)d – %(day)s"
-msgstr "ପ୍ରତିଛବି __PYPH_0 __ / __ PYPH_1__ - %(day)s"
+msgstr "ପ୍ରତିଛବି %(current)d / %(total)d - %(day)s"
 
 msgid "Image %(current)d/%(total)d – %(day)s (Paused)"
-msgstr "ପ୍ରତିଛବି __PYPH_0 __ / __ PYPH_1__ - %(day)s (ବିରତ)"
+msgstr "ପ୍ରତିଛବି %(current)d / %(total)d - %(day)s (ବିରତ)"
 
 msgid "Image not available"
 msgstr "ପ୍ରତିଛବି ଉପଲବ୍ଧ ନାହିଁ |"
@@ -884,7 +884,7 @@ msgid "Open Map"
 msgstr "ମାନଚିତ୍ର ଖୋଲନ୍ତୁ |"
 
 msgid "Original design and idea by %s"
-msgstr "% S ଦ୍ୱାରା ମୂଳ ଡିଜାଇନ୍ ଏବଂ ଧାରଣା |"
+msgstr "%s ଦ୍ୱାରା ମୂଳ ଡିଜାଇନ୍ ଏବଂ ଧାରଣା |"
 
 msgid "Overcast"
 msgstr "ଆଚ୍ଛାଦିତ"
@@ -1019,10 +1019,10 @@ msgid "Pressure: {} hPa"
 msgstr "ଚାପ: {} hPa |"
 
 msgid "Pressure: %s"
-msgstr "ଚାପ:% s"
+msgstr "ଚାପ:%s"
 
 msgid "Pressure: %s hPa"
-msgstr "ଚାପ:% s hPa"
+msgstr "ଚାପ:%s hPa"
 
 msgid "Pressure: N/A"
 msgstr "ଚାପ: N / A"
@@ -1241,10 +1241,10 @@ msgid "Temperature: {}°C"
 msgstr "ତାପମାତ୍ରା: {} ° C"
 
 msgid "Temperature: %d%s"
-msgstr "ତାପମାତ୍ରା:% d% s"
+msgstr "ତାପମାତ୍ରା:%d%s"
 
 msgid "Temperature: %s°C"
-msgstr "ତାପମାତ୍ରା:% s ° C"
+msgstr "ତାପମାତ୍ରା:%s ° C"
 
 msgid "Temperature: N/A"
 msgstr "ତାପମାତ୍ରା: N / A"
@@ -1394,7 +1394,7 @@ msgid "Visibility: {} m"
 msgstr "ଦୃଶ୍ୟମାନତା: {} ମି"
 
 msgid "Visibility: %s m"
-msgstr "ଦୃଶ୍ୟମାନତା:% s ମି"
+msgstr "ଦୃଶ୍ୟମାନତା:%s ମି"
 
 msgid "W"
 msgstr "W।"
@@ -1475,10 +1475,10 @@ msgid "Wind: {} km/h {}"
 msgstr "ପବନ: {} km / h {}"
 
 msgid "Wind: %d %s %s"
-msgstr "ପବନ:% d% s% s |"
+msgstr "ପବନ:%d%s%s |"
 
 msgid "Wind: %s km/h %s"
-msgstr "ପବନ:% s km / h% s"
+msgstr "ପବନ:%s km / h%s"
 
 msgid "Wind: N/A"
 msgstr "ପବନ: N / A"

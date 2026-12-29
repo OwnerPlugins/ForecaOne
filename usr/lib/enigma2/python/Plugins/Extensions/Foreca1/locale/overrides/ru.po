@@ -44,3 +44,6 @@ msgstr "Осадки"
 
 msgid "Hum."
 msgstr "Влажн."
+
+msgid "Showers"
+msgstr "Ливни"

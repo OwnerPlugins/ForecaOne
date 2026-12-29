@@ -503,7 +503,7 @@ msgid "Foreca One Stations: {} stations nearby ({})"
 msgstr "Foreca One Stations: {} stations in de buurt ({})"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Weersverwachting ver. %S"
+msgstr "Foreca One Weersverwachting ver. %s"
 
 msgid "Foreca One Weather Forecast"
 msgstr "Foreca One Weersverwachting"
@@ -1169,7 +1169,7 @@ msgid "Show info"
 msgstr "Toon informatie"
 
 msgid "Showers"
-msgstr "Douches"
+msgstr "Buien"
 
 msgid "Slovakia"
 msgstr "Slowakije"

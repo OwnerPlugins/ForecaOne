@@ -44,3 +44,15 @@ msgstr "Yağış"
 
 msgid "Hum."
 msgstr "Nem"
+
+msgid "Foreca One Weather and Forecast ver. %s"
+msgstr "Foreca One Hava Durumu ve Tahmin ver. %s"
+
+msgid "Showers"
+msgstr "Sağanak yağış"
+
+msgid "Found %d cities locally for '%s'"
+msgstr "Yerel olarak %d şehir bulundu: '%s'"
+
+msgid "Found %d cities online for '%s'"
+msgstr "Çevrimiçi %d şehir bulundu: '%s'"
