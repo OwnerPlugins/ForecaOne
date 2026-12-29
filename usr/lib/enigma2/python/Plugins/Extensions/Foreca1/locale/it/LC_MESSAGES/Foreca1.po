@@ -644,7 +644,9 @@ msgstr "Informazioni - Informazioni"
 msgid ""
 "Installer has a syntax error:\n"
 "%s"
-msgstr "Il programma di installazione ha un errore di sintassi:\n%s"
+msgstr ""
+"Il programma di installazione ha un errore di sintassi:\n"
+"%s"
 
 msgid "Invalid installer file: %s"
 msgstr "File di installazione non valido: %s"
@@ -1636,6 +1638,18 @@ msgstr "• GIALLO per salvare come Preferito 2"
 
 msgid "← Frame"
 msgstr "← Cornice"
+
+msgid "Anti-flicker mode: %s"
+msgstr "Modalità anti-sfarfallio: %s"
+
+msgid "on"
+msgstr "attiva"
+
+msgid "off"
+msgstr "disattiva"
+
+msgid "Static icons and clock without seconds reduce redraws on images without double buffering (e.g. OpenPLi)."
+msgstr "Icone statiche e orologio senza secondi riducono i ridisegni sulle immagini senza doppio buffer (es. OpenPLi)."
 
 #~ msgid "City list file not found!"
 #~ msgstr "File dell'elenco delle città non trovato!"
