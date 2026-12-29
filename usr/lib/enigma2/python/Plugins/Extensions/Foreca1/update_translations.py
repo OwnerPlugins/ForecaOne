@@ -171,7 +171,11 @@ def _get_cached_translation(text, target_lang):
 
 def _drop_cached_translation(text, target_lang):
     global _cache_dirty
-    if _translation_cache.pop(_get_cache_key(text, target_lang), None) is not None:
+    if _translation_cache.pop(
+            _get_cache_key(
+                text,
+                target_lang),
+            None) is not None:
         _cache_dirty = True
 
 
