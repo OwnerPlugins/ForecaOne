@@ -50,9 +50,8 @@ msgstr "8 - Heute + 8 Tage"
 msgid "9 - Today + 9 days"
 msgstr "9 - Heute + 9 Tage"
 
-#, fuzzy
 msgid "API Settings"
-msgstr "API-Einstellungen speichern"
+msgstr "API-Einstellungen"
 
 msgid ""
 "API configuration file not found!\n"
@@ -88,10 +87,10 @@ msgid "AQI: N/A"
 msgstr "AQI: N/A"
 
 msgid "Advanced"
-msgstr "Fortschrittlich"
+msgstr "Erweitert"
 
 msgid "Advanced Unit Settings"
-msgstr "Erweiterte Geräteeinstellungen"
+msgstr "Erweiterte Einheiteneinstellungen"
 
 msgid "Afternoon"
 msgstr "Nachmittag"
@@ -130,7 +129,7 @@ msgid "Auth server"
 msgstr "Authentifizierungsserver"
 
 msgid "Baden-Wuerttemberg"
-msgstr "Baden-Wuerttemberg"
+msgstr "Baden-Württemberg"
 
 msgid "Barometer"
 msgstr "Barometer"
@@ -166,7 +165,7 @@ msgid "Calculating..."
 msgstr "Berechnen..."
 
 msgid "Cancel"
-msgstr "Stornieren"
+msgstr "Abbrechen"
 
 msgid "Celsius, km/h, hPa"
 msgstr "Celsius, km/h, hPa"
@@ -178,7 +177,7 @@ msgid "Changes apply immediately"
 msgstr "Änderungen gelten sofort"
 
 msgid "Check for updates"
-msgstr "Suchen Sie nach Updates"
+msgstr "Nach Updates suchen"
 
 msgid "Choose detail view"
 msgstr "Wählen Sie Detailansicht"
@@ -186,11 +185,8 @@ msgstr "Wählen Sie Detailansicht"
 msgid "City Selection"
 msgstr "Stadtauswahl"
 
-#, fuzzy
 msgid "City Selection Help:"
-msgstr ""
-"Hilfe zur Stadtauswahl:\n"
-"\n"
+msgstr "Hilfe zur Stadtauswahl:"
 
 msgid "City list file not found! Press RED to search for your city online."
 msgstr "Stadtlistendatei nicht gefunden! Drücken Sie ROT, um online nach Ihrer Stadt zu suchen."
@@ -211,7 +207,7 @@ msgid "Close legend"
 msgstr "Legende schließen"
 
 msgid "Close setup without saving"
-msgstr "Schließen Sie das Setup ab, ohne es zu speichern"
+msgstr "Einstellungen ohne Speichern schließen"
 
 msgid "Cloudy"
 msgstr "Wolkig"
@@ -400,10 +396,10 @@ msgid "Evening"
 msgstr "Abend"
 
 msgid "Exit"
-msgstr "Ausfahrt"
+msgstr "Beenden"
 
 msgid "Exit - End"
-msgstr "Ausstieg – Ende"
+msgstr "Beenden"
 
 msgid "Exit / Close legend"
 msgstr "Legende beenden/schließen"
@@ -488,7 +484,7 @@ msgid "Foreca API settings saved successfully."
 msgstr "Foreca-API-Einstellungen erfolgreich gespeichert."
 
 msgid "Foreca One"
-msgstr "Prognose Eins"
+msgstr "Foreca One"
 
 msgid "Foreca One Live Maps (API)"
 msgstr "Foreca One Live Maps (API)"
@@ -506,10 +502,10 @@ msgid "Foreca One Weather Forecast"
 msgstr "Foreca One Wettervorhersage"
 
 msgid "Foreca One Weather and Forecast ver. %s"
-msgstr "Foreca One Wetter und Wettervorhersage ver. %S"
+msgstr "Foreca One Wetter und Wettervorhersage ver. %s"
 
 msgid "Foreca One | Map {}"
-msgstr "Prognose Eins | Karte {}"
+msgstr "Foreca One | Karte {}"
 
 msgid "Forecast for {}"
 msgstr "Prognose für {}"
@@ -521,10 +517,10 @@ msgid "Found %d cities online for '%s'"
 msgstr "%d Städte online für „%s“ gefunden"
 
 msgid "Frame →"
-msgstr "Rahmen →"
+msgstr "Bild →"
 
 msgid "Frame: {}"
-msgstr "Rahmen: {}"
+msgstr "Bild: {}"
 
 msgid "France"
 msgstr "Frankreich"
@@ -590,7 +586,7 @@ msgid "High"
 msgstr "Hoch"
 
 msgid "Home"
-msgstr "Heim"
+msgstr "Zuhause"
 
 msgid "Hot (30-40°C)"
 msgstr "Heiß (30-40°C)"
@@ -702,9 +698,8 @@ msgstr "Leicht bis mittelschwer"
 msgid "Loading available maps..."
 msgstr "Verfügbare Karten werden geladen..."
 
-#, fuzzy
 msgid "Loading legend..."
-msgstr "Kacheln werden geladen..."
+msgstr "Legende wird geladen..."
 
 msgid "Loading lunar phases..."
 msgstr "Mondphasen werden geladen..."
@@ -737,7 +732,7 @@ msgid "Luxembourg"
 msgstr "Luxemburg"
 
 msgid "Magnitude: N/A"
-msgstr "Größe: N/A"
+msgstr "Helligkeit: N/A"
 
 msgid "Map & Tiles Loaded"
 msgstr "Karte und Kacheln geladen"
@@ -781,9 +776,8 @@ msgstr "Naher Osten"
 msgid "Mild (10-20°C)"
 msgstr "Mild (10-20°C)"
 
-#, fuzzy
 msgid "Min {} / Max {}"
-msgstr "Wind: {} km/h {}"
+msgstr "Min {} / Max {}"
 
 msgid "Moderate"
 msgstr "Mäßig"
@@ -825,13 +819,13 @@ msgid "Move Up"
 msgstr "Nach oben bewegen"
 
 msgid "Move down"
-msgstr "Bewegen Sie sich nach unten"
+msgstr "Nach unten bewegen"
 
 msgid "Move the overlay (1-9 / arrows)"
 msgstr "Overlay verschieben (1-9 / Pfeile)"
 
 msgid "Move up"
-msgstr "Bewegen Sie sich nach oben"
+msgstr "Nach oben bewegen"
 
 msgid "N"
 msgstr "N"
@@ -894,7 +888,7 @@ msgid "No station data available"
 msgstr "Keine Stationsdaten verfügbar"
 
 msgid "No stations found"
-msgstr "Keine Sender gefunden"
+msgstr "Keine Stationen gefunden"
 
 msgid "No tiles downloaded"
 msgstr "Keine Kacheln heruntergeladen"
@@ -971,9 +965,8 @@ msgstr "Bewölkt, Gewitter mit Regen"
 msgid "Overlay position"
 msgstr "Overlay-Position"
 
-#, fuzzy
 msgid "Overlay: %s"
-msgstr "Bedeckt"
+msgstr "Overlay: %s"
 
 msgid "Overnight"
 msgstr "Über Nacht"
@@ -994,13 +987,13 @@ msgid "Pan down"
 msgstr "Nach unten schwenken"
 
 msgid "Pan left"
-msgstr "Pan ging"
+msgstr "Nach links schwenken"
 
 msgid "Pan right"
 msgstr "Nach rechts schwenken"
 
 msgid "Pan up"
-msgstr "Schwenk nach oben"
+msgstr "Nach oben schwenken"
 
 msgid "Partly cloudy"
 msgstr "Teilweise bewölkt"
@@ -1054,7 +1047,7 @@ msgid "Precip."
 msgstr "Nieders."
 
 msgid "Precipitation"
-msgstr "Fällung"
+msgstr "Niederschlag"
 
 msgid "Precipitation: {}"
 msgstr "Niederschlag: {}"
@@ -1105,10 +1098,10 @@ msgid "Previous time"
 msgstr "Vorheriges Mal"
 
 msgid "Rain Prob."
-msgstr "Regenwahrscheinlich."
+msgstr "Regenwahrsch."
 
 msgid "Rain prob. {}%"
-msgstr "Regen wahrscheinlich. {}%"
+msgstr "Regenwahrsch. {}%"
 
 msgid "Rain prob.: N/A"
 msgstr "Regenwahrscheinlichkeit: N/A"
@@ -1135,19 +1128,19 @@ msgid "Rhineland-Palatine"
 msgstr "Rheinland-Pfalz"
 
 msgid "Right - Next day"
-msgstr "Richtig – Nächster Tag"
+msgstr "Rechts – Nächster Tag"
 
 msgid "Right arrow - Next day"
 msgstr "Pfeil nach rechts – Nächster Tag"
 
 msgid "Rise"
-msgstr "Erheben"
+msgstr "Aufgang"
 
 msgid "Rise azimuth: N/A"
-msgstr "Anstiegsazimut: N/A"
+msgstr "Aufgangsazimut: N/A"
 
 msgid "Rise azimuth: {:.0f}°"
-msgstr "Anstiegsazimut: {:.0f}°"
+msgstr "Aufgangsazimut: {:.0f}°"
 
 msgid "Russia"
 msgstr "Russland"
@@ -1180,7 +1173,7 @@ msgid "Saxony"
 msgstr "Sachsen"
 
 msgid "Saxony-Anhalt"
-msgstr "Saxony-Anhalt"
+msgstr "Sachsen-Anhalt"
 
 msgid "Schleswig-Holstein"
 msgstr "Schleswig-Holstein"
@@ -1192,7 +1185,7 @@ msgid "Search first tries online, if fails uses local list."
 msgstr "Die Suche wird zunächst online durchgeführt. Wenn die Suche fehlschlägt, wird die lokale Liste verwendet."
 
 msgid "Search your City"
-msgstr "Durchsuchen Sie Ihre Stadt"
+msgstr "Stadt suchen"
 
 msgid "Searching for '%s'..."
 msgstr "Suche nach „%s“..."
@@ -1222,19 +1215,19 @@ msgid "Selected hour details"
 msgstr "Ausgewählte Stundendetails"
 
 msgid "Set azimuth: N/A"
-msgstr "Azimut einstellen: N/A"
+msgstr "Untergangsazimut: N/A"
 
 msgid "Set azimuth: {:.0f}°"
-msgstr "Azimut einstellen: {:.0f}°"
+msgstr "Untergangsazimut: {:.0f}°"
 
 msgid "Sets"
-msgstr "Sets"
+msgstr "Untergang"
 
 msgid "Show info"
 msgstr "Infos anzeigen"
 
 msgid "Showers"
-msgstr "Duschen"
+msgstr "Schauer"
 
 msgid "Sky"
 msgstr "Himmel"
@@ -1249,7 +1242,7 @@ msgid "Snow / ice"
 msgstr "Schnee/Eis"
 
 msgid "Snow prob. {}%"
-msgstr "Schneewahrscheinlich. {}%"
+msgstr "Schneewahrsch. {}%"
 
 msgid "Snow prob.: N/A"
 msgstr "Schneewahrscheinlichkeit: N/A"
@@ -1305,13 +1298,11 @@ msgstr "Temp."
 msgid "Temperature"
 msgstr "Temperatur"
 
-#, fuzzy
 msgid "Temperature Overlay"
-msgstr "Temperatur"
+msgstr "Temperatur-Overlay"
 
-#, fuzzy
 msgid "Temperature overlay %s."
-msgstr "Temperatur: %d%s"
+msgstr "Temperatur-Overlay %s."
 
 msgid "Temperature: %d%s"
 msgstr "Temperatur: %d%s"
@@ -1452,10 +1443,10 @@ msgid "Use arrow keys to scroll"
 msgstr "Verwenden Sie die Pfeiltasten zum Scrollen"
 
 msgid "Use ← → to change time | OK to exit"
-msgstr "Verwenden Sie ← →, um die Zeit | zu ändern OK, um den Vorgang zu beenden"
+msgstr "← → Zeit ändern | OK: Beenden"
 
 msgid "Use ←/→/↑/↓ to move | OK to exit"
-msgstr "Verwenden Sie ←/→/ ↑/↓, um | zu verschieben OK, um den Vorgang zu beenden"
+msgstr "←/→/↑/↓ bewegen | OK: Beenden"
 
 msgid "Use ▲/▼ to change, OK to select"
 msgstr "Mit ▲/▼ ändern, mit OK auswählen"
@@ -1612,7 +1603,7 @@ msgid "enable"
 msgstr "aktivieren"
 
 msgid "enabled"
-msgstr "ermöglicht"
+msgstr "aktiviert"
 
 msgid "v."
 msgstr "v."
@@ -1620,44 +1611,32 @@ msgstr "v."
 msgid "{hours} h {mins} min"
 msgstr "{hours} h {mins} min"
 
-#, fuzzy
 msgid "• BLUE to save as Home"
-msgstr "• BLAU zum Speichern als Home\n"
+msgstr "• BLAU: als Zuhause speichern"
 
-#, fuzzy
 msgid "• CH+/CH- to jump 500 cities"
-msgstr "• CH+/CH- um 500 Städte zu überspringen\n"
+msgstr "• CH+/CH-: 500 Städte springen"
 
-#, fuzzy
 msgid "• GREEN to save as Favorite 1"
-msgstr "• GRÜN zum Speichern als Favorit 1\n"
+msgstr "• GRÜN: als Favorit 1 speichern"
 
-#, fuzzy
 msgid "• OK to select city"
-msgstr "• OK, um Stadt auszuwählen\n"
+msgstr "• OK: Stadt auswählen"
 
-#, fuzzy
 msgid "• RED to open search keyboard"
-msgstr "• ROT, um die Suchtastatur zu öffnen\n"
+msgstr "• ROT: Suchtastatur öffnen"
 
-#, fuzzy
 msgid "• Use arrow keys to navigate"
-msgstr ""
-"• Verwenden Sie die Pfeiltasten, um durch \n"
-" zu navigieren\n"
+msgstr "• Mit den Pfeiltasten navigieren"
 
-#, fuzzy
 msgid "• VOL+/VOL- to jump 100 cities"
-msgstr ""
-"• VOL+/VOL- um 100 Städte zu überspringen\n"
-"\n"
+msgstr "• VOL+/VOL-: 100 Städte springen"
 
-#, fuzzy
 msgid "• YELLOW to save as Favorite 2"
-msgstr "• GELB zum Speichern als Favorit 2\n"
+msgstr "• GELB: als Favorit 2 speichern"
 
 msgid "← Frame"
-msgstr "← Rahmen"
+msgstr "← Bild"
 
 #~ msgid "City list file not found!"
 #~ msgstr "Stadtlistendatei nicht gefunden!"
