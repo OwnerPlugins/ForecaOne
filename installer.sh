@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='1.4.3'
-changelog='v1.4.3:\n- Popup when a new version is available (menu: Notify new versions)'
+version='1.4.4'
+changelog='v1.4.4:\n- Installer: temporary files in /tmp are removed after a good installation too'
 TMPPATH=/tmp/ForecaOne-install
 FILEPATH=/tmp/ForecaOne-main.tar.gz
 
@@ -188,6 +188,9 @@ fi
 
 # Restore user configuration after installing new version
 restore_config
+
+# Downloaded archive and extracted files: no longer needed
+cleanup
 sync
 
 FILE="/etc/image-version"
