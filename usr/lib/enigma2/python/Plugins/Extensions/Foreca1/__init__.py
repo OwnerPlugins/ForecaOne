@@ -151,7 +151,7 @@ if not hasattr(config.plugins.foreca, 'last_update_check'):
     config.plugins.foreca.last_update_check = ConfigInteger(
         default=0, limits=(0, 9999999999))
 
-__version__ = "1.4.3"
+__version__ = "1.4.4"
 VERSION = __version__
 _AUTHOR_ = "by Lululla - 2026"
 IDEAS = "@Bauernbub"
