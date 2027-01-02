@@ -167,7 +167,7 @@ elif [ -d "$TMPPATH/ForecaOne-main/usr" ]; then
 else
     echo "Could not find plugin files in extracted archive"
     echo "Available directories:"
-    find "$TMPPATH" -type d -name "*ForecaOne*" | head -10
+    find "$TMPPATH" -type d -name "*ForecaOne*" | head -n 10
     cleanup
     exit 1
 fi
@@ -178,7 +178,7 @@ echo "Verifying installation..."
 if [ -d "$PLUGINPATH" ] && [ -n "$(ls -A "$PLUGINPATH" 2>/dev/null)" ]; then
     echo "Plugin directory found and not empty: $PLUGINPATH"
     echo "Contents:"
-    ls -la "$PLUGINPATH/" | head -10
+    ls -la "$PLUGINPATH/" | head -n 10
 else
     echo "Plugin installation failed or directory is empty!"
     cleanup
